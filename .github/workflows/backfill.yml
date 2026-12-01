@@ -35,6 +35,20 @@ jobs:
             if grep -q "尚缺 0 天" /tmp/bf.log || grep -q "疑似被封鎖" /tmp/bf.log; then break; fi
           done
           exit 0
+      - name: 日 K 回補（個股開高低收量，由新到舊到 2014；每 40 分鐘提交一次）
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            python engine/ohlcv.py backfill 40 | tee /tmp/ok.log
+            git add data/ohlcv
+            if ! git diff --cached --quiet; then
+              git commit -q -m "回補日 K $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+              for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 20; done
+            fi
+            if grep -q "尚缺 0 天" /tmp/ok.log || grep -q "疑似被封鎖" /tmp/ok.log; then break; fi
+          done
+          exit 0
       - name: 融資維持率回補（個股融資餘額，由新到舊到 2014；每 40 分鐘提交一次）
         run: |
           for i in 1 2 3 4 5 6; do

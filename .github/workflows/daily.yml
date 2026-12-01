@@ -48,6 +48,8 @@ jobs:
         run: python engine/fetch_public.py || echo "指數抓取失敗，沿用既有資料"
       - name: 市場：個股收盤、漲跌家數、報酬指數、櫃買指數、成交金額、P/C ratio
         run: python engine/market.py daily || echo "市場資料抓取失敗，沿用既有資料"
+      - name: 日 K：個股開高低收量（補最近 20 天缺的日子，K 線用；水位模型不讀）
+        run: python engine/ohlcv.py daily || echo "日 K 抓取失敗，下次排程會補"
       - name: 融資維持率：個股融資餘額（斷頭燈，參考用）
         run: python engine/margin.py daily || echo "融資維持率抓取失敗，沿用既有資料"
       - name: 提交變更
@@ -55,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add data/public data/daily data/market/day data/market/margin data/market/turnover.csv data/market/tpex_index.csv data/market/exright.csv data/market/pcratio.csv data/status.json docs/chip/data
+          git add data/public data/daily data/market/day data/market/margin data/market/turnover.csv data/market/tpex_index.csv data/market/exright.csv data/market/pcratio.csv data/status.json docs/chip/data data/ohlcv
           git add data/market/closed.txt 2>/dev/null || true
           # 水位模型用到的資料有沒有變（status.json 每次都會變，不算）
           if git diff --cached --quiet -- data/public data/daily data/market; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
