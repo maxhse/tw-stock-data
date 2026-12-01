@@ -31,7 +31,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     env:
-      TW_TERMINAL_TOKEN: ${{ secrets.TW_TERMINAL_TOKEN }}
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -63,11 +63,15 @@ jobs:
           # 產生檔（margin_ratio.csv、dashboard.json 等）若與遠端衝突，以本次最新結果為準
           git pull -q --rebase -X theirs origin main
           git push
-      - name: 有新資料 → 通知 tw-terminal 重算持股水位
-        # 需要 repo secret TW_TERMINAL_TOKEN（Fine-grained，只開 maxhse/tw-terminal 的 Actions 讀寫）；沒設定就跳過
-        if: steps.commit.outputs.changed == 'true' && env.TW_TERMINAL_TOKEN != ''
+      - name: 有新資料 → 發出「tw-stock-data-updated」通知給訂閱的 repo
+        # 只負責通知，收到後要做什麼由各 repo 自己決定（例：tw-terminal 重算持股水位）。
+        # 訂閱者寫在 repo variable SUBSCRIBERS（空白分隔，例：maxhse/tw-terminal）；
+        # 需要 repo secret NOTIFY_TOKEN（Fine-grained，只開訂閱 repo 的 Contents 讀寫）；任一未設定就跳過。
+        if: steps.commit.outputs.changed == 'true' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != ''
         run: |
-          curl -sS -o /dev/null -w "觸發 tw-terminal regime：HTTP %{http_code}\n" -X POST \
-            -H "Authorization: Bearer $TW_TERMINAL_TOKEN" -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/maxhse/tw-terminal/actions/workflows/regime.yml/dispatches \
-            -d '{"ref":"main"}'
+          for repo in ${{ vars.SUBSCRIBERS }}; do
+            curl -sS -o /dev/null -w "通知 $repo：HTTP %{http_code}\n" -X POST \
+              -H "Authorization: Bearer $NOTIFY_TOKEN" -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/$repo/dispatches \
+              -d '{"event_type":"tw-stock-data-updated"}'
+          done
