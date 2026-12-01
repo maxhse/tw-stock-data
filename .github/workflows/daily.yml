@@ -30,6 +30,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      TW_TERMINAL_TOKEN: ${{ secrets.TW_TERMINAL_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,12 +51,23 @@ jobs:
       - name: 融資維持率：個股融資餘額（斷頭燈，參考用）
         run: python engine/margin.py daily || echo "融資維持率抓取失敗，沿用既有資料"
       - name: 提交變更
+        id: commit
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add data/public data/daily data/market/day data/market/margin data/market/turnover.csv data/market/tpex_index.csv data/market/exright.csv data/market/pcratio.csv data/status.json docs/chip/data
           git add data/market/closed.txt 2>/dev/null || true
+          # 水位模型用到的資料有沒有變（status.json 每次都會變，不算）
+          if git diff --cached --quiet -- data/public data/daily data/market; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
           git diff --cached --quiet || git commit -m "資料更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
           # 產生檔（margin_ratio.csv、dashboard.json 等）若與遠端衝突，以本次最新結果為準
           git pull -q --rebase -X theirs origin main
           git push
+      - name: 有新資料 → 通知 tw-terminal 重算持股水位
+        # 需要 repo secret TW_TERMINAL_TOKEN（Fine-grained，只開 maxhse/tw-terminal 的 Actions 讀寫）；沒設定就跳過
+        if: steps.commit.outputs.changed == 'true' && env.TW_TERMINAL_TOKEN != ''
+        run: |
+          curl -sS -o /dev/null -w "觸發 tw-terminal regime：HTTP %{http_code}\n" -X POST \
+            -H "Authorization: Bearer $TW_TERMINAL_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/maxhse/tw-terminal/actions/workflows/regime.yml/dispatches \
+            -d '{"ref":"main"}'
