@@ -1,10 +1,11 @@
 {
- "_checked_at": "2026-12-01T16:32:35+08:00",
+ "_checked_at": "2026-12-01T16:54:29+08:00",
  "stock_flows": {
   "data_date": "2026-12-01",
-  "error": null,
+  "error": "2026-12-01: GET failed: https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX :: HTTPSConnectionPool(host='www.twse.com.tw', port=443): Max retries exceeded with url: /rwd/zh/afterTrading/MI_INDEX?date=20261201&type=ALLBUT0999&response=json (Caused by NewConnectionError(\"HTTPSConnection(host='www.twse.com.tw', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+  "failed_at": "2026-12-01T16:54:29+08:00",
   "label": "個股買賣超排行",
-  "ok": true,
+  "ok": false,
   "updated_at": "2026-12-01T16:32:35+08:00"
  },
  "taifex_tx": {
@@ -12,34 +13,35 @@
   "error": null,
   "label": "台指期外資未平倉",
   "ok": true,
-  "updated_at": "2026-12-01T16:31:03+08:00"
+  "updated_at": "2026-12-01T16:51:51+08:00"
  },
  "tpex_insti": {
   "data_date": "2026-12-01",
   "error": null,
   "label": "櫃買三大法人",
   "ok": true,
-  "updated_at": "2026-12-01T16:30:54+08:00"
+  "updated_at": "2026-12-01T16:47:45+08:00"
  },
  "tpex_margin": {
   "data_date": "2026-11-30",
   "error": null,
   "label": "上櫃融資餘額",
   "ok": true,
-  "updated_at": "2026-12-01T16:31:02+08:00"
+  "updated_at": "2026-12-01T16:51:51+08:00"
  },
  "twse_insti": {
-  "data_date": "2026-12-01",
+  "data_date": "2026-11-26",
   "error": null,
   "label": "證交所三大法人",
   "ok": true,
-  "updated_at": "2026-12-01T16:30:46+08:00"
+  "updated_at": "2026-12-01T16:47:42+08:00"
  },
  "twse_margin": {
   "data_date": "2026-11-30",
-  "error": null,
+  "error": "2026-12-01: GET failed: https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN :: 502 Server Error: Bad Gateway for url: https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date=20261201&selectType=MS&response=json",
+  "failed_at": "2026-12-01T16:51:46+08:00",
   "label": "上市融資餘額",
-  "ok": true,
+  "ok": false,
   "updated_at": "2026-12-01T16:30:56+08:00"
  }
 }
