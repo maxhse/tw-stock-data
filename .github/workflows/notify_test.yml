@@ -8,7 +8,7 @@ jobs:
     steps:
       - run: |
           echo "SUBSCRIBERS=[${{ vars.SUBSCRIBERS }}] token_set=$([ -n "$NOTIFY_TOKEN" ] && echo yes || echo no)"
-          for repo in ${{ vars.SUBSCRIBERS }}; do
+          for repo in ${{ vars.SUBSCRIBERS || 'maxhse/tw-terminal' }}; do
             curl -sS -o /tmp/r -w "通知 $repo：HTTP %{http_code}\n" -X POST \
               -H "Authorization: Bearer $NOTIFY_TOKEN" -H "Accept: application/vnd.github+json" \
               https://api.github.com/repos/$repo/dispatches -d '{"event_type":"tw-stock-data-updated"}'
