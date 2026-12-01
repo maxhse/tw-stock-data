@@ -25,5 +25,5 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 `https://raw.githubusercontent.com/maxhse/tw-stock-data/main/data/public/market.csv`
 
 ## 排程
-- 切換日之前排程關閉（避免與 market-regime 同時抓同一網站被封鎖），只能手動執行。
+- 2026-12-01 起接手 market-regime 的資料排程（market-regime 的排程已停用）。
 - 切換後：daily（平日 14:32–18:32 每 15 分鐘＋21:10）、backfill（每 6 小時）、tdcc（週五晚、週六早）。

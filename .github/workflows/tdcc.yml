@@ -1,10 +1,9 @@
-# 切換日之前排程先關閉，避免與 market-regime 同時抓同一個網站被封鎖；切換時把下面 schedule 的註解拿掉。
 name: tdcc
 # 集保戶股權分散表（大戶持股參考）。每週六上午抓最新一週；第一次會用個股查詢回補近一年（市值前 300 大）。
 on:
-  # schedule:
-  #  - cron: "17 1 * * 6"     # 台北週六 09:17
-  #  - cron: "47 13 * * 5"    # 台北週五 21:47（集保通常週五傍晚公布）
+  schedule:
+    - cron: "17 1 * * 6"     # 台北週六 09:17
+    - cron: "47 13 * * 5"    # 台北週五 21:47（集保通常週五傍晚公布）
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,4 +1,3 @@
-# 切換日之前排程先關閉，避免與 market-regime 同時抓同一個網站被封鎖；切換時把下面 schedule 的註解拿掉。
 name: backfill
 # 由新到舊回補 2014 年起的公開市場資料（不含最近 15 天，交給每日更新），並檢查欄位層級的缺漏（例：某天缺報酬指數）。
 # 排程保留：補完後每次執行只做檢查，有新缺漏才會補。
@@ -6,8 +5,8 @@ name: backfill
 # 只提交 data/market/day 與 *_hist 檔，和每日更新改的檔案完全分開，不會互相衝突。
 on:
   workflow_dispatch:
-  # schedule:
-  #  - cron: "20 */6 * * *"
+  schedule:
+    - cron: "20 */6 * * *"
 permissions:
   contents: write
 concurrency:
