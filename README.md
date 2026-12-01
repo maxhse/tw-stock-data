@@ -1,0 +1,29 @@
+# tw-stock-data（公開）
+
+Max 的台股公開資料庫：只放從證交所、櫃買中心、期交所、集保等公開來源抓的資料與抓取程式。
+**不放模型、策略，也不放券商（凱基、永豐）資料**；那些在私人 repo `tw-terminal`。
+
+GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在這裡。
+
+## 內容（2026-12-01 由 market-regime 搬來，程式未改動）
+
+| 資料夾 | 內容 | 程式 | 排程 |
+| --- | --- | --- | --- |
+| `data/market/day/<年>/<日期>.json.gz` | 個股收盤、漲跌家數、漲跌停、報酬指數（2014 起，每天一檔、只增不改） | `engine/market.py` | daily / backfill |
+| `data/market/margin/` | 個股融資餘額（大盤融資維持率用） | `engine/margin.py` | daily / backfill |
+| `data/market/*.csv` | 櫃買指數、成交金額、除權息、P/C ratio、籌碼歷史、台指期 | `engine/market.py`、`engine/chip_hist.py`、`engine/tx_hist.py` | daily / backfill |
+| `data/market/tdcc/` | 集保股權分散（每週） | `engine/tdcc.py` | tdcc |
+| `data/public/` | 加權日線、匯率、費半、彙整後的市場表、融資維持率 | `engine/fetch_public.py`、`engine/market.py`、`engine/margin.py` | daily |
+| `data/daily/` | 三大法人、融資、外資期貨（籌碼儀錶板） | `chip/update.py` | daily |
+| `docs/chip/data/` | 法人籌碼 `dashboard.json`、大戶 `tdcc.json`（網站直接讀） | `chip/build.py`、`engine/tdcc_build.py` | daily / tdcc |
+| `data/status.json` | 各資料來源最後成功時間 | `chip/update.py` | daily |
+
+資料夾名稱沿用 market-regime 的 `engine/`、`chip/`，讓程式碼原封不動搬過來。
+
+## 讀取方式
+公開 repo，任何程式都能直接讀，例如：
+`https://raw.githubusercontent.com/maxhse/tw-stock-data/main/data/public/market.csv`
+
+## 排程
+- 切換日之前排程關閉（避免與 market-regime 同時抓同一網站被封鎖），只能手動執行。
+- 切換後：daily（平日 14:32–18:32 每 15 分鐘＋21:10）、backfill（每 6 小時）、tdcc（週五晚、週六早）。

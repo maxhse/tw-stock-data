@@ -1,0 +1,61 @@
+# 切換日之前排程先關閉，避免與 market-regime 同時抓同一個網站被封鎖；切換時把下面 schedule 的註解拿掉。
+name: daily
+on:
+  # schedule:
+  #  # 台北時間週一至週五 14:32–18:32 每 15 分鐘（cron 為 UTC）
+  #  - cron: "32,47 6 * * 1-5"
+  #  - cron: "2,17,32,47 7-9 * * 1-5"
+  #  - cron: "2,17,32 10 * * 1-5"
+  #  # 台北 21:10：融資餘額更新後的最後一次
+  #  - cron: "10 13 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "籌碼資料回補幾個日曆日（留白＝不回補，只做一般更新）"
+        required: false
+        default: ""
+      force:
+        description: "強制重算已存在的籌碼資料"
+        required: false
+        type: boolean
+        default: false
+      force_fields:
+        description: "強制重算時只動哪些欄位，空白代表全部（例：twse_insti tpex_insti）"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet -r requirements.txt requests certifi
+      - name: 籌碼：回補歷史（僅手動觸發且有填天數時）
+        if: inputs.backfill != ''
+        run: python chip/backfill.py "${{ inputs.backfill }}" ${{ inputs.force && '--force' || '' }} ${{ inputs.force_fields }}
+      - name: 籌碼：抓取最新資料
+        run: python chip/update.py || echo "籌碼來源全部失敗，沿用既有資料"
+      - name: 籌碼：產出 dashboard.json
+        run: python chip/build.py
+      - name: 指數：加權、費半
+        run: python engine/fetch_public.py || echo "指數抓取失敗，沿用既有資料"
+      - name: 市場：個股收盤、漲跌家數、報酬指數、櫃買指數、成交金額、P/C ratio
+        run: python engine/market.py daily || echo "市場資料抓取失敗，沿用既有資料"
+      - name: 融資維持率：個股融資餘額（斷頭燈，參考用）
+        run: python engine/margin.py daily || echo "融資維持率抓取失敗，沿用既有資料"
+      - name: 提交變更
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/public data/daily data/market/day data/market/margin data/market/turnover.csv data/market/tpex_index.csv data/market/exright.csv data/market/pcratio.csv data/status.json docs/chip/data
+          git add data/market/closed.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "資料更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          # 產生檔（margin_ratio.csv、dashboard.json 等）若與遠端衝突，以本次最新結果為準
+          git pull -q --rebase -X theirs origin main
+          git push

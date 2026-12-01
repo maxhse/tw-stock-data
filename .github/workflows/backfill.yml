@@ -1,0 +1,63 @@
+# 切換日之前排程先關閉，避免與 market-regime 同時抓同一個網站被封鎖；切換時把下面 schedule 的註解拿掉。
+name: backfill
+# 由新到舊回補 2014 年起的公開市場資料（不含最近 15 天，交給每日更新），並檢查欄位層級的缺漏（例：某天缺報酬指數）。
+# 排程保留：補完後每次執行只做檢查，有新缺漏才會補。
+# 每 40 分鐘提交一次、一次最多跑 5.5 小時，可重複執行、自動接續；補完後就不再有動作。
+# 只提交 data/market/day 與 *_hist 檔，和每日更新改的檔案完全分開，不會互相衝突。
+on:
+  workflow_dispatch:
+  # schedule:
+  #  - cron: "20 */6 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: backfill
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet -r requirements.txt
+      - name: 回補（每 40 分鐘提交一次）
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            python engine/market.py backfill 40 | tee /tmp/bf.log
+            touch data/market/closed.txt; git add data/market/day data/market/*_hist.csv data/market/backfill_done.json data/market/closed.txt
+            if ! git diff --cached --quiet; then
+              git commit -q -m "回補市場資料 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+              for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 20; done
+            fi
+            if grep -q "尚缺 0 天" /tmp/bf.log || grep -q "疑似被封鎖" /tmp/bf.log; then break; fi
+          done
+          exit 0
+      - name: 融資維持率回補（個股融資餘額，由新到舊到 2014；每 40 分鐘提交一次）
+        run: |
+          for i in 1 2 3 4 5 6; do
+            python engine/margin.py backfill 40 | tee /tmp/mg.log
+            git add data/market/margin data/market/day
+            if ! git diff --cached --quiet; then
+              git commit -q -m "回補融資維持率 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+              for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 20; done
+            fi
+            if grep -q "尚缺 0 天" /tmp/mg.log || grep -q "疑似被封鎖" /tmp/mg.log || grep -q "暫停融資回補" /tmp/mg.log; then break; fi
+          done
+          exit 0
+      - name: 籌碼歷史回補（每 40 分鐘提交一次）
+        run: |
+          pip install --quiet requests certifi
+          for i in 1 2 3 4 5 6 7; do
+            python engine/chip_hist.py 40 | tee /tmp/ch.log
+            git add data/market/chip_hist.csv
+            if ! git diff --cached --quiet; then
+              git commit -q -m "回補籌碼歷史 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+              for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 20; done
+            fi
+            if grep -q "尚缺 0 天" /tmp/ch.log; then break; fi
+          done
+          exit 0
