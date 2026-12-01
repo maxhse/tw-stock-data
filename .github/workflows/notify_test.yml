@@ -1,0 +1,16 @@
+name: notify_test（臨時，用完刪除）
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+    steps:
+      - run: |
+          echo "SUBSCRIBERS=[${{ vars.SUBSCRIBERS }}] token_set=$([ -n "$NOTIFY_TOKEN" ] && echo yes || echo no)"
+          for repo in ${{ vars.SUBSCRIBERS }}; do
+            curl -sS -o /tmp/r -w "通知 $repo：HTTP %{http_code}\n" -X POST \
+              -H "Authorization: Bearer $NOTIFY_TOKEN" -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/$repo/dispatches -d '{"event_type":"tw-stock-data-updated"}'
+            cat /tmp/r
+          done
