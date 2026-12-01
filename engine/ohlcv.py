@@ -12,7 +12,7 @@
   data/ohlcv/names.json   代號 → 名稱（每日更新覆蓋；回補只補沒有的，保留下市股名稱）
 
 用法：
-  python engine/ohlcv.py daily              抓今天（平日收盤後）
+  python engine/ohlcv.py daily              補最近 20 天缺的日子（含今天）
   python engine/ohlcv.py backfill 40        由新到舊回補 2014 起缺的日子，跑 40 分鐘為止
   python engine/ohlcv.py test 2014-01-02 2026-11-30   只抓、印出筆數與範例，不存檔
 """
@@ -129,17 +129,23 @@ def update_names(new: dict, overwrite: bool):
 
 
 def daily():
-    d = datetime.now(MK.TPE).date()
-    if d.weekday() >= 5:
-        print("週末，不抓")
-        return
-    rec, names = fetch_day(d)
-    if rec is None:
-        print(f"{d} 尚未公布（或休市）")
-        return
-    save(rec)
-    update_names(names, overwrite=True)
-    print(f"{d} 日 K：上市 {len(rec['twse'])} 檔、上櫃 {len(rec['tpex'])} 檔")
+    """補最近 20 天缺的日子（含今天）：證交所當天沒回應時，下一次排程會自動補上"""
+    today = datetime.now(MK.TPE).date()
+    for d in MK.trading_days(f"{today - timedelta(days=20):%Y-%m-%d}"):
+        ds = f"{d:%Y-%m-%d}"
+        if path(ds).exists():
+            continue
+        try:
+            rec, names = fetch_day(d)
+        except Exception as e:  # noqa: BLE001
+            print(ds, "失敗", repr(e)[:200])
+            continue
+        if rec is None:
+            print(ds, "尚未公布（或休市）")
+            continue
+        save(rec)
+        update_names(names, overwrite=True)
+        print(f"{ds} 日 K：上市 {len(rec['twse'])} 檔、上櫃 {len(rec['tpex'])} 檔")
 
 
 def backfill(minutes: float):
