@@ -8,7 +8,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DIR, DAY = ROOT / "data" / "market" / "tdcc", ROOT / "data" / "market" / "day"
 OUT = ROOT / "docs" / "chip" / "data" / "tdcc.json"
-TOP_N = 300
+TOP_N = 500   # 要和 engine/tdcc.py 一致
+EXCL = "2330"  # 另外算一組「扣除台積電」：台積電約占市值四成，市值加權的數字主要反映它
 
 
 def load():
@@ -47,26 +48,38 @@ def main():
     top = list(L.code[:TOP_N])
     names = json.loads((ROOT / "data" / "market" / "names.json").read_text(encoding="utf-8")) if (ROOT / "data" / "market" / "names.json").exists() else {}
 
-    # 市場層級（固定用最新一週的市值前 300 大，避免成分變動造成跳動）
+    # 市場層級：成分 = 最新一週市值前 TOP_N 大中「每一週都有資料」的股票，成分固定才不會因回補或排名變動跳動。
+    # 回補完成前（新加入的股票還沒有一年歷史）先用已補齊的那些，補齊後自動變成 TOP_N 家。
     T = df[df.code.isin(top)].copy()
     piv = {k: T.pivot(index="w", columns="code", values=k) for k in ("p1000", "p400", "p50", "holders", "cap")}
+    full = [c for c in top if c in piv["p1000"] and piv["p1000"][c].notna().all()]
+    core = [c for c in full] if len(full) >= 50 else top
+    core_x = [c for c in core if c != EXCL]
+
+    def wavg(w, k, codes):
+        v, cap = piv[k].loc[w, codes], piv["cap"].loc[w, codes]
+        m = v.notna() & cap.notna()
+        return round(float((v[m] * cap[m]).sum() / cap[m].sum()), 2) if m.any() else None
+
     mk = []
     for i, w in enumerate(weeks):
         row = {"w": w}
-        cap = piv["cap"].loc[w] if w in piv["cap"].index else None
-        if cap is None or cap.notna().sum() < 50:
+        if piv["cap"].loc[w, core].notna().sum() < 50:
             continue
         for k in ("p1000", "p400", "p50"):
-            v = piv[k].loc[w]; m = v.notna() & cap.notna()
-            row[k] = round(float((v[m] * cap[m]).sum() / cap[m].sum()), 2)
-        row["n"] = int(cap.notna().sum())
-        if i > 0 and weeks[i - 1] in piv["p1000"].index:
-            a, b = piv["p1000"].loc[weeks[i - 1]], piv["p1000"].loc[w]; m = a.notna() & b.notna()
+            row[k] = wavg(w, k, core)
+            row["x_" + k] = wavg(w, k, core_x)          # 扣除台積電
+        row["n"] = int(piv["cap"].loc[w, core].notna().sum())
+        if i > 0:
+            pw = weeks[i - 1]
+            a, b = piv["p1000"].loc[pw, core], piv["p1000"].loc[w, core]; m = a.notna() & b.notna()
             row["up_pct"] = round(float((b[m] > a[m] + 0.05).mean() * 100), 1)
             row["dn_pct"] = round(float((b[m] < a[m] - 0.05).mean() * 100), 1)
-            ha, hb = piv["holders"].loc[weeks[i - 1]], piv["holders"].loc[w]; m = ha.notna() & hb.notna()
-            row["holders_chg"] = round(float(hb[m].sum() / ha[m].sum() - 1) * 100, 2)
+            for key, codes in (("holders_chg", core), ("x_holders_chg", core_x)):
+                ha, hb = piv["holders"].loc[pw, codes], piv["holders"].loc[w, codes]; m = ha.notna() & hb.notna()
+                row[key] = round(float(hb[m].sum() / ha[m].sum() - 1) * 100, 2)
         mk.append(row)
+    print(f"市場序列成分：{len(core)} 家（前 {TOP_N} 大中有完整 {len(weeks)} 週資料者）")
 
     # 個股
     def chg(code, k, n):
@@ -99,7 +112,7 @@ def main():
                        "d1": d1, "d4": d4, "d12": d12, "h4": h4, "px4": p4, "tag": tag, "hist": hist})
     tz = timezone(timedelta(hours=8))
     out = {"built_at": datetime.now(tz).strftime("%Y-%m-%d %H:%M"), "latest_week": last, "weeks": weeks, "top_n": TOP_N,
-           "market": mk, "stocks": stocks}
+           "market_n": len(core), "excl": EXCL, "market": mk, "stocks": stocks}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"tdcc.json：{len(weeks)} 週、{len(stocks)} 檔、市場序列 {len(mk)} 點，{OUT.stat().st_size / 1e3:.0f} KB")

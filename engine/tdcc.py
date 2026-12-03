@@ -1,7 +1,7 @@
 """集保戶股權分散表（神秘金字塔同源資料）：大戶持股參考，不參與水位。
 
   python engine/tdcc.py weekly           抓集保開放資料（最新一週，全部股票）
-  python engine/tdcc.py backfill [分鐘]   用集保個股查詢回補近一年（市值前 N 大），可重複執行、自動接續
+  python engine/tdcc.py backfill [分鐘]   用集保個股查詢回補近一年（市值前 TOP_N 大），可重複執行、自動接續
   python engine/tdcc.py probe 2330        測試個股查詢
   python engine/tdcc.py build            產出 docs/chip/data/tdcc.json
 
@@ -27,7 +27,7 @@ OD = "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5"
 QRY = "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 FIELDS = ["code", "holders", "shares", "p1000", "p400", "p50", "n1000", "n400"]
-TOP_N = 300
+TOP_N = 500   # 12/3 Max：300 → 500（約涵蓋上市櫃一般股市值 96%）
 
 
 def summarize(levels: dict[int, tuple[float, float, float]]) -> dict | None:
