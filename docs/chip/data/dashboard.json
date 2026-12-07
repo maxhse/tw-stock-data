@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-07T14:01:55+08:00",
+ "built_at": "2026-12-07T14:16:00+08:00",
  "rankings": {
   "1": {
    "complete": true,
@@ -3551,10 +3551,6 @@
   ],
   "tx_foreign_oi": [
    {
-    "d": "2026-11-09",
-    "v": -101771.0
-   },
-   {
     "d": "2026-11-10",
     "v": -103473.0
    },
@@ -3629,52 +3625,56 @@
    {
     "d": "2026-12-04",
     "v": -103586.0
+   },
+   {
+    "d": "2026-12-07",
+    "v": 0.0
    }
   ]
  },
  "status": {
-  "_checked_at": "2026-12-07T14:01:53+08:00",
+  "_checked_at": "2026-12-07T14:15:59+08:00",
   "stock_flows": {
    "data_date": "2026-12-04",
    "error": null,
    "label": "個股買賣超排行",
    "ok": true,
-   "updated_at": "2026-12-07T14:01:53+08:00"
+   "updated_at": "2026-12-07T14:15:59+08:00"
   },
   "taifex_tx": {
-   "data_date": "2026-12-04",
+   "data_date": "2026-12-07",
    "error": null,
    "label": "台指期外資未平倉",
    "ok": true,
-   "updated_at": "2026-12-07T14:01:03+08:00"
+   "updated_at": "2026-12-07T14:15:52+08:00"
   },
   "tpex_insti": {
    "data_date": "2026-12-04",
    "error": null,
    "label": "櫃買三大法人",
    "ok": true,
-   "updated_at": "2026-12-07T14:01:00+08:00"
+   "updated_at": "2026-12-07T14:15:50+08:00"
   },
   "tpex_margin": {
    "data_date": "2026-12-04",
    "error": null,
    "label": "上櫃融資餘額",
    "ok": true,
-   "updated_at": "2026-12-07T14:01:02+08:00"
+   "updated_at": "2026-12-07T14:15:51+08:00"
   },
   "twse_insti": {
    "data_date": "2026-12-04",
    "error": null,
    "label": "證交所三大法人",
    "ok": true,
-   "updated_at": "2026-12-07T14:00:57+08:00"
+   "updated_at": "2026-12-07T14:15:50+08:00"
   },
   "twse_margin": {
    "data_date": "2026-12-04",
    "error": null,
    "label": "上市融資餘額",
    "ok": true,
-   "updated_at": "2026-12-07T14:01:00+08:00"
+   "updated_at": "2026-12-07T14:15:51+08:00"
   }
  },
  "summary": {
@@ -3687,16 +3687,30 @@
    "twse_foreign": "2026-12-04",
    "twse_margin": "2026-12-04",
    "twse_trust": "2026-12-04",
-   "tx_foreign_oi": "2026-12-04"
+   "tx_foreign_oi": "2026-12-07"
   },
   "tpex_margin_change": -221468000.0,
   "twse_foreign": -41218359239.0,
   "twse_margin_change": -910796000.0,
   "twse_trust": 7405251221.0,
-  "tx_foreign_oi": -103586.0,
-  "tx_foreign_oi_change": 3102.0
+  "tx_foreign_oi": 0.0,
+  "tx_foreign_oi_change": 103586.0
  },
  "table": [
+  {
+   "d": "2026-12-07",
+   "oi": 0,
+   "tp_d": null,
+   "tp_f": null,
+   "tp_m": null,
+   "tp_mc": null,
+   "tp_t": null,
+   "tw_d": null,
+   "tw_f": null,
+   "tw_m": null,
+   "tw_mc": null,
+   "tw_t": null
+  },
   {
    "d": "2026-12-04",
    "oi": -103586,
@@ -3962,20 +3976,6 @@
    "tw_m": 536678732000,
    "tw_mc": -3237009000,
    "tw_t": 39891067517
-  },
-  {
-   "d": "2026-11-09",
-   "oi": -101771,
-   "tp_d": 335114816,
-   "tp_f": -2956219666,
-   "tp_m": 170153798000,
-   "tp_mc": 163981000,
-   "tp_t": -203304605,
-   "tw_d": -31218567928,
-   "tw_f": -90056371911,
-   "tw_m": 539915741000,
-   "tw_mc": 5862992000,
-   "tw_t": 31311844079
   }
  ],
  "windows": {
@@ -3986,7 +3986,7 @@
    "twse_foreign": -41218359239.0,
    "twse_margin": -910796000.0,
    "twse_trust": 7405251221.0,
-   "tx_foreign_oi": 3102.0
+   "tx_foreign_oi": 103586.0
   },
   "10": {
    "tpex_foreign": -7106389151.0,
@@ -3995,7 +3995,7 @@
    "twse_foreign": -252895108250.0,
    "twse_margin": 1753853000.0,
    "twse_trust": 148949007301.0,
-   "tx_foreign_oi": -5723.0
+   "tx_foreign_oi": 103432.0
   },
   "20": {
    "tpex_foreign": 11600473377.0,
@@ -4004,7 +4004,7 @@
    "twse_foreign": -568351709087.0,
    "twse_margin": -97071512000.0,
    "twse_trust": 252376266980.0,
-   "tx_foreign_oi": -3656.0
+   "tx_foreign_oi": 101771.0
   },
   "3": {
    "tpex_foreign": -11323698568.0,
@@ -4013,7 +4013,7 @@
    "twse_foreign": -7108633821.0,
    "twse_margin": 2928682000.0,
    "twse_trust": 21551621588.0,
-   "tx_foreign_oi": 6998.0
+   "tx_foreign_oi": 108075.0
   },
   "5": {
    "tpex_foreign": 3947763082.0,
@@ -4022,7 +4022,7 @@
    "twse_foreign": 28906682655.0,
    "twse_margin": 6809142000.0,
    "twse_trust": 58572170753.0,
-   "tx_foreign_oi": 3917.0
+   "tx_foreign_oi": 109983.0
   }
  }
 }
