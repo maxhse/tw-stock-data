@@ -75,6 +75,16 @@ jobs:
             if grep -q "尚缺 0 天" /tmp/in.log || grep -q "疑似被封鎖" /tmp/in.log; then break; fi
           done
           exit 0
+      - name: 除權息明細回補（2014 起，一年一次提交）
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          python engine/exdiv.py backfill 60 || true
+          git add data/market/exdiv.csv data/market/exdiv_done.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "回補除權息明細 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+            for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 20; done
+          fi
       - name: 個股市值回補（發行股數×收盤，由新到舊到 2014；每 40 分鐘提交一次）
         run: |
           git config user.name "github-actions"
