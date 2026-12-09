@@ -1,0 +1,20 @@
+name: exdiv-probe
+# 臨時：探測證交所除權息明細格式（雲端對話連不到證交所），確認後刪除
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -m 30 "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?response=json&startDate=20150701&endDate=20150731" | python3 -c "
+          import json,sys,collections
+          j=json.load(sys.stdin); f=j['fields']; print(f)
+          d=j['data']; print(len(d)); print(d[:2])
+          k=f.index('權/息'); print(collections.Counter(r[k] for r in d))
+          print([r for r in d if '權' in r[k] and '息' in r[k]][:2])
+          print([r for r in d if r[k].strip()=='權'][:2])
+          "
+          sleep 4
+          for u in "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2915&T1=20150720&response=json" "https://www.twse.com.tw/exchangeReport/TWT49UDetail?STK_NO=2915&T1=20150720&response=json" "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?stockNo=2915&date=20150720&response=json"; do
+            echo "== $u"; curl -s -m 30 "$u" | head -c 1500; echo; sleep 4
+          done
