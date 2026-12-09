@@ -67,7 +67,7 @@ jobs:
           git add data/market/closed.txt 2>/dev/null || true
           git add data/market/exdiv.csv 2>/dev/null || true
           # 水位模型用到的資料有沒有變（status.json 每次都會變，不算）
-          if git diff --cached --quiet -- data/public data/daily data/market ':!data/market/tx_raw.csv'; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if git diff --cached --quiet -- data/public data/daily data/market ':!data/market/tx_raw.csv' ':!data/market/exdiv.csv'; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
           # K 線用的日 K（個股 ohlcv、個股法人 insti、台指期全盤）有沒有變 → 另外通知 tw-terminal 更新 R2 的日 K 檔
           if git diff --cached --quiet -- data/ohlcv data/insti data/market/tx_raw.csv; then echo "kline=false" >> "$GITHUB_OUTPUT"; else echo "kline=true" >> "$GITHUB_OUTPUT"; fi
           git diff --cached --quiet || git commit -m "資料更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
