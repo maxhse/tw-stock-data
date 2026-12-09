@@ -158,7 +158,7 @@ def backfill(minutes: float):
     t0 = time.time()
     done = set(json.loads(DONE.read_text())) if DONE.exists() else set()
     this = datetime.now(MK.TPE).year
-    for y in range(this - 1, FIRST_YEAR - 1, -1):
+    for y in range(this, FIRST_YEAR - 1, -1):  # 今年也補一次（之後靠 daily 的最近 40 天）
         if str(y) in done:
             continue
         if time.time() - t0 > minutes * 60:
@@ -172,7 +172,7 @@ def backfill(minutes: float):
         done.add(str(y))
         DONE.write_text(json.dumps(sorted(done)))
         print(f"  {y}：{len(rows)} 筆（新增 {n}），權息查明細 {sum(1 for r in rows if r['type'] == '權息')} 筆")
-    left = [y for y in range(FIRST_YEAR, this) if str(y) not in done]
+    left = [y for y in range(FIRST_YEAR, this + 1) if str(y) not in done]
     print(f"除權息明細回補：尚缺 {len(left)} 年")
 
 
