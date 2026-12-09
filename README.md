@@ -14,6 +14,7 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 | `data/market/*.csv` | 櫃買指數、成交金額、除權息、P/C ratio、籌碼歷史、台指期 | `engine/market.py`、`engine/chip_hist.py`、`engine/tx_hist.py` | daily / backfill |
 | `data/ohlcv/<年>/<日期>.json.gz` | 個股日 K：開、高、低、收、成交股數、成交金額、筆數（2014 起、含已下市；`names.json` 代號→名稱）。K 線用，水位模型不讀 | `engine/ohlcv.py` | daily / backfill |
 | `data/insti/<年>/<日期>.json.gz` | 個股三大法人買賣超股數：外資（含外資自營商）、投信、自營商、合計。上市 2014 起、上櫃 2014-12-01 起（櫃買查詢更早無資料）。K 線副圖用，水位模型不讀 | `engine/insti.py` | daily / backfill |
+| `data/mcap/<年>/<日期>.json.gz` | 個股發行股數、外資及陸資持股數、市值（＝發行股數×當日收盤，無成交用最近收盤；單位股、股、元）。上市來源證交所 MI_QFIIS、上櫃來源櫃買僑外資持股表（不含上櫃 ETF）。2014 起。產業指數加權、外資持股比率用 | `engine/mcap.py` | daily / backfill |
 | `data/market/tdcc/` | 集保股權分散（每週） | `engine/tdcc.py` | tdcc |
 | `data/public/` | 加權日線、匯率、費半、彙整後的市場表、融資維持率 | `engine/fetch_public.py`、`engine/market.py`、`engine/margin.py` | daily |
 | `data/daily/` | 三大法人、融資、外資期貨（籌碼儀錶板） | `chip/update.py` | daily |

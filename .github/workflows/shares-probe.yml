@@ -1,22 +1,12 @@
 name: shares-probe
-# 臨時：探測證交所 MI_QFIIS 格式（雲端對話連不到證交所），確認後刪除
+# 臨時：測試 engine/mcap.py（雲端對話連不到證交所），確認後刪除
 on: workflow_dispatch
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          for d in 20261208 20211015 20170601 20140103 20130102 20061002 20261206; do
-            echo "=== $d"
-            curl -s -m 30 "https://www.twse.com.tw/rwd/zh/fund/MI_QFIIS?date=$d&selectType=ALLBUT0999&response=json" | python3 -c "
-          import json,sys
-          j=json.load(sys.stdin)
-          print({k:v for k,v in j.items() if k not in ('data','fields')})
-          print(j.get('fields'))
-          d=j.get('data') or []
-          print(len(d))
-          for r in d[:3]: print(r)
-          print([r for r in d if r[0].strip() in ('2330','0050','2881','9105','2888A')])
-          "
-            sleep 4
-          done
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet -r requirements.txt
+      - run: python engine/mcap.py test 2026-12-08 2026-12-06 2021-10-15 2017-06-01 2014-01-03
