@@ -60,6 +60,8 @@ jobs:
         run: python engine/industry.py || echo "產業別抓取失敗，沿用既有資料"
       - name: 融資維持率：個股融資餘額（斷頭燈，參考用）
         run: python engine/margin.py daily || echo "融資維持率抓取失敗，沿用既有資料"
+      - name: 注意股、處置股官方公告＋當沖量、本益比、融資融券（處置股預測用；水位模型不讀；要排在日 K、市值之後）
+        run: python engine/attention.py daily || echo "注意處置抓取失敗，下次排程會補"
       - name: 提交變更
         id: commit
         run: |
@@ -69,6 +71,9 @@ jobs:
           git add data/market/closed.txt 2>/dev/null || true
           git add data/market/exdiv.csv 2>/dev/null || true
           git add data/market/tpex_ohlc.csv 2>/dev/null || true
+          git add data/attention 2>/dev/null || true
+          # 處置股預測用的資料（注意處置公告、日 K、發行股數）有沒有變 → 通知 tw-terminal 重算「處置」頁
+          if git diff --cached --quiet -- data/attention data/ohlcv data/mcap; then echo "attention=false" >> "$GITHUB_OUTPUT"; else echo "attention=true" >> "$GITHUB_OUTPUT"; fi
           # 水位模型用到的資料有沒有變（status.json 每次都會變，不算）
           if git diff --cached --quiet -- data/public data/daily data/market ':!data/market/tx_raw.csv' ':!data/market/exdiv.csv' ':!data/market/tpex_ohlc.csv'; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
           # K 線用的資料（個股 ohlcv、個股法人 insti、個股融資餘額 margin、台指期全盤）有沒有變 → 另外通知 tw-terminal 更新 R2 的日 K、副圖檔
@@ -98,4 +103,13 @@ jobs:
               -H "Authorization: Bearer $NOTIFY_TOKEN" -H "Accept: application/vnd.github+json" \
               https://api.github.com/repos/$repo/dispatches \
               -d '{"event_type":"tw-stock-data-kline"}'
+          done
+      - name: 注意處置、日 K 有更新 → 發出「tw-stock-data-attention」通知（tw-terminal 重算處置股預測）
+        if: steps.commit.outputs.attention == 'true' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != ''
+        run: |
+          for repo in ${{ vars.SUBSCRIBERS }}; do
+            curl -sS -o /dev/null -w "通知 $repo：HTTP %{http_code}\n" -X POST \
+              -H "Authorization: Bearer $NOTIFY_TOKEN" -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/$repo/dispatches \
+              -d '{"event_type":"tw-stock-data-attention"}'
           done
