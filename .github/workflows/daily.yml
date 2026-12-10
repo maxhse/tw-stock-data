@@ -71,8 +71,9 @@ jobs:
           git add data/market/tpex_ohlc.csv 2>/dev/null || true
           # 水位模型用到的資料有沒有變（status.json 每次都會變，不算）
           if git diff --cached --quiet -- data/public data/daily data/market ':!data/market/tx_raw.csv' ':!data/market/exdiv.csv' ':!data/market/tpex_ohlc.csv'; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
-          # K 線用的日 K（個股 ohlcv、個股法人 insti、台指期全盤）有沒有變 → 另外通知 tw-terminal 更新 R2 的日 K 檔
-          if git diff --cached --quiet -- data/ohlcv data/insti data/market/tx_raw.csv; then echo "kline=false" >> "$GITHUB_OUTPUT"; else echo "kline=true" >> "$GITHUB_OUTPUT"; fi
+          # K 線用的資料（個股 ohlcv、個股法人 insti、個股融資餘額 margin、台指期全盤）有沒有變 → 另外通知 tw-terminal 更新 R2 的日 K、副圖檔
+          # 融資約 21 點公布，21:05 那次抓到就會通知，副圖當晚更新
+          if git diff --cached --quiet -- data/ohlcv data/insti data/market/margin data/market/tx_raw.csv; then echo "kline=false" >> "$GITHUB_OUTPUT"; else echo "kline=true" >> "$GITHUB_OUTPUT"; fi
           git diff --cached --quiet || git commit -m "資料更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
           # 產生檔（margin_ratio.csv、dashboard.json 等）若與遠端衝突，以本次最新結果為準
           git pull -q --rebase -X theirs origin main
