@@ -1,45 +1,45 @@
 {
- "_checked_at": "2026-12-10T16:01:30+08:00",
+ "_checked_at": "2026-12-10T16:16:01+08:00",
  "stock_flows": {
-  "data_date": "2026-12-09",
+  "data_date": "2026-12-10",
   "error": null,
   "label": "個股買賣超排行",
   "ok": true,
-  "updated_at": "2026-12-10T16:01:30+08:00"
+  "updated_at": "2026-12-10T16:16:01+08:00"
  },
  "taifex_tx": {
   "data_date": "2026-12-10",
   "error": null,
   "label": "台指期外資未平倉",
   "ok": true,
-  "updated_at": "2026-12-10T16:01:15+08:00"
+  "updated_at": "2026-12-10T16:15:54+08:00"
  },
  "tpex_insti": {
   "data_date": "2026-12-10",
   "error": null,
   "label": "櫃買三大法人",
   "ok": true,
-  "updated_at": "2026-12-10T16:01:11+08:00"
+  "updated_at": "2026-12-10T16:15:50+08:00"
  },
  "tpex_margin": {
   "data_date": "2026-12-09",
   "error": null,
   "label": "上櫃融資餘額",
   "ok": true,
-  "updated_at": "2026-12-10T16:01:14+08:00"
+  "updated_at": "2026-12-10T16:15:53+08:00"
  },
  "twse_insti": {
   "data_date": "2026-12-10",
   "error": null,
   "label": "證交所三大法人",
   "ok": true,
-  "updated_at": "2026-12-10T16:01:10+08:00"
+  "updated_at": "2026-12-10T16:15:50+08:00"
  },
  "twse_margin": {
   "data_date": "2026-12-09",
   "error": null,
   "label": "上市融資餘額",
   "ok": true,
-  "updated_at": "2026-12-10T16:01:12+08:00"
+  "updated_at": "2026-12-10T16:15:51+08:00"
  }
 }
