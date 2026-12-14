@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# 帳密與憑證：只留在本機，絕不進 repo（這個 repo 是公開的）
+.env
+*.env
+*.pfx
+R2金鑰.txt

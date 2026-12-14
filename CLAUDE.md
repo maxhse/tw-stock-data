@@ -1,0 +1,20 @@
+# tw-stock-data：公開資料抓取
+
+**一律用繁體中文回覆。** 這個 repo 是 Max 台股觀盤平台的資料層；整體說明在私人 repo `maxhse/tw-terminal` 的 `CLAUDE.md` 和 `docs/data-pipeline.md`。
+
+## 職責
+- **只負責排程抓公開資料**（證交所、櫃買、期交所、集保）並存進 `data/`。
+- **不放模型、不做計算結果、不放券商（凱基、永豐）或 TEJ 資料**。這個 repo 是公開的。
+- 計算和網站都在 tw-terminal；資料更新後用 repository_dispatch 通知它。
+
+## 排程
+- `daily.yml`：由 cron-job.org 觸發（平日 14:30–18:30 每 15 分鐘、21:05）。**改之前先問 Max**，很多功能共用它。
+- `backfill.yml` 每 6 小時（有 concurrency group）；`tdcc.yml` 週五 21:47、週六 09:17（台北）；`tx_hist.yml` 只能手動執行（台指期日線回補）。
+- GitHub 內建排程不準時，不要依賴。
+- 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
+
+## 注意
+- 證交所偶爾會擋 GitHub Actions（例：12/1 14:03–17:03），程式要能重試、缺資料時不要產生錯的檔。
+- 新增資料檔時，確認 tw-terminal 那邊用 sparse checkout 的 workflow（例如 `industry.yml`）有把新路徑加進去。
+- push 前先 `git pull --rebase`。
+- 研究分支 `research/short-cover-history`（2026-12-14 建立）先保留，**待 Max 決定是否刪除**。
