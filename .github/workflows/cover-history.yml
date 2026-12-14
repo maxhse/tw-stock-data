@@ -1,0 +1,29 @@
+name: Official short cover history
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['engine/cover_history.py', '.github/workflows/cover-history.yml']
+permissions:
+  contents: write
+concurrency: cover-history
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -u engine/cover_history.py
+      - name: Save validated reports including partial progress
+        if: success() || failure()
+        run: |
+          test -d data/short_cover || exit 1
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/short_cover
+          git diff --cached --quiet && exit 0
+          git commit -m '更新上市櫃停券歷史與每日資券餘額'
+          git pull --rebase origin main
+          git push origin HEAD:main
