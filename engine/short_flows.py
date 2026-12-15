@@ -23,7 +23,7 @@ def run(m):
         for i,k in enumerate(periods):
             d=max(x for x in dates if x.startswith(k)) if monthly else k
             out=ROOT/kind/m/k[:4]/(k+".json.gz")
-            if out.exists() and (not monthly or json.loads(gzip.decompress(out.read_bytes()))['queried']==d):continue
+            if out.exists() and (not monthly or (d!=max(dates) and json.loads(gzip.decompress(out.read_bytes()))['queried']==d)):continue
             ds=d.replace("-","" if tw else "/")
             path=("/exchangeReport/BFIF8U" if monthly else "/rwd/zh/marginTrading/TWT93U") if tw else ("/www/zh-tw/intraday/fee" if monthly else "/www/zh-tw/margin/sbl")
             path+="?date="+ds+"&response=json"
