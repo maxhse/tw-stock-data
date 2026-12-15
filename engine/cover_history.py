@@ -20,10 +20,11 @@ def save(path, record):
 def collect(market):
     tw = market == "twse"
     host, history, margin = SOURCES[market]
-    conn = http.client.HTTPSConnection(host, timeout=25)
     def fetch(path):
-        for delay in (0.85, 8, 45):
+        # 櫃買（Cloudflare）常回 522/525 或讀取逾時：每次重開連線、拉長逾時、多試幾次再放棄
+        for delay in (1, 5, 15, 30, 60, 120):
             time.sleep(delay)
+            conn = http.client.HTTPSConnection(host, timeout=60)
             try:
                 conn.request("GET", path+"&response=json", headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
                 res = conn.getresponse()
@@ -33,6 +34,7 @@ def collect(market):
                 return json.loads(body), dict(source="https://"+host+path+"&response=json", fetched=datetime.now(timezone.utc).isoformat())
             except (OSError, http.client.HTTPException, ValueError) as err:
                 print(market, path, err, flush=True)
+            finally:
                 conn.close()
         raise RuntimeError(path)
 
@@ -69,6 +71,7 @@ def collect(market):
 
     needed = {d for i,t in enumerate(days) if t in covers for d in days[i-20:i]}
     count = 0
+    failed = []
     for d in sorted(needed, reverse=True):
         file = ROOT/"margin"/market/d[:4]/(d+".json.gz")
         if file.exists():
@@ -79,7 +82,11 @@ def collect(market):
             if a.get("date")==d and market+"_mg" in a.get("has",[]) and len(a.get(market,{}))>400:
                 continue
         stamp = d.replace("-","")
-        x, meta = fetch(margin+"?date="+fmt(stamp)+("&selectType=ALL" if tw else ""))
+        try:
+            x, meta = fetch(margin+"?date="+fmt(stamp)+("&selectType=ALL" if tw else ""))
+        except RuntimeError:
+            failed.append(d)  # 單日抓不到就先跳過，下次執行會自動補（已存在的檔案不會重抓）
+            continue
         if x.get("date")!=stamp or x.get("stat","").lower()!="ok":
             raise ValueError((market,d,x.get("date"),x.get("stat")))
         t = max(x["tables"],key=lambda v:len(v.get("data",[])))
@@ -97,8 +104,9 @@ def collect(market):
         count += 1
         if count%50==1:
             print(market,d,count,len(needed),flush=True)
-    print(market,"complete",len(needed),count,flush=True)
-    conn.close()
+    print(market,"complete",len(needed),count,"failed",len(failed),failed,flush=True)
+    if failed:
+        raise RuntimeError((market,"failed dates",failed))
 
 if __name__=="__main__":
     with ThreadPoolExecutor(2) as pool:
