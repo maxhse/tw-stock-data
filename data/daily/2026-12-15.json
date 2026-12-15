@@ -4,6 +4,12 @@
   "net_oi_lots": -93429,
   "net_oi_value": -675208424000
  },
+ "tpex_insti": {
+  "dealer": 518264262,
+  "foreign": 5614018421,
+  "total": 5064742213,
+  "trust": -1067540470
+ },
  "twse_insti": {
   "dealer": 533154576,
   "foreign": -8976774451,
