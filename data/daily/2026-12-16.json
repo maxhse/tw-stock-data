@@ -3,5 +3,17 @@
  "taifex_tx": {
   "net_oi_lots": 0,
   "net_oi_value": 0
+ },
+ "tpex_insti": {
+  "dealer": 1362090568,
+  "foreign": 3237715482,
+  "total": 6084813329,
+  "trust": 1485007279
+ },
+ "twse_insti": {
+  "dealer": 3374744213,
+  "foreign": 55664051,
+  "total": 4355004939,
+  "trust": 924596675
  }
 }
