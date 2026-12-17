@@ -9,9 +9,10 @@
 
 ## 排程
 - `daily.yml`：由 cron-job.org 觸發（平日 14:30–18:30 每 15 分鐘、21:05）。**改之前先問 Max**，很多功能共用它。
+- `short.yml`：接在 daily 完成後執行（workflow_run），抓停券、融券借券餘額、券差；21 點後會等到當天資料公布（最多 50 分鐘）。
 - `backfill.yml` 每 6 小時（有 concurrency group）；`tdcc.yml` 週五 21:47、週六 09:17（台北）；`tx_hist.yml` 只能手動執行（台指期日線回補）。
 - GitHub 內建排程不準時，不要依賴。
-- 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
+- 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）、`tw-stock-data-short`（選股頁的觀察資料）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
 
 ## 注意
 - 證交所偶爾會擋 GitHub Actions（例：12/1 14:03–17:03），程式要能重試、缺資料時不要產生錯的檔。

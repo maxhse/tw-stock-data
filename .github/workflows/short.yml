@@ -1,0 +1,46 @@
+name: short
+# 停券預告、融券／借券賣出餘額、當沖券差（tw-terminal「選股 → 觀察資料」用）。程式：engine/short_watch.py
+# 觸發：接在 daily 後面跑，不改 daily.yml。餘額、券差約 21:00–21:30 才公布，所以 21:05 那次之後會在這裡等到齊（最多 50 分鐘）。
+on:
+  workflow_run:
+    workflows: [daily]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: short
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet -r requirements.txt requests certifi
+      - run: python -u engine/short_watch.py --wait 50
+      - name: 提交變更
+        id: commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/short
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git commit -m "停券與券差更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          git pull -q --rebase origin main
+          git push
+      - name: 有新資料 → 發出「tw-stock-data-short」通知（tw-terminal 重算選股頁的觀察資料）
+        if: steps.commit.outputs.changed == 'true' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != ''
+        run: |
+          for repo in ${{ vars.SUBSCRIBERS }}; do
+            curl -sS -o /dev/null -w "通知 $repo：HTTP %{http_code}\n" -X POST \
+              -H "Authorization: Bearer $NOTIFY_TOKEN" -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/$repo/dispatches \
+              -d '{"event_type":"tw-stock-data-short"}'
+          done
