@@ -1,6 +1,6 @@
 name: short
 # 停券預告、融券／借券賣出餘額、當沖券差（tw-terminal「選股 → 觀察資料」用）。程式：engine/short_watch.py
-# 觸發：接在 daily 後面跑，不改 daily.yml。餘額、券差約 21:00–21:30 才公布，所以 21:05 那次之後會在這裡等到齊（最多 50 分鐘）。
+# 觸發：接在 daily 後面跑，不改 daily.yml。餘額、券差約 21:00–21:30 才公布，所以 21:30 那次之後會在這裡等到齊（最多 50 分鐘）。
 on:
   workflow_run:
     workflows: [daily]
