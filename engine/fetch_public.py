@@ -45,8 +45,16 @@ def twse_topup():
     """用證交所官方的當月、上月日線補上 Yahoo 還沒更新的交易日。失敗不影響其餘流程。"""
     path = PUB / "twii.csv"
     rows = {r[0]: r for r in csv.reader(open(path)) if r and r[0] != "date"}
+    yahoo_days = set(rows)   # 呼叫前 fetch() 剛用 Yahoo 重寫過 twii.csv
+    # Yahoo 會漏掉部分交易日（補班的週六、2019-09-09、2021-04-06…），而 twii.csv 是交易日曆，
+    # 漏掉的日子所有資料都不會抓。這些日子用證交所官方值存在 twii_extra.csv，每次都併回來。
+    extra_path = PUB / "twii_extra.csv"
+    extra = {r[0]: r for r in csv.reader(open(extra_path)) if r and r[0] != "date"} if extra_path.exists() else {}
+    for k, r in extra.items():
+        rows.setdefault(k, r)
     now = datetime.now(timezone(timedelta(hours=8)))
-    added = 0
+    old = f"{now - timedelta(days=7):%Y-%m-%d}"
+    added = n_extra = 0
     for m in (now.replace(day=1) - timedelta(days=1), now):
         try:
             j = json.loads(get(f"https://www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date={m:%Y%m}01&response=json"))
@@ -55,11 +63,16 @@ def twse_topup():
                 key = f"{int(y) + 1911}-{mo}-{da}"
                 added += key not in rows
                 rows[key] = [key] + [round(float(x.replace(",", "")), 2) for x in (o, h, l, c)]
+                if key <= old and key not in extra and key not in yahoo_days:   # Yahoo 一週後仍沒有 → 永久記下
+                    extra[key] = rows[key]; n_extra += 1
         except Exception as e:  # noqa: BLE001
             print(f"twse {m:%Y-%m} failed: {e}")
     with open(path, "w", newline="") as f:
         w = csv.writer(f); w.writerow(["date", "open", "high", "low", "close"]); w.writerows(rows[k] for k in sorted(rows))
-    print(f"twii ← twse 官方補 {added} 天，最新 {max(rows)}")
+    if n_extra:
+        with open(extra_path, "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["date", "open", "high", "low", "close"]); w.writerows(extra[k] for k in sorted(extra))
+    print(f"twii ← twse 官方補 {added} 天（含 twii_extra {len(extra)} 天，本次新記 {n_extra} 天），最新 {max(rows)}")
 
 
 def taifex_fx():
