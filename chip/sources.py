@@ -368,4 +368,6 @@ def stock_flows(s, d: date) -> list[dict]:
             })
     if not out:
         raise ValueError("個股買賣超無資料")
+    # 官方每次回傳的列順序可能不同：固定排序，避免內容沒變卻被當成有更新、讓水位白重算
+    out.sort(key=lambda r: (r["m"], r["c"]))
     return out

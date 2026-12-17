@@ -59,7 +59,7 @@ def build_rankings(days):
                 a["m"] = row.get("m") or a["m"]
                 a["f"] += row.get("f") or 0
                 a["t"] += row.get("t") or 0
-        items = [{"c": c, **v} for c, v in agg.items()]
+        items = [{"c": c, **v} for c, v in sorted(agg.items())]  # 金額相同時依代號，順序固定
 
         block = {"days_used": len(used), "complete": len(used) >= w,
                  "from": used[0] if used else None,
