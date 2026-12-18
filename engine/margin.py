@@ -8,7 +8,8 @@
   python3 engine/margin.py backfill 40    → 由新到舊回補到 2014（跑 40 分鐘為止）
   python3 engine/margin.py build          → 只彙整 → data/public/margin_ratio.csv
 
-每日原始資料存在 data/market/margin/<年>/<日期>.json.gz（張數與融資金額，元）。
+每日原始資料存在 data/market/margin/<年>/<日期>.json.gz（融資餘額張數 shares、當日融資買進張數 buy、融資金額 loan 元）。
+buy 給 tw-terminal 估個股融資成本（前 150 大斷頭燈）。2026-12-18 補齊 2014 年起的歷史。
 """
 from __future__ import annotations
 
@@ -41,7 +42,7 @@ def twse_margin(d: date) -> dict | None:
                 {"date": f"{d:%Y%m%d}", "selectType": "ALL", "response": "json"})
     if j.get("stat") != "OK":
         return None
-    loan, shares = None, {}
+    loan, shares, buy = None, {}, {}
     for t in j.get("tables") or []:
         title, fields, rows = t.get("title") or "", t.get("fields") or [], t.get("data") or []
         if "信用交易統計" in title:
@@ -55,7 +56,10 @@ def twse_margin(d: date) -> dict | None:
                 c, v = str(r[0]).strip(), _lots(r[bi])
                 if v:
                     shares[c] = v
-    return {"loan": loan, "shares": shares} if loan and shares else None
+                b = _lots(r[2])                    # 融資買進（張）：估個股融資成本用
+                if b:
+                    buy[c] = b
+    return {"loan": loan, "shares": shares, "buy": buy} if loan and shares else None
 
 
 def tpex_margin(d: date) -> dict | None:
@@ -64,17 +68,19 @@ def tpex_margin(d: date) -> dict | None:
     rows, fields = t.get("data") or [], t.get("fields") or []
     if not rows:
         return None
-    bi = fields.index("資餘額")
-    shares = {}
+    bi, ki = fields.index("資餘額"), fields.index("資買")
+    shares, buy = {}, {}
     for r in rows:
-        c, v = str(r[0]).strip(), _lots(r[bi])
+        c, v, b = str(r[0]).strip(), _lots(r[bi]), _lots(r[ki])
         if v:
             shares[c] = v
+        if b:
+            buy[c] = b
     loan = None
     for r in t.get("summary") or []:
         if "融資金" in "".join(str(x) for x in r[:2]):
             loan = MK.num(r[bi]) * 1000
-    return {"loan": loan, "shares": shares} if loan and shares else None
+    return {"loan": loan, "shares": shares, "buy": buy} if loan and shares else None
 
 
 def get(d: date) -> bool:
