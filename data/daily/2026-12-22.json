@@ -1,7 +1,19 @@
 {
  "date": "2026-12-22",
  "taifex_tx": {
-  "net_oi_lots": 0,
-  "net_oi_value": 0
+  "net_oi_lots": -105166,
+  "net_oi_value": -818770423000
+ },
+ "tpex_insti": {
+  "dealer": 42457301,
+  "foreign": -2670686582,
+  "total": 1087160812,
+  "trust": 3715390093
+ },
+ "twse_insti": {
+  "dealer": 11549298,
+  "foreign": -15810879436,
+  "total": -19127028597,
+  "trust": -3327698459
  }
 }
