@@ -273,7 +273,7 @@ def main():
     what, a = sys.argv[1], sys.argv[2:]
     today = now().date()
     if what == "msg":
-        finish(msg_range(date.fromisoformat(a[0]), date.fromisoformat(a[1])), False)
+        finish(msg_range(date.fromisoformat(a[0]), date.fromisoformat(a[1]) + timedelta(days=1)), False)   # 最後一天 17:30 以後的在隔天那頁
     if what == "conf":
         ms, y = [], a[0]
         while y <= a[1]:
