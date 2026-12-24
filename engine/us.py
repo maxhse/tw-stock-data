@@ -89,6 +89,8 @@ EXTRA = {   # 只出現在題材裡的個股
     "ALB": "雅保", "SCCO": "南方銅業", "B": "巴里克", "AEM": "伊格爾", "BABA": "阿里巴巴", "PDD": "拼多多", "JD": "京東", "BIDU": "百度",
     "CHT": "中華電ADR", "HIMX": "奇景",
 }
+TECH = set("semi mem optic hw soft net "   # 類股頁左側列表分兩段：這些是科技類，其他是非科技
+           "aichip foundry hbm equip osat psemi cpo server pcb power csp neo ai sec quant space drone robot adr".split())
 TENORS = ["2", "5", "10", "20", "30"]
 SYMS = list(dict.fromkeys(s for _, items in [("", INDEX), ("", ETF)] + [(g, it) for g, _, it in GROUPS] for s, _ in items) | dict.fromkeys(EXTRA))
 
@@ -233,8 +235,8 @@ def main():
         return out
 
     doc = {"as_of": days[-1], "days": days, "index": pack(INDEX), "etf": pack(ETF),
-           "groups": [{"id": g, "name": n, "rows": pack(items, True)} for g, n, items in GROUPS],
-           "extra": pack(EXTRA.items()), "themes": [{"id": g, "name": n, "syms": syms.split()} for g, n, syms in THEMES],
+           "groups": [{"id": g, "name": n, "tech": g in TECH, "rows": pack(items, True)} for g, n, items in GROUPS],
+           "extra": pack(EXTRA.items()), "themes": [{"id": g, "name": n, "tech": g in TECH, "syms": syms.split()} for g, n, syms in THEMES],
            "bonds": bonds(old.get("bonds", {}))}
     if old.get("as_of", "") > doc["as_of"]:
         print("比現有的舊，不覆蓋"); return 0
