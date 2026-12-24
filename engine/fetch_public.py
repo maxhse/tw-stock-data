@@ -3,6 +3,8 @@ import csv, io, json, sys, time, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+from us_common import finmind, last_closed
+
 PUB = Path(__file__).resolve().parents[1] / "data" / "public"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 
@@ -39,6 +41,35 @@ def fetch(name, sources, cols):
         except Exception as e:  # noqa: BLE001
             print(f"{name} ← {label} failed: {e}")
     return False
+
+
+def us(fn):
+    """美股來源共用：丟掉還沒收盤的那根。台北 22:30 那次執行時美股剛開盤，Yahoo 會給盤中價。"""
+    end = last_closed()
+    return [r for r in fn() if r[0] <= end]
+
+
+def read_rows(name):
+    path = PUB / f"{name}.csv"
+    return {r[0]: r for r in csv.reader(open(path)) if r and r[0] != "date"} if path.exists() else {}
+
+
+def us_topup(name, sym, old, days=30):
+    """Yahoo 偶爾整天沒有值（例：2026-12-22），而 fetch() 每次都整檔重寫 → 缺的日子補回來：
+    最近 days 天先用 FinMind，其餘沿用重寫前的舊檔 old。失敗不影響其餘流程。"""
+    rows, fm = read_rows(name), {}
+    try:
+        fm = finmind(sym, f"{datetime.now() - timedelta(days=days):%Y-%m-%d}")
+    except Exception as e:  # noqa: BLE001
+        print(f"{name} FinMind 補缺失敗，缺的日子先沿用舊檔：{e}")
+    have, end = set(rows), last_closed()
+    rows.update({d: [d, round(c, 2)] for d, c in fm.items() if d not in have})
+    rows.update({d: r for d, r in old.items() if d not in rows and d <= end})
+    added = sorted(set(rows) - have)
+    if added:
+        with open(PUB / f"{name}.csv", "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["date", name]); w.writerows(rows[k] for k in sorted(rows))
+    print(f"{name} 補 {len(added)} 天 {added[-5:]}，最新 {max(rows)}")
 
 
 def twse_topup():
@@ -106,8 +137,11 @@ def taifex_fx():
 
 
 ok1 = fetch("twii", [("yahoo", lambda: yahoo("%5ETWII", 8)), ("stooq", lambda: stooq("^twse"))], ["open", "high", "low", "close"])
-ok2 = fetch("sox", [("yahoo", lambda: yahoo("%5ESOX", -5)), ("stooq", lambda: stooq("^sox"))], ["sox"])
-fetch("nasdaq", [("yahoo", lambda: yahoo("%5EIXIC", -5)), ("stooq", lambda: stooq("^ndq"))], ["nasdaq"])
+old_sox, old_ndq = read_rows("sox"), read_rows("nasdaq")   # fetch() 會整檔重寫，先記下舊的
+ok2 = fetch("sox", [("yahoo", lambda: us(lambda: yahoo("%5ESOX", -5))), ("stooq", lambda: us(lambda: stooq("^sox")))], ["sox"])
+fetch("nasdaq", [("yahoo", lambda: us(lambda: yahoo("%5EIXIC", -5))), ("stooq", lambda: us(lambda: stooq("^ndq")))], ["nasdaq"])
+us_topup("sox", "^SOX", old_sox)
+us_topup("nasdaq", "^IXIC", old_ndq)
 
 
 def fred(series):
@@ -120,7 +154,7 @@ def fred(series):
     return out
 
 
-fetch("us10y", [("fred", lambda: fred("DGS10")), ("yahoo", lambda: yahoo("%5ETNX", -5))], ["us10y"])
+fetch("us10y", [("fred", lambda: fred("DGS10")), ("yahoo", lambda: us(lambda: yahoo("%5ETNX", -5)))], ["us10y"])
 try:
     taifex_fx()
 except Exception as e:  # noqa: BLE001
