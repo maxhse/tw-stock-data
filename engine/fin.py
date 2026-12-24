@@ -8,17 +8,22 @@
 
 用法：
   python engine/fin.py quarter 2024Q3 [--zip 檔案]   抓一季並寫檔
-  python engine/fin.py missing                        列出還沒抓、已經有整批檔的季度（給 workflow 用）
-  python engine/fin.py index                          更新 data/fin/items.csv（科目字典）
+  python engine/fin.py due                            列出整批檔有更新的季度（給 workflow 用）
+  python engine/fin.py index                          合併各季結果：科目字典 items.csv、builds.csv、seen.csv
+
+每家公司公布的日子不同，怎麼跟上：觀測站只要有公司新交或更正，隔天凌晨約 02:30 就重新產生那一季的整批檔。
+due 只讀每個整批檔開頭的產生時間（不下載整包），和 builds.csv 記的不同才重抓；所以不用猜申報期限，遲交和事後更正也抓得到。
 
 輸出（數字照申報內容，不做任何推算；說明見 data/fin/README.md）：
   data/fin/full/<季>.parquet   全部科目：co, stmt(BS/IS/CF), code, item, v, q
   data/fin/meta/<季>.csv.gz      每份財報的基本資料：產業別、合併或個別、期間、核閱日期、幣別
   data/fin/core/<季>.csv.gz      常用科目一間公司一列（金控、銀行、保險、證券已對到各自的科目）
+  data/fin/builds.csv            各季目前用的是哪一天產生的整批檔（full 是全部科目檔用的那一份）
+  data/fin/seen.csv              每家公司哪天開始看得到（new）、哪天更正過（fix），2026Q4 起完整
 """
-import contextlib, csv, gzip, io, os, re, subprocess, sys, time, zipfile
+import contextlib, csv, gzip, io, json, os, re, struct, subprocess, sys, time, zipfile
 from concurrent.futures import ProcessPoolExecutor
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 import pandas as pd
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "fin")
@@ -30,7 +35,9 @@ KIND = {"cr": 0, "ir": 1, "er": 2}          # 合併優先，沒有合併報表�
 # ---------------------------------------------------------------- 常用科目：各產業別的會計代號
 #  ci 一般、bd 證券期貨、basi 銀行、fh 金控、ins 保險、mim 異業。元組＝依序找第一個有值的。
 #  金融業沒有「營業成本、毛利、流動資產」，那些欄位留空，不硬湊。
-MIN = int(os.environ.get("FIN_MIN", 1000))   # 一季少於這個份數＝整批檔還沒產生完整
+MIN = 1000        # 申報期已過的季度少於這個份數＝整批檔不完整
+SEASON = 130      # 季末後幾天內算申報期（年報期限是季末後 90 天，多留一個多月給遲交的）
+FULL_DAYS = 7     # full 一份約 2 MB，申報期間隔這麼多天才更新一次，免得 repo 長太快；core、meta 每次都更新
 SECS = ("ci", "bd", "basi", "fh", "ins", "mim")
 CORE = [  # 欄名, 報表, 中文, ci, bd, basi, fh, ins, mim
     ("assets", "BS", "資產總計", "1XXX", "906001", "10000", "19999", "1XXXX", "1XXX"),
@@ -98,6 +105,72 @@ def fetch(q, out, tries=12):
         print(f"{q} 第 {i + 1} 次沒拿到 zip（{os.path.getsize(out) if os.path.exists(out) else 0} bytes），等 {w} 秒", flush=True)
         time.sleep(w)
     return False
+
+
+# ---------------------------------------------------------------- 哪些季度有更新
+def today():
+    return datetime.now(timezone(timedelta(hours=8))).date()
+
+
+def season_end(q):
+    """季末日"""
+    return date(int(q[:4]), *((3, 31), (6, 30), (9, 30), (12, 31))[int(q[5]) - 1])
+
+
+def dos(t, d):
+    """zip 檔頭的時間格式 → 2026-12-24 02:31"""
+    return f"{(d >> 9) + 1980}-{d >> 5 & 15:02d}-{d & 31:02d} {t >> 11:02d}:{t >> 5 & 63:02d}"
+
+
+def peek(q, tries=4):
+    """整批檔的產生時間：只讀開頭幾十個 bytes 就斷線。回傳 ""＝還沒有這一季；None＝沒問到（被限流）"""
+    for i in range(tries):
+        p = subprocess.Popen(["curl", "-sS", "-m", "60", "-A", "Mozilla/5.0", URL.format(q=q, y=q[:4])],
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        b = p.stdout.read(900)
+        p.kill()
+        p.wait()
+        if b[:4] == b"PK\x03\x04":
+            return dos(*struct.unpack("<HH", b[10:14]))
+        if "檔案不存在" in b.decode("utf-8", "ignore"):
+            return ""
+        if i < tries - 1:
+            time.sleep(15)
+    return None
+
+
+def builds():
+    p = os.path.join(ROOT, "builds.csv")
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return {r["q"]: r for r in csv.DictReader(f)}
+
+
+def full_old(b, day):
+    """full 該更新了嗎：沒有，或距離上次用的整批檔已經滿 FULL_DAYS 天"""
+    return not b or not b["full"] or (day - date.fromisoformat(b["full"][:10])).days >= FULL_DAYS
+
+
+def due(day=None, look=peek, pause=8):
+    """要重抓的季度。最近 6 季每天看；更早的季度（偶爾有人更正舊財報）分 7 天輪流看一遍"""
+    day = day or today()
+    qs = [f"{y}Q{i}" for y in range(2013, day.year + 1) for i in (1, 2, 3, 4)]
+    qs = [q for q in qs if season_end(q) < day]
+    B, out, fail = builds(), [], []
+    ask = [q for i, q in enumerate(qs) if q not in B or i >= len(qs) - 6 or i % 7 == day.toordinal() % 7]
+    for q in ask:
+        t = look(q)
+        time.sleep(pause)
+        b = B.get(q)
+        if t is None:
+            fail.append(q)
+        elif t and (not b or t != b["built"] or (b["full"] != b["built"] and full_old(b, day))):
+            out.append(q)
+    print(f"看了 {len(ask)} 季，要抓：{out or '無'}，沒問到：{fail or '無'}", file=sys.stderr)
+    if len(fail) > len(ask) / 2:
+        sys.exit("::error::觀測站大多沒回應，下一次排程再試")
+    return out
 
 
 # ---------------------------------------------------------------- 解析
@@ -324,6 +397,27 @@ def num(x):
     return str(int(x)) if x == int(x) else repr(x)
 
 
+def load(d, q):
+    p = os.path.join(ROOT, d, f"{q}.csv.gz")
+    if not os.path.exists(p):
+        return []
+    with gzip.open(p, "rt", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def changes(old, new):
+    """[(公司, new 或 fix)]：新公布的公司、常用科目數字有改的公司"""
+    old = {r["co"]: r for r in old}
+    out = []
+    for r in new:
+        o = old.get(r["co"])
+        if not o:
+            out.append((r["co"], "new"))
+        elif any(o[k] != v for k, v in r.items() if k in o and k != "audit"):
+            out.append((r["co"], "fix"))
+    return out
+
+
 def quarter(q, path=None):
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -334,27 +428,29 @@ def quarter(q, path=None):
             return 1
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
+        built = "%d-%02d-%02d %02d:%02d" % min(z.infolist(), key=lambda i: i.header_offset).date_time[:5]
     todo = [n for n in names if FN.search(n)]
     odd = [n for n in names if not FN.search(n)]
     with ProcessPoolExecutor() as ex:
         res = list(ex.map(one, [(path, n) for n in todo], chunksize=16))
     bad = [(r[0], r[3]) for r in res if r[3]]
     ok = sorted((r for r in res if not r[3]), key=lambda r: (r[1]["co"], KIND[r[1]["kind"]], r[1]["fr"]))
-    if len(ok) < MIN:
-        print(f"{q} 只有 {len(ok)} 份，視為整批檔還不完整，不寫檔")
+    now = today()
+    if len(ok) < MIN and (now - season_end(q)).days > SEASON:
+        print(f"::error::{q} 只有 {len(ok)} 份，視為整批檔不完整，不寫檔")
         return 1
-    # 重抓既有的季度時，原本有資料的公司這次讀不到，就整季不寫，免得把好的資料蓋掉
-    old = os.path.join(ROOT, "meta", f"{q}.csv.gz")
-    if bad and os.path.exists(old):
-        with gzip.open(old, "rt", encoding="utf-8") as f:
-            had = {r["co"] for r in csv.DictReader(f)}
-        lost = sorted((had & {FN.search(n).group(5) for n, _ in bad}) - {r[1]["co"] for r in ok})
-        if lost:
-            print(f"::error::{q} 重抓後 {len(lost)} 間原本有資料的公司讀不到，不覆寫：{' '.join(lost[:20])}")
-            for x in bad[:20]:
-                print("  失敗", *x)
-            return 1
-    for d in ("full", "meta", "core"):
+    # 原本有資料、這次卻沒有或讀不到的公司：少數就沿用舊資料，一次少很多＝整批檔或程式有問題，整季不寫
+    b, was = builds().get(q), {d: load(d, q) for d in ("meta", "core")}
+    had = {r["co"] for r in was["core"]}
+    lost = had - {r[1]["co"] for r in ok}
+    if len(lost) > max(20, len(had) * 0.02):
+        print(f"::error::{q} 原本有資料的公司少了 {len(lost)} 間，不覆寫：{' '.join(sorted(lost)[:20])}")
+        for x in bad[:20]:
+            print("  失敗", *x)
+        return 1
+    if lost:
+        print(f"::warning::{q} 有 {len(lost)} 間這次沒讀到，沿用舊資料：{' '.join(sorted(lost))}")
+    for d in ("full", "meta", "core", "_upd"):
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
     seen, meta, core, full, items = set(), [], [], [], {}
     for name, m, rows, _ in ok:
@@ -367,21 +463,34 @@ def quarter(q, path=None):
                 items.setdefault((m["sec"], r[0], r[1], r[2].split("_", 1)[1]), (r[5], r[6]))
         if m["main"]:
             core.append({"co": m["co"], "sec": m["sec"], "kind": m["kind"], "end": m["end"], "audit": m["audit"], **core_row(m, rows)})
+    core = [{k: (str(v) if isinstance(v, (str, date)) else num(v)) for k, v in r.items()} for r in core]
+    log = changes(was["core"], core) if was["core"] or (now - season_end(q)).days <= SEASON else []
+    core = sorted(core + [r for r in was["core"] if r["co"] in lost], key=lambda r: r["co"])
+    meta = sorted(meta + [r for r in was["meta"] if r["co"] in lost], key=lambda r: r["co"])
     t = pd.DataFrame(full, columns=["co", "kind", "stmt", "code", "item", "v", "q"])
+    fp = os.path.join(ROOT, "full", f"{q}.parquet")
+    write_full = full_old(b, date.fromisoformat(built[:10])) or not os.path.exists(fp)
+    if write_full and lost and os.path.exists(fp):
+        o = pd.read_parquet(fp)
+        t = pd.concat([o[o["co"].isin(lost)].astype({c: str for c in ("co", "kind", "stmt", "code", "item")}), t], ignore_index=True)
+        t = t.sort_values("co", kind="stable", ignore_index=True)
     for c in ("co", "kind", "stmt", "code", "item"):
         t[c] = t[c].astype("category")
-    pq.write_table(pa.Table.from_pandas(t, preserve_index=False), os.path.join(ROOT, "full", f"{q}.parquet"), compression="zstd", compression_level=19)
+    if write_full:
+        pq.write_table(pa.Table.from_pandas(t, preserve_index=False), fp, compression="zstd", compression_level=19)
     mc = ["co", "name", "market", "sec", "kind", "main", "start", "end", "audit", "cur", "fr", "m", "n", "unk"]
     with gz(os.path.join(ROOT, "meta", f"{q}.csv.gz")) as f:
         w = csv.DictWriter(f, mc); w.writeheader(); w.writerows(meta)
     with gz(os.path.join(ROOT, "core", f"{q}.csv.gz")) as f:
-        w = csv.DictWriter(f, list(core[0])); w.writeheader()
-        w.writerows({k: (v if isinstance(v, (str, date)) else num(v)) for k, v in r.items()} for r in core)
+        w = csv.DictWriter(f, list(core[0])); w.writeheader(); w.writerows(core)
+    with open(os.path.join(ROOT, "_upd", f"{q}.json"), "w") as f:
+        json.dump({"built": built, "full": built if write_full else b["full"], "log": log}, f)
     if items:                                             # iXBRL 自帶中文科目名稱，先存起來給 index 用
         os.makedirs(os.path.join(ROOT, "_labels"), exist_ok=True)
         with open(os.path.join(ROOT, "_labels", f"{q}.csv"), "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f); w.writerow(["sec", "stmt", "code", "item", "zh", "en"]); w.writerows((*k, *v) for k, v in items.items())
-    print(f"{q}：{len(names)} 份，成功 {len(ok)}（{len(core)} 間公司、{len(t)} 筆科目），失敗 {len(bad)}，檔名不符 {len(odd)}")
+    print(f"{q}：{len(names)} 份，成功 {len(ok)}（{len(core)} 間公司、{len(t)} 筆科目），失敗 {len(bad)}，檔名不符 {len(odd)}；"
+          f"整批檔 {built}，新公布 {sum(k == 'new' for _, k in log)} 間、更正 {sum(k == 'fix' for _, k in log)} 間，full {'已更新' if write_full else '這次不更新'}")
     if bad:
         print(f"::warning::{q} 有 {len(bad)} 份讀取失敗，這些公司沒有資料；修好程式後要指定這一季重抓")
     for x in bad[:20]:
@@ -389,18 +498,6 @@ def quarter(q, path=None):
     for x in odd[:5]:
         print("  檔名不符", x)
     return 0
-
-
-def missing(today=None):
-    """2013Q1 起，申報期限已過（第四季季末後 95 天，其他季 65 天）但還沒有資料的季度"""
-    today = today or date.today()
-    out = []
-    for y in range(2013, today.year + 1):
-        for i, (mm, dd, lag) in enumerate(((3, 31, 65), (6, 30, 65), (9, 30, 65), (12, 31, 95)), 1):
-            q = f"{y}Q{i}"
-            if (today - date(y, mm, dd)).days >= lag and not os.path.exists(os.path.join(ROOT, "full", f"{q}.parquet")):
-                out.append(q)
-    return out
 
 
 # 官方分類標準沒給中文名的科目（多為直接法現金流量，很少公司使用），照代號說明補上
@@ -420,6 +517,28 @@ ZH = {
     "ShorttermProvisionForDecommissioningRestorationAndRehabilitationCosts": "除役、復原及修復成本之短期負債準備",
     "LongtermOnerousContractsProvision": "虧損性合約之長期負債準備",
 }
+
+
+def merge():
+    """各季的 _upd/<季>.json → builds.csv、seen.csv（各季平行跑，不能各自改同一個檔）"""
+    import glob
+    B, add = builds(), []
+    for p in sorted(glob.glob(os.path.join(ROOT, "_upd", "*.json"))):
+        q = os.path.basename(p)[:6]
+        with open(p) as f:
+            u = json.load(f)
+        B[q] = dict(q=q, built=u["built"], full=u["full"])
+        add += [(q, co, u["built"][:10], what) for co, what in u["log"]]
+    with open(os.path.join(ROOT, "builds.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, ["q", "built", "full"], lineterminator="\n"); w.writeheader(); w.writerows(B[q] for q in sorted(B))
+    p = os.path.join(ROOT, "seen.csv")
+    new = not os.path.exists(p)
+    with open(p, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if new:
+            w.writerow(["q", "co", "date", "what"])
+        w.writerows(add)
+    print(f"seen.csv 加 {len(add)} 筆")
 
 
 def index():
@@ -452,10 +571,11 @@ def index():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[:1] == ["missing"]:
-        print(*missing())
+    if a[:1] == ["due"]:
+        print(*due())
         sys.exit()
     if a[:1] == ["index"]:
+        merge()
         sys.exit(index())
     if a[:1] == ["quarter"]:
         sys.exit(quarter(a[1], a[3] if a[2:3] == ["--zip"] else None))
