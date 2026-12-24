@@ -1,0 +1,40 @@
+name: info
+# 公司資訊：重大訊息、行事曆、內部人、庫藏股、可轉債、新上市櫃、裁罰與經營權 → data/info/（說明在 data/info/README.md），網站「資訊」分頁直接讀。程式：engine/info.py
+# 觸發：接在 daily 後面跑（平日 6 次，不改 daily.yml）；早上、盤中和假日由內建排程補（會晚，當備援）。
+# 只提交 data/info，和其他流程改的檔案分開，不發通知。觀測站限速，一次約 5～10 分鐘。
+on:
+  workflow_run:
+    workflows: [daily]
+    types: [completed]
+  schedule:
+    - cron: "10 0,2,4,14 * * *"   # 台北 08:10、10:10、12:10、22:10
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "回補用，例：msg 2026-06-01 2026-08-31、conf 202501 202512、buyback 2018-01-01、insider 202501 202512；留白＝平常的更新"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: info
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}", sparse-checkout: "engine\ndata/info" }
+      - env: { ARGS: "${{ inputs.args }}" }
+        run: python3 -u engine/info.py ${ARGS:-update}
+      - name: 提交變更（有一項抓不到時，其他項照樣提交）
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/info
+          git diff --cached --quiet && exit 0
+          git commit -q -m "公司資訊 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 10; done
+          exit 1

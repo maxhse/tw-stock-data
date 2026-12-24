@@ -14,6 +14,7 @@
 - `fin.yml` 每天自動檢查（內建排程台北 02:45、04:15，實際會晚幾小時；沒跑到就由平日 14:30 的 daily 完成後補）：財報三表，觀測站整批檔有變的季度才重抓。說明在 `data/fin/README.md`。
 - `rev.yml` 月營收：每次 daily 完成後看一次（每月 16 日以後一天只看 14:30 那次），清晨再看一次並輪流檢查舊月份。說明在 `data/rev/README.md`。
 - `us.yml`：美股分頁的所有資料 → `data/us/`（各檔說明在 `data/us/README.md`；網站直接讀 raw.githubusercontent.com，水位不讀、不發通知）。cron-job.org 週二到週六台北 07:30，內建排程只當備援；Max 在網站改類股成分股（`data/us/groups.json`）時也會觸發。
+- `info.yml` 公司資訊（重大訊息、法說會、股東會、除權息、內部人轉讓、董監持股質押、庫藏股、可轉債、新上市櫃、裁罰、經營權異動）→ `data/info/`（說明在那裡的 README.md）：每次 daily 完成後，加上內建排程台北 08:10、10:10、12:10、22:10（會晚）；網站「資訊」分頁直接讀，不發通知。
 - 美股收盤價一律用 `engine/us_common.py` 的 `last_closed()` 濾掉還沒收盤的那根（daily 22:30 執行時美股剛開盤）。
 - GitHub 內建排程不準時，不要依賴。
 - 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）、`tw-stock-data-short`（選股頁的觀察資料）、`tw-stock-data-fin`（財報、月營收；月營收附 `what: rev`）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
