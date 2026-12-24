@@ -200,12 +200,13 @@ def parse_xml(b):
     return per, rows, notes, units, unk
 
 
-RX_CTX = re.compile(r'(?s)<(?:xbrli:)?context id="([^"]+)".*?</(?:xbrli:)?context>')
-RX_TR = re.compile(r"(?s)<tr.*?</tr>")
-RX_TD = re.compile(r"(?s)<td[^>]*>(.*?)</td>")
-RX_NF = re.compile(r"(?s)<ix:nonFraction ([^>]*)>(.*?)</ix:nonFraction>")
+# 少數公司的檔案標籤是全小寫（startdate、nonfraction、contextref），所以一律不分大小寫
+RX_CTX = re.compile(r'(?si)<(?:xbrli:)?context\s+id="([^"]+)".*?</(?:xbrli:)?context>')
+RX_TR = re.compile(r"(?si)<tr.*?</tr>")
+RX_TD = re.compile(r"(?si)<td[^>]*>(.*?)</td>")
+RX_NF = re.compile(r"(?si)<ix:nonFraction\s([^>]*)>(.*?)</ix:nonFraction>")
 RX_AT = re.compile(r'(\w+)="([^"]*)"')
-RX_NN = re.compile(r'(?s)<ix:nonNumeric [^>]*?name="[^":]+:(\w+)"[^>]*>(.*?)</ix:nonNumeric>')
+RX_NN = re.compile(r'(?si)<ix:nonNumeric\s[^>]*?name="[^":]+:(\w+)"[^>]*>(.*?)</ix:nonNumeric>')
 STM = (("資產負債表", "BS"), ("綜合損益表", "IS"), ("現金流量表", "CF"))
 
 
@@ -214,17 +215,17 @@ def parse_html(b):
     ctx = {}
     for m in RX_CTX.finditer(s):
         x = m.group(0)
-        if "explicitMember" in x or "typedMember" in x:
+        if re.search("(?i)explicitmember|typedmember", x):
             continue
-        i = re.search(r"instant>\s*([\d-]+)", x)
+        i = re.search(r"(?i)instant>\s*([\d-]+)", x)
         ctx[m.group(1)] = (None, day(i.group(1))) if i else \
-            (day(re.search(r"startDate>\s*([\d-]+)", x).group(1)), day(re.search(r"endDate>\s*([\d-]+)", x).group(1)))
+            (day(re.search(r"(?i)startdate>\s*([\d-]+)", x).group(1)), day(re.search(r"(?i)enddate>\s*([\d-]+)", x).group(1)))
     notes, units = {}, {}
     for m in RX_NN.finditer(s):
         if len(m.group(2)) < 400:
             notes.setdefault(m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip())
     raw, order, seen = [], [], set()
-    for t in re.findall(r"(?s)<table.*?</table>", s):
+    for t in re.findall(r"(?si)<table.*?</table>", s):
         h = re.sub(r"<[^>]+>", "", t[:600])
         st = next((v for k, v in STM if k in h), None)
         if not st or st in seen:
@@ -236,21 +237,21 @@ def parse_html(b):
                 continue
             td = RX_TD.findall(tr)
             code = re.sub(r"<[^>]+>", "", td[0]).strip()
-            zh = re.search(r'(?s)class="zh">(.*?)</span>', td[1])
-            en = re.search(r'(?s)class="en">(.*?)</span>', td[1])
+            zh = re.search(r'(?si)class="zh">(.*?)</span>', td[1])
+            en = re.search(r'(?si)class="en">(.*?)</span>', td[1])
             vals, el = {}, None
             for at, x in nf:
-                a = dict(RX_AT.findall(at))
+                a = {k.lower(): v for k, v in RX_AT.findall(at)}
                 el = a["name"].replace(":", "_", 1)
                 x = re.sub(r"<[^>]+>|[,\s]", "", x)
-                if a["contextRef"] not in ctx or not x or x == "-":
+                if a["contextref"] not in ctx or not x or x == "-":
                     continue
                 n = float(x) * 10 ** int(a.get("scale") or 0)
                 n = -n if a.get("sign") == "-" else n
-                vals[ctx[a["contextRef"]]] = round(n, 4)
-                units[a["unitRef"]] = units.get(a["unitRef"], 0) + 1
-                order.append((el, a["contextRef"]))
-            raw.append((st, code, el, vals, (zh.group(1) if zh else ""), (en.group(1).strip() if en else "")))
+                vals[ctx[a["contextref"]]] = round(n, 4)
+                units[a["unitref"]] = units.get(a["unitref"], 0) + 1
+                order.append((el, a["contextref"]))
+            raw.append((st, code, el, vals, ("".join(re.split(r"[\r\n]\s*", zh.group(1))) if zh else ""), (" ".join(en.group(1).split()) if en else "")))
     per = periods(ctx, order)
     if not per:
         return None, [], notes, units, 0
