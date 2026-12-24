@@ -30,6 +30,7 @@ KIND = {"cr": 0, "ir": 1, "er": 2}          # 合併優先，沒有合併報表�
 # ---------------------------------------------------------------- 常用科目：各產業別的會計代號
 #  ci 一般、bd 證券期貨、basi 銀行、fh 金控、ins 保險、mim 異業。元組＝依序找第一個有值的。
 #  金融業沒有「營業成本、毛利、流動資產」，那些欄位留空，不硬湊。
+MIN = int(os.environ.get("FIN_MIN", 1000))   # 一季少於這個份數＝整批檔還沒產生完整
 SECS = ("ci", "bd", "basi", "fh", "ins", "mim")
 CORE = [  # 欄名, 報表, 中文, ci, bd, basi, fh, ins, mim
     ("assets", "BS", "資產總計", "1XXX", "906001", "10000", "19999", "1XXXX", "1XXX"),
@@ -82,10 +83,10 @@ CORE = [  # 欄名, 報表, 中文, ci, bd, basi, fh, ins, mim
 MARKET = {"Listed company": "上市", "Over-the-counter": "上櫃", "Public company": "公開發行", "Non-public company": "非公開發行"}
 
 
-def fetch(q, out, tries=8):
+def fetch(q, out, tries=12):
     """下載一季的整批檔。觀測站短時間多次請求會回 307 警告頁，等一下再試。"""
     for i in range(tries):
-        subprocess.run(["curl", "-sS", "-m", "1500", "-A", "Mozilla/5.0", "-o", out,
+        subprocess.run(["curl", "-sS", "-m", "1500", "-Y", "2000", "-y", "60", "-A", "Mozilla/5.0", "-o", out,
                         URL.format(q=q, y=q[:4])], check=False)
         try:
             with zipfile.ZipFile(out) as z:
@@ -93,8 +94,9 @@ def fetch(q, out, tries=8):
                     return True
         except (zipfile.BadZipFile, FileNotFoundError):
             pass
-        print(f"{q} 第 {i + 1} 次沒拿到 zip，等 {30 * (i + 1)} 秒", flush=True)
-        time.sleep(30 * (i + 1))
+        w = 20 if i < 4 else 90
+        print(f"{q} 第 {i + 1} 次沒拿到 zip（{os.path.getsize(out) if os.path.exists(out) else 0} bytes），等 {w} 秒", flush=True)
+        time.sleep(w)
     return False
 
 
@@ -142,25 +144,24 @@ def pick(vals, per):
 
 
 def parse_xml(b):
+    """只看元素的本地名和前綴：2013 年約有一百多份檔案的命名空間寫法不合規定，照命名空間比對會整份讀不到"""
     from lxml import etree
     t = etree.fromstring(b, etree.XMLParser(huge_tree=True, recover=True))
-    X = "{http://www.xbrl.org/2003/instance}"
-    pre = {u: p for p, u in t.nsmap.items() if p}
+    ln = lambda e: etree.QName(e).localname if isinstance(e.tag, str) else ""        # noqa: E731
     ctx, facts, notes, units = {}, {}, {}, {}
     ver = sec = ""
     order = []
     for e in t:
-        if not isinstance(e.tag, str):
+        k = ln(e)
+        if not k:
             continue
-        if e.tag == X + "context":
-            if e.find(X + "scenario") is not None or e.find(X + "entity/" + X + "segment") is not None:
+        if k == "context":
+            x = {ln(i): (i.text or "").strip() for i in e.iter()}
+            if "scenario" in x or "segment" in x:
                 continue
-            p = e.find(X + "period")
-            i = p.findtext(X + "instant")
-            ctx[e.get("id")] = (None, day(i.strip())) if i else \
-                (day(p.findtext(X + "startDate").strip()), day(p.findtext(X + "endDate").strip()))
+            ctx[e.get("id")] = (None, day(x["instant"])) if "instant" in x else (day(x["startDate"]), day(x["endDate"]))
             continue
-        if e.tag.endswith("schemaRef"):
+        if k == "schemaRef":
             m = re.search(r"tifrs-([a-z]+)-(?:\w+-)?(\d{4}-\d\d-\d\d)", e.get("{http://www.w3.org/1999/xlink}href") or "")
             if m:
                 sec, ver = m.group(1), m.group(2).replace("-", "")
@@ -168,16 +169,13 @@ def parse_xml(b):
         c = e.get("contextRef")
         if not c or not (e.text or "").strip():
             continue
-        ns, ln = e.tag[1:].split("}")
-        el = f"{pre.get(ns, '?')}_{ln}"
         if e.get("unitRef"):
-            if c not in ctx and "_" in c:
-                continue
+            el = f"{e.prefix}_{k}"
             order.append((el, c))
             facts.setdefault(el, {})[c] = e.text.strip()
             units[e.get("unitRef")] = units.get(e.get("unitRef"), 0) + 1
         else:
-            notes.setdefault(ln, e.text.strip())
+            notes.setdefault(k, e.text.strip())
     per = periods(ctx, order)
     if not per:
         return None, [], notes, units, 0
@@ -340,7 +338,7 @@ def quarter(q, path=None):
         res = list(ex.map(one, [(path, n) for n in todo], chunksize=16))
     bad = [(r[0], r[3]) for r in res if r[3]]
     ok = sorted((r for r in res if not r[3]), key=lambda r: (r[1]["co"], KIND[r[1]["kind"]], r[1]["fr"]))
-    if len(ok) < 1000:
+    if len(ok) < MIN:
         print(f"{q} 只有 {len(ok)} 份，視為整批檔還不完整，不寫檔")
         return 1
     for d in ("full", "meta", "core"):

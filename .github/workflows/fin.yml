@@ -11,7 +11,7 @@ on:
         default: ""
   push:
     branches: [feat/financials]
-    paths: [.github/workflows/fin.yml]
+    paths: [.github/workflows/fin.yml, engine/fin.py]
 permissions:
   contents: write
 concurrency:
