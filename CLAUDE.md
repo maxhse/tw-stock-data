@@ -11,7 +11,7 @@
 - `daily.yml`：由 cron-job.org 觸發（平日 14:30、15:30、17:30、18:30、21:30、22:30；2026-12-17 起）。**改之前先問 Max**，很多功能共用它。
 - `short.yml`：接在 daily 完成後執行（workflow_run），抓停券、融券借券餘額、券差；21 點後會等到當天資料公布（最多 50 分鐘）。
 - `backfill.yml` 每 6 小時（有 concurrency group）；`tdcc.yml` 週五 21:47、週六 09:17（台北）；`tx_hist.yml` 只能手動執行（台指期日線回補）。
-- `fin.yml` 只能手動執行：財報三表（觀測站 XBRL 整批檔，全部公司），每季申報期限後跑一次；說明在 `data/fin/README.md`。
+- `fin.yml` 每天自動檢查（內建排程台北 02:45、04:15，實際會晚幾小時；沒跑到就由平日 14:30 的 daily 完成後補）：財報三表，觀測站整批檔有變的季度才重抓。說明在 `data/fin/README.md`。
 - GitHub 內建排程不準時，不要依賴。
 - 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）、`tw-stock-data-short`（選股頁的觀察資料）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
 
