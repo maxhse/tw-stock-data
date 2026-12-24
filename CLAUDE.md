@@ -12,6 +12,8 @@
 - `short.yml`：接在 daily 完成後執行（workflow_run），抓停券、融券借券餘額、券差；21 點後會等到當天資料公布（最多 50 分鐘）。
 - `backfill.yml` 每 6 小時（有 concurrency group）；`tdcc.yml` 週五 21:47、週六 09:17（台北）；`tx_hist.yml` 只能手動執行（台指期日線回補）。
 - `fin.yml` 每天自動檢查（內建排程台北 02:45、04:15，實際會晚幾小時；沒跑到就由平日 14:30 的 daily 完成後補）：財報三表，觀測站整批檔有變的季度才重抓。說明在 `data/fin/README.md`。
+- `us.yml`：美股指數、類股、台股相關個股收盤 → `data/us/latest.json`（網站大盤頁「美股」直接讀 raw.githubusercontent.com；水位不讀、不發通知）。cron-job.org 週二到週六台北 06:30，內建排程只當備援。
+- 美股收盤價一律用 `engine/us_common.py` 的 `last_closed()` 濾掉還沒收盤的那根（daily 22:30 執行時美股剛開盤）。
 - GitHub 內建排程不準時，不要依賴。
 - 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）、`tw-stock-data-short`（選股頁的觀察資料）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
 
