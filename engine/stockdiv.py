@@ -152,17 +152,18 @@ def judge(title, t):
 
 
 # ---------- 把公告接成一案一案 ----------
-def build(msgs, pending, known):
+def build(msgs, pending, known, cal):
     """msgs：[(日期, 時間 HH:MM, 代號, 簡稱, 市場, 主旨, 判讀)] 由舊到新；known：{代號: [(董事會日, 除權日)]} 歷史檔已有的"""
     ev = [dict(e) for e in pending]
     for d, hm, code, name, mkt, title, z in msgs:
         if any((a or b) <= d <= b for a, b in known.get(code, [])):
             continue
-        mine = [e for e in ev if e["code"] == code and not (e.get("ex") and e["ex"] < d) and e.get("D1", "") <= d]
+        mine = [e for e in ev if e["code"] == code and not (e.get("ex") and e["ex"] < d) and e.get("D1", "") <= d
+                and not (e.get("off") and e.get("D2") and "D2" not in z)]                   # 基準日公告後又取消的，再決議配股算新的一案
         e = next((x for x in mine if not (z.get("period") and x.get("period") and z["period"] != x["period"])), None)
         if "D1" in z and "D2" not in z and z["D1"] == 0:              # 後來的公告改成不配股
             same = z["period"] == e.get("period") if e and z["period"] and e.get("period") else re.search(r"變更|修正|更正|撤|取消|終止", title)
-            if e and same and not e.get("D2"):
+            if e and (same if not e.get("D2") else re.search(r"撤回|撤銷|取消|終止", title)):     # 公告過基準日的，要寫明取消才算
                 e["off"] = d
             continue
         if "D2" in z and "D1" not in z:
@@ -179,12 +180,17 @@ def build(msgs, pending, known):
                 e["stock"] = e["plan"] = z["D1"]
             e["period"] = e.get("period") or z["period"]
         if "D2" in z:
+            e.pop("off", None)
             if e.get("D2") and e["base"] != z["base"]:
                 e.setdefault("first", e["D2"])
             if not e.get("D2") or e["base"] != z["base"]:
-                e |= {"D2": d, "t2": hm, "s2": title, "base": z["base"], "ex": z["ex"]}
+                e |= {"D2": d, "t2": hm, "s2": title, "base": z["base"], "ex": z["ex"] or cal.ex_from_base(z["base"])}
+                e.pop("guess", None)
+                if not z["ex"]:                                       # 沒寫除權日，先推算：下一年度的公告才不會接到這一案
+                    e["guess"] = 1
             elif z["ex"]:
                 e["ex"] = z["ex"]
+                e.pop("guess", None)
             a, plan = z["D2"], e.get("plan")
             if a and plan and not 0.7 < a / plan < 1.3:                # 有公司把 0.5 打成 0.05
                 e["odd"], a = a, plan
@@ -199,8 +205,6 @@ def finish(ev, cal, real, today):
         if not e.get("D2") and e["D1"] < old:                         # 一年多沒下文（常是股東會改發現金、沒有另外公告）
             e.setdefault("off", (date.fromisoformat(e["D1"]) + timedelta(days=400)).isoformat())
         if e.get("D2"):
-            if not e["ex"]:
-                e["ex"], e["guess"] = cal.ex_from_base(e["base"]), 1
             e["buy"], e["last"] = cal.step(e["D2"], 1), cal.step(e["ex"], -1)
         r = real.get((e["code"], e.get("ex")))
         if r:
@@ -228,7 +232,8 @@ def main():
         known.setdefault(r["code"], []).append((r["board_date"] or r["record_ann_date"], r["ex_date"]))
     real = {(r["code"], r["date"]): round(float(r["stock"]) * 10, 6) for r in rows("market/exdiv.csv") if r["stock"] and float(r["stock"]) > 0 and r["date"] >= "2026-12"}
     idx = load("info/index.json")
-    ev = finish(build(msgs, load("dividend/stock_pending.json", {"items": []})["items"], known), Calendar(), real, idx["updated"][:10])
+    cal = Calendar()
+    ev = finish(build(msgs, load("dividend/stock_pending.json", {"items": []})["items"], known, cal), cal, real, idx["updated"][:10])
     doc = {"checked": idx["updated"], "since": days[0], "items": ev}
     with open(OUT + ".tmp", "w", encoding="utf-8", newline="\n") as fh:
         j = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
