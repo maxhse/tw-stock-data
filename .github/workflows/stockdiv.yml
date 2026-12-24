@@ -1,0 +1,40 @@
+name: stockdiv
+# 配股公告監控：從重大訊息認出「董事會決議配股」和「公告除權基準日」的日期、時間 → data/dividend/stock_live.json（說明在 data/dividend/README.md）
+# 觸發：每次 info（重大訊息）更新完就跑，不另外連觀測站，約 20 秒。tw-terminal 網站直接讀結果，不發通知。
+on:
+  workflow_run:
+    workflows: [info]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stockdiv
+  cancel-in-progress: false
+jobs:
+  update:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
+          sparse-checkout: |
+            engine
+            data/info
+            data/dividend
+            data/market/exdiv.csv
+            data/attention/holidays.csv
+          sparse-checkout-cone-mode: false
+      - run: python3 engine/stockdiv.py
+      - name: 提交變更
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/dividend/stock_live.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "配股公告 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          B=$(git rev-parse --abbrev-ref HEAD)
+          for t in 1 2 3 4 5; do git pull -q --rebase origin "$B" && git push -q origin "HEAD:$B" && exit 0; sleep 10; done
+          exit 1
