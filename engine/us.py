@@ -1,5 +1,5 @@
 """美股分頁：指數、類股 ETF、類股成分股（data/us/groups.json）的近 60 天開高低收，加美國公債殖利率 → data/us/latest.json（水位模型不讀）。
-最後順便做熱力圖（us_heatmap.py → data/us/heatmap.json）和每檔的歷史日 K（us_k.py → data/us/k/）。
+最後順便做熱力圖（us_heatmap.py → data/us/heatmap.json）和每檔的日 K（us_k.py → data/us/k/、k_new.json）。
 股價先用 Yahoo，缺的日子沿用上次存的，再缺才用 FinMind；公債用美國財政部，失敗改用 FinMind。漲跌幅由網站自己算。"""
 import csv, io, json, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
