@@ -1,0 +1,35 @@
+name: us（美股觀察）
+# 抓美股指數、類股、台股相關個股的收盤 → data/us/latest.json，網站大盤頁「美股」直接讀這個檔。
+# 主要由 cron-job.org 觸發（週二到週六早上，美股收盤後）；GitHub 內建排程常晚好幾個小時，只當備援。
+# 只提交 data/us，和 daily.yml 改的檔案完全分開，不發通知、不影響水位。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 21 * * 1-5"   # 台北 05:37（備援）
+permissions:
+  contents: write
+concurrency:
+  group: us
+  cancel-in-progress: false
+jobs:
+  us:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            engine
+            data/us
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python engine/us.py
+      - name: 提交
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/us
+          git diff --cached --quiet && exit 0
+          git commit -q -m "美股更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 10; done
+          exit 1
