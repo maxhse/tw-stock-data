@@ -48,7 +48,7 @@ def main():
     syms = [s for _, _, items in GROUPS for s, _ in items]
     with ThreadPoolExecutor(4) as ex:
         data = dict(zip(syms, ex.map(one, syms)))
-    # 交易日曆＝過半檔數都有的日子；哪一檔缺其中任何一天，就用 FinMind 補（Yahoo 偶爾整天沒有值）
+    # 交易日曆＝過半檔數都有的日子＋上次存過的日子；哪一檔缺其中任何一天，就用 FinMind 補（Yahoo 偶爾整天沒有值）
     end = last_closed()
     start = f"{datetime.now(NY) - timedelta(days=120):%Y-%m-%d}"
     spx = {}
@@ -56,13 +56,15 @@ def main():
         spx = finmind("^GSPC", start)
     except Exception as e:  # noqa: BLE001
         print("finmind 交易日曆失敗：", e)
+    old = json.loads(OUT.read_text()) if OUT.exists() else {}
     cnt = {}
     for rows in data.values():
         for d in rows:
             cnt[d] = cnt.get(d, 0) + 1
-    days = sorted({d for d, n in cnt.items() if n > len(syms) / 2} | set(spx))[-KEEP:]
+    days = sorted({d for d, n in cnt.items() if n > len(syms) / 2} | set(spx))
     if not days:
         print("Yahoo 和 FinMind 都抓不到，沿用既有資料"); return 1
+    days = sorted(set(days) | set(old.get("days", [])))[-KEEP:]
     for s in syms:
         miss = [d for d in days if d not in data[s]]
         if miss and s != "^TNX":   # FinMind 的美股日線沒有殖利率
@@ -72,6 +74,13 @@ def main():
                 print(f"{s} FinMind 補 {len([d for d in miss if d in fm])}/{len(miss)} 天")
             except Exception as e:  # noqa: BLE001
                 print(f"{s} FinMind 補缺失敗：{e}")
+    # 兩個來源都補不到的日子，沿用上次存的收盤，不讓一時抓取失敗把已經有的歷史洗掉
+    for g in old.get("groups", []):
+        for r in g["rows"]:
+            if r["s"] in data:
+                for d, c in zip(old["days"], r["c"]):
+                    if c is not None:
+                        data[r["s"]].setdefault(d, c)
     out, lack = [], []
     for gid, name, items in GROUPS:
         rows = []
@@ -85,7 +94,6 @@ def main():
     if len(lack) > len(syms) / 2:
         print(f"{days[-1]} 有 {len(lack)} 檔沒有資料，太多，沿用既有資料"); return 1
     doc = {"as_of": days[-1], "days": days, "groups": out}
-    old = json.loads(OUT.read_text()) if OUT.exists() else {}
     if old.get("as_of", "") > doc["as_of"]:
         print("比現有的舊，不覆蓋"); return 0
     old.pop("updated_at", None)
