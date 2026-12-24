@@ -1,11 +1,11 @@
 name: us（美股觀察）
-# 抓美股指數、類股、台股相關個股的收盤 → data/us/latest.json，網站大盤頁「美股」直接讀這個檔。
-# 主要由 cron-job.org 觸發（週二到週六早上，美股收盤後）；GitHub 內建排程常晚好幾個小時，只當備援。
+# 抓美股指數、類股 ETF、主要個股的開高低收和公債殖利率 → data/us/latest.json，網站「美股」分頁直接讀這個檔。
+# 主要由 cron-job.org 觸發（週二到週六 07:30；公債殖利率美東 18:00 左右才公布，太早跑會少一天）；GitHub 內建排程常晚好幾個小時，只當備援。
 # 只提交 data/us，和 daily.yml 改的檔案完全分開，不發通知、不影響水位。
 on:
   workflow_dispatch:
   schedule:
-    - cron: "37 21 * * 1-5"   # 台北 05:37（備援）
+    - cron: "37 21,23 * * 1-5"   # 台北 05:37、07:37（備援）
 permissions:
   contents: write
 concurrency:

@@ -55,7 +55,8 @@ def yahoo(sym):
     for t, o, h, l, c, v in zip(r["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]):
         d = f"{datetime.fromtimestamp(t, NY):%Y-%m-%d}"
         if c and h and l and d <= end:
-            out[d] = (o or c, h, l, c, v or 0)
+            o = o or c   # 開盤價來源不同，偶爾會超出高低一點點
+            out[d] = (o, max(o, h, c), min(o, l, c), c, v or 0)
     return out
 
 
