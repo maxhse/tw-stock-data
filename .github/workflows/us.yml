@@ -27,7 +27,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: |
           time python engine/us.py; echo 第二次; time python engine/us.py
-          curl -sS -m 30 https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics | tr -d '\r' | grep -E '^(SUMMARY|DTSTART)' | paste - - | grep -E '202612(2[3-9]|3)|202701' || true
+          python engine/_names.py
       - name: 提交
         run: |
           git config user.name "github-actions"

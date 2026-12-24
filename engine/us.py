@@ -1,4 +1,4 @@
-"""美股分頁：指數、類股 ETF、各類股主要個股的近 60 天開高低收，加美國公債殖利率 → data/us/latest.json（水位模型不讀）。
+"""美股分頁：指數、類股 ETF、各產業和題材主要個股的近 60 天開高低收，加美國公債殖利率 → data/us/latest.json（水位模型不讀）。
 股價先用 Yahoo，缺的日子沿用上次存的，再缺才用 FinMind；公債用美國財政部，失敗改用 FinMind。漲跌幅由網站自己算。"""
 import csv, io, json, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -13,10 +13,10 @@ KEEP = 60   # 每檔留幾個交易日
 
 # 要改清單只改這裡，網站照這個檔顯示。(Yahoo 代號, 名稱)
 INDEX = [("^GSPC", "標普500"), ("^IXIC", "那斯達克"), ("^DJI", "道瓊"), ("^SOX", "費城半導體"), ("^VIX", "VIX 恐慌指數")]
-ETF = [("SMH", "半導體"), ("IGV", "軟體"), ("XLK", "科技"), ("XLC", "通訊服務"), ("XLY", "非必需消費"), ("XLP", "必需消費"),
+ETF = [("SMH", "半導體"), ("IGV", "軟體"), ("XLC", "通訊服務"), ("XLY", "非必需消費"), ("XLP", "必需消費"),
        ("XLF", "金融"), ("XLV", "醫療"), ("XLI", "工業"), ("ITA", "國防航太"), ("XLE", "能源"), ("XLB", "原物料"),
        ("XLU", "公用事業"), ("XLRE", "房地產")]
-GROUPS = [   # 熱力圖
+GROUPS = [   # 產業：熱力圖和類股頁，每檔只屬於一個產業
     ("semi", "半導體", [("NVDA", "輝達"), ("TSM", "台積電ADR"), ("AVGO", "博通"), ("AMD", "超微"), ("INTC", "英特爾"), ("MRVL", "邁威爾"),
                      ("ARM", "安謀"), ("QCOM", "高通"), ("TXN", "德儀"), ("ADI", "亞德諾"), ("ASML", "艾司摩爾"), ("AMAT", "應材"),
                      ("LRCX", "科林研發"), ("KLAC", "科磊")]),
@@ -40,8 +40,57 @@ GROUPS = [   # 熱力圖
     ("util", "公用事業", [("NEE", "新紀元"), ("CEG", "Constellation"), ("VST", "Vistra"), ("SO", "南方電力"), ("DUK", "杜克能源")]),
     ("re", "房地產", [("PLD", "普洛斯"), ("AMT", "美國電塔"), ("EQIX", "Equinix"), ("WELL", "Welltower")]),
 ]
+THEMES = [   # 題材：類股頁，同一檔可以出現在好幾個題材。名稱沿用 GROUPS，GROUPS 沒有的寫在 EXTRA
+    ("aichip", "AI 晶片", "NVDA AMD AVGO MRVL ARM ALAB CBRS"),
+    ("foundry", "晶圓代工", "TSM INTC UMC GFS"),
+    ("hbm", "記憶體、儲存", "MU SNDK WDC STX RMBS SIMO"),
+    ("equip", "半導體設備", "ASML AMAT LRCX KLAC TER ONTO"),
+    ("osat", "封裝測試", "ASX AMKR TER FORM KLIC AEHR"),
+    ("psemi", "功率、車用半導體", "ON STM NXPI MCHP TXN NVTS"),
+    ("cpo", "光通訊、CPO", "LITE COHR AAOI FN CIEN CRDO GLW"),
+    ("server", "AI 伺服器", "DELL SMCI HPE CLS FLEX JBL"),
+    ("pcb", "PCB、連接器", "TTMI SANM APH TEL"),
+    ("power", "電源、散熱", "VRT ETN NVT MPWR VICR MOD"),
+    ("csp", "雲端大廠", "MSFT AMZN GOOGL META ORCL"),
+    ("neo", "AI 算力租賃", "CRWV NBIS IREN APLD DOCN"),
+    ("ai", "AI 模型、應用", "ANT PLTR SNOW APP CRM NOW"),
+    ("sec", "資安", "CRWD PANW FTNT ZS NET OKTA"),
+    ("grid", "電網、發電設備", "GEV BE PWR HUBB CMI"),
+    ("nuke", "核能", "CEG VST CCJ BWXT OKLO SMR LEU"),
+    ("solar", "太陽能", "FSLR NXT ENPH SEDG RUN"),
+    ("quant", "量子電腦", "IONQ RGTI QBTS QUBT IBM"),
+    ("space", "太空、低軌衛星", "SPCX RKLB ASTS PL LUNR"),
+    ("drone", "無人機", "AVAV KTOS ONDS RCAT"),
+    ("robot", "機器人、自動化", "TSLA ISRG ROK SYM SERV"),
+    ("ev", "電動車", "TSLA RIVN LCID NIO XPEV LI"),
+    ("crypto", "加密貨幣", "COIN MSTR HOOD CRCL MARA RIOT"),
+    ("glp", "減肥藥", "LLY NVO VKTX AMGN"),
+    ("bio", "生技", "MRNA VRTX REGN GILD TWST"),
+    ("rare", "稀土、關鍵金屬", "MP USAR CRML UUUU ALB"),
+    ("metal", "銅、黃金", "FCX SCCO NEM B AEM"),
+    ("china", "中概股", "BABA PDD JD BIDU"),
+    ("adr", "台股 ADR", "TSM UMC ASX CHT HIMX SIMO"),
+]
+EXTRA = {   # 只出現在題材裡的個股
+    "ALAB": "Astera Labs", "CBRS": "Cerebras", "UMC": "聯電ADR", "GFS": "格羅方德", "RMBS": "Rambus", "SIMO": "慧榮",
+    "TER": "泰瑞達", "ONTO": "Onto", "ASX": "日月光ADR", "AMKR": "艾克爾", "FORM": "FormFactor", "KLIC": "庫力索法", "AEHR": "Aehr",
+    "ON": "安森美", "STM": "意法半導體", "NXPI": "恩智浦", "MCHP": "微芯", "NVTS": "納微", "AAOI": "應用光電", "FN": "Fabrinet",
+    "CLS": "天弘", "FLEX": "偉創力", "JBL": "捷普", "TTMI": "TTM", "SANM": "新美亞", "APH": "安費諾", "TEL": "泰科電子",
+    "NVT": "nVent", "MPWR": "芯源系統", "VICR": "Vicor", "MOD": "Modine", "CRWV": "CoreWeave", "NBIS": "Nebius", "IREN": "IREN",
+    "APLD": "Applied Digital", "DOCN": "DigitalOcean", "ANT": "Anthropic", "APP": "AppLovin", "FTNT": "Fortinet", "ZS": "Zscaler",
+    "NET": "Cloudflare", "OKTA": "Okta", "BE": "Bloom Energy", "PWR": "廣達服務", "HUBB": "Hubbell", "CMI": "康明斯", "CCJ": "Cameco",
+    "BWXT": "BWXT", "OKLO": "Oklo", "SMR": "NuScale", "LEU": "Centrus", "FSLR": "第一太陽能", "NXT": "Nextpower", "ENPH": "Enphase",
+    "SEDG": "SolarEdge", "RUN": "Sunrun", "IONQ": "IonQ", "RGTI": "Rigetti", "QBTS": "D-Wave", "QUBT": "Quantum Comp.", "IBM": "IBM",
+    "SPCX": "SpaceX", "RKLB": "Rocket Lab", "ASTS": "AST SpaceMobile", "PL": "Planet Labs", "LUNR": "Intuitive M.", "AVAV": "AeroVironment",
+    "KTOS": "Kratos", "ONDS": "Ondas", "RCAT": "Red Cat", "ISRG": "直覺手術", "ROK": "洛克威爾", "SYM": "Symbotic", "SERV": "Serve Robotics",
+    "RIVN": "Rivian", "LCID": "Lucid", "NIO": "蔚來", "XPEV": "小鵬", "LI": "理想", "COIN": "Coinbase", "MSTR": "Strategy", "HOOD": "Robinhood",
+    "CRCL": "Circle", "MARA": "MARA", "RIOT": "Riot", "NVO": "諾和諾德", "VKTX": "Viking", "MRNA": "莫德納", "VRTX": "福泰", "REGN": "再生元",
+    "GILD": "吉利德", "TWST": "Twist", "MP": "MP Materials", "USAR": "USA Rare Earth", "CRML": "Critical Metals", "UUUU": "Energy Fuels",
+    "ALB": "雅保", "SCCO": "南方銅業", "B": "巴里克", "AEM": "伊格爾", "BABA": "阿里巴巴", "PDD": "拼多多", "JD": "京東", "BIDU": "百度",
+    "CHT": "中華電ADR", "HIMX": "奇景",
+}
 TENORS = ["2", "5", "10", "20", "30"]
-SYMS = list(dict.fromkeys(s for _, items in [("", INDEX), ("", ETF)] + [(g, it) for g, _, it in GROUPS] for s, _ in items))
+SYMS = list(dict.fromkeys(s for _, items in [("", INDEX), ("", ETF)] + [(g, it) for g, _, it in GROUPS] for s, _ in items) | dict.fromkeys(EXTRA))
 
 
 def get(url):
@@ -55,7 +104,8 @@ def yahoo(sym):
     for t, o, h, l, c, v in zip(r["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]):
         d = f"{datetime.fromtimestamp(t, NY):%Y-%m-%d}"
         if c and h and l and d <= end:
-            out[d] = (o or c, h, l, c, v or 0)
+            o = o or c   # 開盤價來源不同，偶爾會超出高低一點點
+            out[d] = (o, max(o, h, c), min(o, l, c), c, v or 0)
     return out
 
 
@@ -94,7 +144,7 @@ def fill(rows, src, days):
 def old_rows(old):
     """上次存的檔 → {代號: {日期: (開, 高, 低, 收, 量)}}（只存了均量，量用 0 代替）"""
     out = {}
-    for r in old.get("index", []) + old.get("etf", []) + [r for g in old.get("groups", []) for r in g["rows"]]:
+    for r in old.get("index", []) + old.get("etf", []) + old.get("extra", []) + [r for g in old.get("groups", []) for r in g["rows"]]:
         out[r["s"]] = {d: (o, h, l, c, 0) for d, o, h, l, c in zip(old["days"], r["o"], r["h"], r["l"], r["c"]) if c is not None}
     return out
 
@@ -179,6 +229,7 @@ def main():
 
     doc = {"as_of": days[-1], "days": days, "index": pack(INDEX), "etf": pack(ETF),
            "groups": [{"id": g, "name": n, "rows": pack(items, True)} for g, n, items in GROUPS],
+           "extra": pack(EXTRA.items()), "themes": [{"id": g, "name": n, "syms": syms.split()} for g, n, syms in THEMES],
            "bonds": bonds(old.get("bonds", {}))}
     if old.get("as_of", "") > doc["as_of"]:
         print("比現有的舊，不覆蓋"); return 0
