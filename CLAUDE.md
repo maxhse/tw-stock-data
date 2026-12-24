@@ -15,7 +15,7 @@
 - `us.yml`：美股分頁的所有資料 → `data/us/`（各檔說明在 `data/us/README.md`；網站直接讀 raw.githubusercontent.com，水位不讀、不發通知）。cron-job.org 週二到週六台北 07:30，內建排程只當備援；Max 在網站改類股成分股（`data/us/groups.json`）時也會觸發。
 - 美股收盤價一律用 `engine/us_common.py` 的 `last_closed()` 濾掉還沒收盤的那根（daily 22:30 執行時美股剛開盤）。
 - GitHub 內建排程不準時，不要依賴。
-- 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）、`tw-stock-data-short`（選股頁的觀察資料）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
+- 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）、`tw-stock-data-short`（選股頁的觀察資料）、`tw-stock-data-fin`（財報頁）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
 
 ## 注意
 - 證交所偶爾會擋 GitHub Actions（例：12/1 14:03–17:03），程式要能重試、缺資料時不要產生錯的檔。
