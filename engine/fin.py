@@ -172,7 +172,7 @@ def parse_xml(b):
         if e.get("unitRef"):
             el = f"{e.prefix}_{k}"
             order.append((el, c))
-            facts.setdefault(el, {})[c] = e.text.strip()
+            facts.setdefault(el, {}).setdefault(c, []).append(e.text.strip())
             units[e.get("unitRef")] = units.get(e.get("unitRef"), 0) + 1
         else:
             notes.setdefault(k, e.text.strip())
@@ -181,22 +181,23 @@ def parse_xml(b):
         return None, [], notes, units, 0
     T, rows, unk = tax(), [], 0
     for el, d in facts.items():
-        vals = {}
-        for c, x in d.items():
-            if c in ctx:
-                try:
-                    vals[ctx[c]] = float(x.replace(",", ""))
-                except ValueError:
-                    pass
-        v, q = pick(vals, per)
-        if v is None and q is None:
-            continue
         hit = T.get((ver, sec, el))
         if not hit:
             unk += el.startswith(("tifrs-bsci", "tifrs-SCF"))
             continue
         for st, code in hit:
-            rows.append((st, code, el, v, q if st == "IS" else None))
+            # 稅前淨利、現金這類科目會在兩張表各報一次，偶爾有公司兩處數字不同：
+            # 檔案依報表順序排列，資產負債表、損益表取先出現的，現金流量表取後出現的
+            vals = {}
+            for c, xs in d.items():
+                if c in ctx:
+                    try:
+                        vals[ctx[c]] = float(xs[-1 if st == "CF" else 0].replace(",", ""))
+                    except ValueError:
+                        pass
+            v, q = pick(vals, per)
+            if v is not None or q is not None:
+                rows.append((st, code, el, v, q if st == "IS" else None))
     return per, rows, notes, units, unk
 
 
