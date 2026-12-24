@@ -1,9 +1,13 @@
 name: us（美股觀察）
-# 抓美股指數、類股 ETF、主要個股的開高低收和公債殖利率 → data/us/latest.json，網站「美股」分頁直接讀這個檔。
+# 抓美股指數、類股 ETF、類股成分股、公債、熱力圖 → data/us/（說明在 data/us/README.md），網站「美股」分頁直接讀。
+# Max 在網站上改類股成分股（groups.json）時也會跑一次，把新加的個股抓進來。
 # 主要由 cron-job.org 觸發（週二到週六 07:30；公債殖利率美東 18:00 左右才公布，太早跑會少一天）；GitHub 內建排程常晚好幾個小時，只當備援。
 # 只提交 data/us，和 daily.yml 改的檔案完全分開，不發通知、不影響水位。
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [data/us/groups.json]
   schedule:
     - cron: "37 21,23 * * 1-5"   # 台北 05:37、07:37（備援）
 permissions:
@@ -23,6 +27,7 @@ jobs:
             data/us
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: pip install --quiet openpyxl
       - run: python engine/us.py
       - name: 提交
         run: |
