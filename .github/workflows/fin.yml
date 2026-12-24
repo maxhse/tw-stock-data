@@ -9,9 +9,6 @@ on:
         description: "季度，例：2026Q3（可多個，用空白隔開；留白＝補缺的）"
         required: false
         default: ""
-  push:
-    branches: [feat/financials]
-    paths: [.github/workflows/fin.yml, engine/fin.py]
 permissions:
   contents: write
 concurrency:
