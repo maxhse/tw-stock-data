@@ -343,6 +343,17 @@ def quarter(q, path=None):
     if len(ok) < MIN:
         print(f"{q} 只有 {len(ok)} 份，視為整批檔還不完整，不寫檔")
         return 1
+    # 重抓既有的季度時，原本有資料的公司這次讀不到，就整季不寫，免得把好的資料蓋掉
+    old = os.path.join(ROOT, "meta", f"{q}.csv.gz")
+    if bad and os.path.exists(old):
+        with gzip.open(old, "rt", encoding="utf-8") as f:
+            had = {r["co"] for r in csv.DictReader(f)}
+        lost = sorted((had & {FN.search(n).group(5) for n, _ in bad}) - {r[1]["co"] for r in ok})
+        if lost:
+            print(f"::error::{q} 重抓後 {len(lost)} 間原本有資料的公司讀不到，不覆寫：{' '.join(lost[:20])}")
+            for x in bad[:20]:
+                print("  失敗", *x)
+            return 1
     for d in ("full", "meta", "core"):
         os.makedirs(os.path.join(ROOT, d), exist_ok=True)
     seen, meta, core, full, items = set(), [], [], [], {}
@@ -371,6 +382,8 @@ def quarter(q, path=None):
         with open(os.path.join(ROOT, "_labels", f"{q}.csv"), "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f); w.writerow(["sec", "stmt", "code", "item", "zh", "en"]); w.writerows((*k, *v) for k, v in items.items())
     print(f"{q}：{len(names)} 份，成功 {len(ok)}（{len(core)} 間公司、{len(t)} 筆科目），失敗 {len(bad)}，檔名不符 {len(odd)}")
+    if bad:
+        print(f"::warning::{q} 有 {len(bad)} 份讀取失敗，這些公司沒有資料；修好程式後要指定這一季重抓")
     for x in bad[:20]:
         print("  失敗", *x)
     for x in odd[:5]:

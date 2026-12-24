@@ -42,7 +42,7 @@ jobs:
         q: ${{ fromJson(needs.plan.outputs.quarters) }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "engine\ndata/fin/taxonomy.csv", sparse-checkout-cone-mode: false }
+        with: { sparse-checkout: "engine\ndata/fin/taxonomy.csv\ndata/fin/meta", sparse-checkout-cone-mode: false }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install --quiet pandas lxml pyarrow
