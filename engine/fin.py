@@ -469,7 +469,7 @@ def quarter(q, path=None):
     meta = sorted(meta + [r for r in was["meta"] if r["co"] in lost], key=lambda r: r["co"])
     t = pd.DataFrame(full, columns=["co", "kind", "stmt", "code", "item", "v", "q"])
     fp = os.path.join(ROOT, "full", f"{q}.parquet")
-    write_full = full_old(b, date.fromisoformat(built[:10])) or not os.path.exists(fp)
+    write_full = full_old(b, now) or not os.path.exists(fp)
     if write_full and lost and os.path.exists(fp):
         o = pd.read_parquet(fp)
         t = pd.concat([o[o["co"].isin(lost)].astype({c: str for c in ("co", "kind", "stmt", "code", "item")}), t], ignore_index=True)
