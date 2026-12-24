@@ -552,7 +552,7 @@ def index():
             for r in csv.DictReader(f):
                 k = (r["sec"], r["stmt"], r["code"], r["item"].split("_", 1)[1] if path.endswith("taxonomy.csv") else r["item"])
                 old = I.get(k, ("", ""))
-                I[k] = (r["zh"] or old[0], r["en"] or old[1])
+                I[k] = (old[0] or r["zh"], old[1] or r["en"])      # 已有的名稱不動，免得重抓舊季度時名稱來回變
     same = {}
     for (sec, st, code, item), (zh, en) in I.items():
         if zh:
