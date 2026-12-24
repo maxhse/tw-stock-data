@@ -3,6 +3,8 @@ name: us（美股觀察）
 # 主要由 cron-job.org 觸發（週二到週六早上，美股收盤後）；GitHub 內建排程常晚好幾個小時，只當備援。
 # 只提交 data/us，和 daily.yml 改的檔案完全分開，不發通知、不影響水位。
 on:
+  push:
+    branches: [test/us-close-ci]
   workflow_dispatch:
   schedule:
     - cron: "37 21 * * 1-5"   # 台北 05:37（備援）
@@ -23,7 +25,9 @@ jobs:
             data/us
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python engine/us.py
+      - run: |
+          time python engine/us.py; echo 第二次; time python engine/us.py
+          curl -sS -m 30 https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics | tr -d '\r' | grep -E '^(SUMMARY|DTSTART)' | paste - - | grep -E '202612(2[3-9]|3)|202701' || true
       - name: 提交
         run: |
           git config user.name "github-actions"
