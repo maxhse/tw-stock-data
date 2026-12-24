@@ -55,9 +55,10 @@ def weights():
     return {str(r[t]).strip(): float(r[w]) for r in rows[h + 1:] if len(r) > w and r[t] and r[w]}
 
 
-def main(yahoo):
+def main(yahoo, last):
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
-    if old.get("as_of") == last_closed():
+    end = last_closed()
+    if old.get("as_of") == end and all(r["c"][-1] for r in old["rows"]):
         print("熱力圖已經是最新"); return
     prev = {r["s"]: r for r in old.get("rows", [])}
     meta = {r["Symbol"].replace(".", "-"): r for r in csv.DictReader(io.StringIO(get(LIST).decode()))}
@@ -72,7 +73,9 @@ def main(yahoo):
     def close(s):
         for _ in range(2):
             try:
-                return {d: v[3] for d, v in yahoo(s).items()}
+                c = {d: v[3] for d, v in yahoo(s).items()}
+                d, p = last.get(s, ("", 0))
+                return c if d in c or not d or d > end else c | {d: p}
             except Exception as e:  # noqa: BLE001
                 err = e
         print(f"熱力圖 {s} 失敗：{err}")

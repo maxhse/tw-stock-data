@@ -23,6 +23,7 @@ GROUPS = json.loads((OUT.parent / "groups.json").read_text())   # 類股頁的�
 MEMBERS = [q for g in GROUPS["ind"] + GROUPS["theme"] for q in g["syms"]]
 SYMS = list(dict.fromkeys([s for s, _ in INDEX + ETF] + MEMBERS))
 LONG = {}   # Yahoo 的公司全名，沒有中文名稱時用
+LAST = {}   # Yahoo 報價裡的最新成交（美東日期, 價格）。日線最後一天偶爾是空值，熱力圖拿這個補
 
 
 def get(url):
@@ -40,6 +41,8 @@ def yahoo(sym):
     r = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?range=6mo&interval=1d"))["chart"]["result"][0]
     q, end, out = r["indicators"]["quote"][0], last_closed(), {}
     LONG[sym] = r["meta"].get("longName") or r["meta"].get("shortName") or sym
+    if r["meta"].get("regularMarketPrice"):
+        LAST[sym] = f"{datetime.fromtimestamp(r['meta']['regularMarketTime'], NY):%Y-%m-%d}", r["meta"]["regularMarketPrice"]
     for t, o, h, l, c, v in zip(r["timestamp"], q["open"], q["high"], q["low"], q["close"], q["volume"]):
         d = f"{datetime.fromtimestamp(t, NY):%Y-%m-%d}"
         if c and h and l and d <= end:
@@ -162,6 +165,7 @@ def main():
            "stocks": pack([(s, names.get(s) or LONG.get(s) or old_n.get(s, s)) for s in dict.fromkeys(MEMBERS)]),
            "bonds": bonds(old.get("bonds", {}))}
     none = [s for s in dict.fromkeys(MEMBERS) if not data[s]]
+    doc["none"] = none   # 網站用來提示「查無這個代號」
     if none:
         print("查無資料的代號：", none)
     if old.get("as_of", "") > doc["as_of"]:
@@ -179,7 +183,7 @@ def main():
 if __name__ == "__main__":
     rc = main()
     try:
-        us_heatmap.main(yahoo)
+        us_heatmap.main(yahoo, LAST)
     except Exception as e:  # noqa: BLE001  熱力圖失敗不影響其他資料，網站繼續用上一份
         print("熱力圖失敗，沿用上一份：", e)
     sys.exit(rc)
