@@ -39,7 +39,7 @@ def merge(old, new):
     if not both or abs(statistics.median(new[d][3] / old[d][3] for d in both) - 1) > 0.005:
         return None
     since = sorted(old)[-LOOSE:][0]
-    return old | {d: k for d, k in new.items() if d >= since and (d not in old or k[4])}
+    return old | {d: k for d, k in new.items() if d >= since and (d not in old or k[4] or not old[d][4])}   # 沒有量的補值不蓋掉有量的
 
 
 def main(syms, got, last, fetch):
