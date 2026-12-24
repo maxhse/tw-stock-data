@@ -19,6 +19,7 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 | `data/market/exdiv.csv` | 除權息明細：每股現金股利、無償配股、現增（認購股數、價格），與「不含息參考價」ref_px（只調整股數變動、不扣現金股利，算法同加權指數）。上市 TWT49U＋TWT49UDetail、上櫃 exDailyQ。2014 起 | `engine/exdiv.py` | daily / backfill |
 | `data/industry/official.csv` | 上市櫃公司官方產業別（目前分類；代號、名稱、市場、產業代碼、產業）。來源證交所／櫃買 OpenAPI 公司基本資料 | `engine/industry.py` | daily |
 | `data/attention/` | 注意股公告（款次、原文）、處置股公告（起訖、天數、第幾次），2014 起；休市日曆；每日個股當沖量、本益比、淨值比、融資融券餘額與限額（2026-08 起）。處置股預測用，水位模型不讀 | `engine/attention.py` | daily |
+| `data/rev/` | 月營收：上市、上櫃、興櫃、公開發行全部公司，2013-01 起，每月一檔；`seen.csv` 記公布與更正時間（2026-12 起）。單位千元。說明在 `data/rev/README.md` | `engine/rev.py` | rev（接在 daily 後，另加清晨一次） |
 | `data/short/` | 停券預告（融券最後回補日）、每日融券與借券賣出餘額（股）、現股當沖券差，上市＋上櫃，2026-11 起。水位模型不讀 | `engine/short_watch.py` | short（接在 daily 後） |
 | `data/market/tdcc/` | 集保股權分散（每週） | `engine/tdcc.py` | tdcc |
 | `data/public/` | 加權日線、匯率、費半、彙整後的市場表、融資維持率 | `engine/fetch_public.py`、`engine/market.py`、`engine/margin.py` | daily |
