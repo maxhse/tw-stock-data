@@ -1,12 +1,12 @@
 """美股分頁：指數、類股 ETF、類股成分股（data/us/groups.json）的近 60 天開高低收，加美國公債殖利率 → data/us/latest.json（水位模型不讀）。
-最後順便做熱力圖（us_heatmap.py → data/us/heatmap.json）。
+最後順便做熱力圖（us_heatmap.py → data/us/heatmap.json）和每檔的歷史日 K（us_k.py → data/us/k/）。
 股價先用 Yahoo，缺的日子沿用上次存的，再缺才用 FinMind；公債用美國財政部，失敗改用 FinMind。漲跌幅由網站自己算。"""
 import csv, io, json, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 
-import us_heatmap
+import us_heatmap, us_k
 from us_common import NY, finmind_rows, last_closed
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "us" / "latest.json"
@@ -23,6 +23,7 @@ GROUPS = json.loads((OUT.parent / "groups.json").read_text())   # 類股頁的�
 MEMBERS = [q for g in GROUPS["ind"] + GROUPS["theme"] for q in g["syms"]]
 SYMS = list(dict.fromkeys([s for s, _ in INDEX + ETF] + MEMBERS))
 LONG = {}   # Yahoo 的公司全名，沒有中文名稱時用
+GOT = {}    # 這次抓到的近半年 K 棒，日 K 歷史檔直接拿來接
 LAST = {}   # Yahoo 報價裡的最新成交（美東日期, 價格）。日線最後一天偶爾是空值，熱力圖拿這個補
 
 
@@ -36,9 +37,10 @@ def bar(o, h, l, c, v):
     return o, max(o, h, c), min(o, l, c), c, v or 0
 
 
-def yahoo(sym):
-    """→ {日期: (開, 高, 低, 收, 量)}，只含已收盤的日子"""
-    r = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?range=6mo&interval=1d"))["chart"]["result"][0]
+def yahoo(sym, start=None):
+    """→ {日期: (開, 高, 低, 收, 量)}，只含已收盤的日子。沒給 start 就是近半年"""
+    span = f"period1={int(datetime.fromisoformat(start).timestamp())}&period2={int(time.time())}" if start else "range=6mo"
+    r = json.loads(get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?{span}&interval=1d"))["chart"]["result"][0]
     q, end, out = r["indicators"]["quote"][0], last_closed(), {}
     LONG[sym] = r["meta"].get("longName") or r["meta"].get("shortName") or sym
     if r["meta"].get("regularMarketPrice"):
@@ -47,6 +49,8 @@ def yahoo(sym):
         d = f"{datetime.fromtimestamp(t, NY):%Y-%m-%d}"
         if c and h and l and d <= end:
             out[d] = bar(o, h, l, c, v)
+    if not start:
+        GOT[sym] = out
     return out
 
 
@@ -186,4 +190,9 @@ if __name__ == "__main__":
         us_heatmap.main(yahoo, LAST)
     except Exception as e:  # noqa: BLE001  熱力圖失敗不影響其他資料，網站繼續用上一份
         print("熱力圖失敗，沿用上一份：", e)
+    try:
+        heat = json.loads(us_heatmap.OUT.read_text())
+        us_k.main(list(dict.fromkeys(SYMS + [r["s"] for r in heat["rows"]])), GOT, json.loads(OUT.read_text())["as_of"], yahoo)
+    except Exception as e:  # noqa: BLE001
+        print("日 K 歷史失敗，明天再補：", e)
     sys.exit(rc)
