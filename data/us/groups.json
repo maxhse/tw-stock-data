@@ -1,0 +1,807 @@
+{
+ "ind": [
+  {
+   "id": "semi",
+   "name": "半導體",
+   "tech": true,
+   "etf": "SMH",
+   "syms": [
+    "NVDA",
+    "TSM",
+    "AVGO",
+    "AMD",
+    "INTC",
+    "MRVL",
+    "ARM",
+    "QCOM",
+    "TXN",
+    "ADI",
+    "ASML",
+    "AMAT",
+    "LRCX",
+    "KLAC"
+   ]
+  },
+  {
+   "id": "mem",
+   "name": "記憶體、儲存",
+   "tech": true,
+   "syms": [
+    "MU",
+    "SNDK",
+    "WDC",
+    "STX"
+   ]
+  },
+  {
+   "id": "optic",
+   "name": "光通訊、網通",
+   "tech": true,
+   "syms": [
+    "LITE",
+    "COHR",
+    "GLW",
+    "ANET",
+    "CRDO",
+    "CIEN",
+    "CSCO"
+   ]
+  },
+  {
+   "id": "hw",
+   "name": "硬體、伺服器、電源",
+   "tech": true,
+   "syms": [
+    "AAPL",
+    "DELL",
+    "SMCI",
+    "HPE",
+    "VRT",
+    "ETN"
+   ]
+  },
+  {
+   "id": "soft",
+   "name": "軟體",
+   "tech": true,
+   "etf": "IGV",
+   "syms": [
+    "MSFT",
+    "ORCL",
+    "PLTR",
+    "CRM",
+    "NOW",
+    "ADBE",
+    "SNOW",
+    "CRWD",
+    "PANW"
+   ]
+  },
+  {
+   "id": "net",
+   "name": "網路、媒體",
+   "tech": true,
+   "etf": "XLC",
+   "syms": [
+    "GOOGL",
+    "META",
+    "NFLX",
+    "DIS",
+    "TMUS"
+   ]
+  },
+  {
+   "id": "disc",
+   "name": "非必需消費",
+   "tech": false,
+   "etf": "XLY",
+   "syms": [
+    "AMZN",
+    "TSLA",
+    "HD",
+    "MCD",
+    "NKE",
+    "SBUX",
+    "BKNG"
+   ]
+  },
+  {
+   "id": "stap",
+   "name": "必需消費",
+   "tech": false,
+   "etf": "XLP",
+   "syms": [
+    "WMT",
+    "COST",
+    "PG",
+    "KO",
+    "PEP",
+    "PM"
+   ]
+  },
+  {
+   "id": "fin",
+   "name": "金融",
+   "tech": false,
+   "etf": "XLF",
+   "syms": [
+    "JPM",
+    "BAC",
+    "WFC",
+    "GS",
+    "MS",
+    "V",
+    "MA",
+    "BRK-B"
+   ]
+  },
+  {
+   "id": "health",
+   "name": "醫療",
+   "tech": false,
+   "etf": "XLV",
+   "syms": [
+    "LLY",
+    "UNH",
+    "JNJ",
+    "ABBV",
+    "MRK",
+    "PFE",
+    "TMO",
+    "AMGN"
+   ]
+  },
+  {
+   "id": "ind",
+   "name": "工業",
+   "tech": false,
+   "etf": "XLI",
+   "syms": [
+    "GE",
+    "CAT",
+    "GEV",
+    "HON",
+    "UNP",
+    "UPS",
+    "DE"
+   ]
+  },
+  {
+   "id": "def",
+   "name": "國防航太",
+   "tech": false,
+   "etf": "ITA",
+   "syms": [
+    "BA",
+    "RTX",
+    "LMT",
+    "NOC",
+    "GD"
+   ]
+  },
+  {
+   "id": "ener",
+   "name": "能源",
+   "tech": false,
+   "etf": "XLE",
+   "syms": [
+    "XOM",
+    "CVX",
+    "COP",
+    "SLB",
+    "OXY"
+   ]
+  },
+  {
+   "id": "mat",
+   "name": "原物料",
+   "tech": false,
+   "etf": "XLB",
+   "syms": [
+    "LIN",
+    "FCX",
+    "NEM",
+    "SHW"
+   ]
+  },
+  {
+   "id": "util",
+   "name": "公用事業",
+   "tech": false,
+   "etf": "XLU",
+   "syms": [
+    "NEE",
+    "CEG",
+    "VST",
+    "SO",
+    "DUK"
+   ]
+  },
+  {
+   "id": "re",
+   "name": "房地產",
+   "tech": false,
+   "etf": "XLRE",
+   "syms": [
+    "PLD",
+    "AMT",
+    "EQIX",
+    "WELL"
+   ]
+  }
+ ],
+ "theme": [
+  {
+   "id": "aichip",
+   "name": "AI 晶片",
+   "tech": true,
+   "syms": [
+    "NVDA",
+    "AMD",
+    "AVGO",
+    "MRVL",
+    "ARM",
+    "ALAB",
+    "CBRS"
+   ]
+  },
+  {
+   "id": "foundry",
+   "name": "晶圓代工",
+   "tech": true,
+   "syms": [
+    "TSM",
+    "INTC",
+    "UMC",
+    "GFS"
+   ]
+  },
+  {
+   "id": "hbm",
+   "name": "記憶體、儲存",
+   "tech": true,
+   "syms": [
+    "MU",
+    "SNDK",
+    "WDC",
+    "STX",
+    "RMBS",
+    "SIMO"
+   ]
+  },
+  {
+   "id": "equip",
+   "name": "半導體設備",
+   "tech": true,
+   "syms": [
+    "ASML",
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "TER",
+    "ONTO"
+   ]
+  },
+  {
+   "id": "osat",
+   "name": "封裝測試",
+   "tech": true,
+   "syms": [
+    "ASX",
+    "AMKR",
+    "TER",
+    "FORM",
+    "KLIC",
+    "AEHR"
+   ]
+  },
+  {
+   "id": "psemi",
+   "name": "功率、車用半導體",
+   "tech": true,
+   "syms": [
+    "ON",
+    "STM",
+    "NXPI",
+    "MCHP",
+    "TXN",
+    "NVTS"
+   ]
+  },
+  {
+   "id": "cpo",
+   "name": "光通訊、CPO",
+   "tech": true,
+   "syms": [
+    "LITE",
+    "COHR",
+    "AAOI",
+    "FN",
+    "CIEN",
+    "CRDO",
+    "GLW"
+   ]
+  },
+  {
+   "id": "server",
+   "name": "AI 伺服器",
+   "tech": true,
+   "syms": [
+    "DELL",
+    "SMCI",
+    "HPE",
+    "CLS",
+    "FLEX",
+    "JBL"
+   ]
+  },
+  {
+   "id": "pcb",
+   "name": "PCB、連接器",
+   "tech": true,
+   "syms": [
+    "TTMI",
+    "SANM",
+    "APH",
+    "TEL"
+   ]
+  },
+  {
+   "id": "power",
+   "name": "電源、散熱",
+   "tech": true,
+   "syms": [
+    "VRT",
+    "ETN",
+    "NVT",
+    "MPWR",
+    "VICR",
+    "MOD"
+   ]
+  },
+  {
+   "id": "csp",
+   "name": "雲端大廠",
+   "tech": true,
+   "syms": [
+    "MSFT",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "ORCL"
+   ]
+  },
+  {
+   "id": "neo",
+   "name": "AI 算力租賃",
+   "tech": true,
+   "syms": [
+    "CRWV",
+    "NBIS",
+    "IREN",
+    "APLD",
+    "DOCN"
+   ]
+  },
+  {
+   "id": "ai",
+   "name": "AI 模型、應用",
+   "tech": true,
+   "syms": [
+    "ANT",
+    "PLTR",
+    "SNOW",
+    "APP",
+    "CRM",
+    "NOW"
+   ]
+  },
+  {
+   "id": "sec",
+   "name": "資安",
+   "tech": true,
+   "syms": [
+    "CRWD",
+    "PANW",
+    "FTNT",
+    "ZS",
+    "NET",
+    "OKTA"
+   ]
+  },
+  {
+   "id": "grid",
+   "name": "電網、發電設備",
+   "tech": false,
+   "syms": [
+    "GEV",
+    "BE",
+    "PWR",
+    "HUBB",
+    "CMI"
+   ]
+  },
+  {
+   "id": "nuke",
+   "name": "核能",
+   "tech": false,
+   "syms": [
+    "CEG",
+    "VST",
+    "CCJ",
+    "BWXT",
+    "OKLO",
+    "SMR",
+    "LEU"
+   ]
+  },
+  {
+   "id": "solar",
+   "name": "太陽能",
+   "tech": false,
+   "syms": [
+    "FSLR",
+    "NXT",
+    "ENPH",
+    "SEDG",
+    "RUN"
+   ]
+  },
+  {
+   "id": "quant",
+   "name": "量子電腦",
+   "tech": true,
+   "syms": [
+    "IONQ",
+    "RGTI",
+    "QBTS",
+    "QUBT",
+    "IBM"
+   ]
+  },
+  {
+   "id": "space",
+   "name": "太空、低軌衛星",
+   "tech": true,
+   "syms": [
+    "SPCX",
+    "RKLB",
+    "ASTS",
+    "PL",
+    "LUNR"
+   ]
+  },
+  {
+   "id": "drone",
+   "name": "無人機",
+   "tech": true,
+   "syms": [
+    "AVAV",
+    "KTOS",
+    "ONDS",
+    "RCAT"
+   ]
+  },
+  {
+   "id": "robot",
+   "name": "機器人、自動化",
+   "tech": true,
+   "syms": [
+    "TSLA",
+    "ISRG",
+    "ROK",
+    "SYM",
+    "SERV"
+   ]
+  },
+  {
+   "id": "ev",
+   "name": "電動車",
+   "tech": false,
+   "syms": [
+    "TSLA",
+    "RIVN",
+    "LCID",
+    "NIO",
+    "XPEV",
+    "LI"
+   ]
+  },
+  {
+   "id": "crypto",
+   "name": "加密貨幣",
+   "tech": false,
+   "syms": [
+    "COIN",
+    "MSTR",
+    "HOOD",
+    "CRCL",
+    "MARA",
+    "RIOT"
+   ]
+  },
+  {
+   "id": "glp",
+   "name": "減肥藥",
+   "tech": false,
+   "syms": [
+    "LLY",
+    "NVO",
+    "VKTX",
+    "AMGN"
+   ]
+  },
+  {
+   "id": "bio",
+   "name": "生技",
+   "tech": false,
+   "syms": [
+    "MRNA",
+    "VRTX",
+    "REGN",
+    "GILD",
+    "TWST"
+   ]
+  },
+  {
+   "id": "rare",
+   "name": "稀土、關鍵金屬",
+   "tech": false,
+   "syms": [
+    "MP",
+    "USAR",
+    "CRML",
+    "UUUU",
+    "ALB"
+   ]
+  },
+  {
+   "id": "metal",
+   "name": "銅、黃金",
+   "tech": false,
+   "syms": [
+    "FCX",
+    "SCCO",
+    "NEM",
+    "B",
+    "AEM"
+   ]
+  },
+  {
+   "id": "china",
+   "name": "中概股",
+   "tech": false,
+   "syms": [
+    "BABA",
+    "PDD",
+    "JD",
+    "BIDU"
+   ]
+  },
+  {
+   "id": "adr",
+   "name": "台股 ADR",
+   "tech": true,
+   "syms": [
+    "TSM",
+    "UMC",
+    "ASX",
+    "CHT",
+    "HIMX",
+    "SIMO"
+   ]
+  }
+ ],
+ "names": {
+  "NVDA": "輝達",
+  "TSM": "台積電ADR",
+  "AVGO": "博通",
+  "AMD": "超微",
+  "INTC": "英特爾",
+  "MRVL": "邁威爾",
+  "ARM": "安謀",
+  "QCOM": "高通",
+  "TXN": "德儀",
+  "ADI": "亞德諾",
+  "ASML": "艾司摩爾",
+  "AMAT": "應材",
+  "LRCX": "科林研發",
+  "KLAC": "科磊",
+  "MU": "美光",
+  "SNDK": "SanDisk",
+  "WDC": "威騰",
+  "STX": "希捷",
+  "LITE": "Lumentum",
+  "COHR": "Coherent",
+  "GLW": "康寧",
+  "ANET": "Arista",
+  "CRDO": "Credo",
+  "CIEN": "Ciena",
+  "CSCO": "思科",
+  "AAPL": "蘋果",
+  "DELL": "戴爾",
+  "SMCI": "美超微",
+  "HPE": "慧與",
+  "VRT": "維諦",
+  "ETN": "伊頓",
+  "MSFT": "微軟",
+  "ORCL": "甲骨文",
+  "PLTR": "Palantir",
+  "CRM": "Salesforce",
+  "NOW": "ServiceNow",
+  "ADBE": "Adobe",
+  "SNOW": "Snowflake",
+  "CRWD": "CrowdStrike",
+  "PANW": "Palo Alto",
+  "GOOGL": "Alphabet",
+  "META": "Meta",
+  "NFLX": "Netflix",
+  "DIS": "迪士尼",
+  "TMUS": "T-Mobile",
+  "AMZN": "亞馬遜",
+  "TSLA": "特斯拉",
+  "HD": "家得寶",
+  "MCD": "麥當勞",
+  "NKE": "耐吉",
+  "SBUX": "星巴克",
+  "BKNG": "Booking",
+  "WMT": "沃爾瑪",
+  "COST": "好市多",
+  "PG": "寶僑",
+  "KO": "可口可樂",
+  "PEP": "百事",
+  "PM": "菲利普莫里斯",
+  "JPM": "摩根大通",
+  "BAC": "美國銀行",
+  "WFC": "富國",
+  "GS": "高盛",
+  "MS": "摩根士丹利",
+  "V": "Visa",
+  "MA": "萬事達",
+  "BRK-B": "波克夏",
+  "LLY": "禮來",
+  "UNH": "聯合健康",
+  "JNJ": "嬌生",
+  "ABBV": "艾伯維",
+  "MRK": "默克",
+  "PFE": "輝瑞",
+  "TMO": "賽默飛",
+  "AMGN": "安進",
+  "GE": "奇異航太",
+  "CAT": "開拓重工",
+  "GEV": "GE Vernova",
+  "HON": "漢威",
+  "UNP": "聯合太平洋",
+  "UPS": "優比速",
+  "DE": "強鹿",
+  "BA": "波音",
+  "RTX": "雷神",
+  "LMT": "洛馬",
+  "NOC": "諾格",
+  "GD": "通用動力",
+  "XOM": "艾克森美孚",
+  "CVX": "雪佛龍",
+  "COP": "康菲",
+  "SLB": "SLB",
+  "OXY": "西方石油",
+  "LIN": "林德",
+  "FCX": "自由港",
+  "NEM": "紐蒙特",
+  "SHW": "宣偉",
+  "NEE": "新紀元",
+  "CEG": "Constellation",
+  "VST": "Vistra",
+  "SO": "南方電力",
+  "DUK": "杜克能源",
+  "PLD": "普洛斯",
+  "AMT": "美國電塔",
+  "EQIX": "Equinix",
+  "WELL": "Welltower",
+  "ALAB": "Astera Labs",
+  "CBRS": "Cerebras",
+  "UMC": "聯電ADR",
+  "GFS": "格羅方德",
+  "RMBS": "Rambus",
+  "SIMO": "慧榮",
+  "TER": "泰瑞達",
+  "ONTO": "Onto",
+  "ASX": "日月光ADR",
+  "AMKR": "艾克爾",
+  "FORM": "FormFactor",
+  "KLIC": "庫力索法",
+  "AEHR": "Aehr",
+  "ON": "安森美",
+  "STM": "意法半導體",
+  "NXPI": "恩智浦",
+  "MCHP": "微芯",
+  "NVTS": "納微",
+  "AAOI": "應用光電",
+  "FN": "Fabrinet",
+  "CLS": "天弘",
+  "FLEX": "偉創力",
+  "JBL": "捷普",
+  "TTMI": "TTM",
+  "SANM": "新美亞",
+  "APH": "安費諾",
+  "TEL": "泰科電子",
+  "NVT": "nVent",
+  "MPWR": "芯源系統",
+  "VICR": "Vicor",
+  "MOD": "Modexus",
+  "CRWV": "CoreWeave",
+  "NBIS": "Nebius",
+  "IREN": "IREN",
+  "APLD": "Applied Digital",
+  "DOCN": "DigitalOcean",
+  "ANT": "Anthropic",
+  "APP": "AppLovin",
+  "FTNT": "Fortinet",
+  "ZS": "Zscaler",
+  "NET": "Cloudflare",
+  "OKTA": "Okta",
+  "BE": "Bloom Energy",
+  "PWR": "Quanta Services",
+  "HUBB": "Hubbell",
+  "CMI": "康明斯",
+  "CCJ": "Cameco",
+  "BWXT": "BWXT",
+  "OKLO": "Oklo",
+  "SMR": "NuScale",
+  "LEU": "Centrus",
+  "FSLR": "第一太陽能",
+  "NXT": "Nextpower",
+  "ENPH": "Enphase",
+  "SEDG": "SolarEdge",
+  "RUN": "Sunrun",
+  "IONQ": "IonQ",
+  "RGTI": "Rigetti",
+  "QBTS": "D-Wave",
+  "QUBT": "Quantum Comp.",
+  "IBM": "IBM",
+  "SPCX": "SpaceX",
+  "RKLB": "Rocket Lab",
+  "ASTS": "AST SpaceMobile",
+  "PL": "Planet Labs",
+  "LUNR": "Intuitive M.",
+  "AVAV": "AeroVironment",
+  "KTOS": "Kratos",
+  "ONDS": "Ondas",
+  "RCAT": "Red Cat",
+  "ISRG": "直覺手術",
+  "ROK": "洛克威爾",
+  "SYM": "Symbotic",
+  "SERV": "Serve Robotics",
+  "RIVN": "Rivian",
+  "LCID": "Lucid",
+  "NIO": "蔚來",
+  "XPEV": "小鵬",
+  "LI": "理想",
+  "COIN": "Coinbase",
+  "MSTR": "Strategy",
+  "HOOD": "Robinhood",
+  "CRCL": "Circle",
+  "MARA": "MARA",
+  "RIOT": "Riot",
+  "NVO": "諾和諾德",
+  "VKTX": "Viking",
+  "MRNA": "莫德納",
+  "VRTX": "福泰",
+  "REGN": "再生元",
+  "GILD": "吉利德",
+  "TWST": "Twist",
+  "MP": "MP Materials",
+  "USAR": "USA Rare Earth",
+  "CRML": "Critical Metals",
+  "UUUU": "Energy Fuels",
+  "ALB": "雅保",
+  "SCCO": "南方銅業",
+  "B": "巴里克",
+  "AEM": "伊格爾",
+  "BABA": "阿里巴巴",
+  "PDD": "拼多多",
+  "JD": "京東",
+  "BIDU": "百度",
+  "CHT": "中華電ADR",
+  "HIMX": "奇景"
+ }
+}
