@@ -13,7 +13,7 @@ basi,BS,11501,BanksOverdrafts,銀行同業透支,Banks overdrafts
 basi,BS,11503,CallLoansToBanksDebit,拆放銀行同業,"Call loans to banks, debit"
 basi,BS,11504,AllowanceForPossibleLossCallLoansToBanks,備抵呆帳－拆放銀行同業,"Allowance for bad debt, call loans to banks"
 basi,BS,11505,InterbankLoanReceivablesTradeFinance,銀行同業貿易融資墊款,"Interbank loan receivables, trade finance"
-basi,BS,11506,AllowanceForBadDebtInterbankLoanReceivablesTradeFinance,備抵呆帳-銀行同業貿易融資墊款,"Allowance for bad debt, Interbank loan receivables, trade finance"
+basi,BS,11506,AllowanceForBadDebtInterbankLoanReceivablesTradeFinance,備抵呆帳－銀行同業貿易融資墊款,"Allowance for bad debt, Interbank loan receivables, trade finance"
 basi,BS,11511,DueFromTheCentralBank-DueFromTheCentralBankAndCallLoansToBanks,存放央行,Due from the central bank
 basi,BS,11513,DepositsTransferredToCentralBank,轉存央行存款,Deposits transferred to central bank
 basi,BS,11521,TrustFundReserveDeposited,存出信託資金準備,Trust fund reserve deposited
@@ -37,7 +37,7 @@ basi,BS,12201,InvestmentsInDebtInstrumentsAtAmortisedCost-InvestmentsInDebtInstr
 basi,BS,12203,AccumulatedImpairmentInvestmentsInDebtInstrumentsAtAmortisedCost,累計減損－按攤銷後成本衡量之債務工具投資,"Accumulated impairment, investments in debt instruments at amortised cost"
 basi,BS,12205,AdjustmentsForChangeInValueOfInvestmentsInDebtInstrumentsAtAmortisedCost,按攤銷後成本衡量之債務工具投資採避險會計之調整數,Adjustments for change in value of investments in debt instruments at amortised cost
 basi,BS,12300,DerivativeFinancialAssetsForHedging,避險之衍生金融資產,Derivative financial assets for hedging
-basi,BS,12300,HedgingInstrumentAssets,避險之金融資產,"Financial assets for hedging, net"
+basi,BS,12300,HedgingInstrumentAssets,避險之金融資產－淨額,"Financial assets for hedging, net"
 basi,BS,12301,DerivativeFinancialAssetsForHedging-DerivativeFinancialAssetsForHedging,避險之金融資產,Financial assets for hedging
 basi,BS,12500,SecuritiesPurchasedUnderResellAgreements,附賣回票券及債券投資,Securities purchased under resell agreements
 basi,BS,12501,SecuritiesPurchasedUnderResellAgreements-SecuritiesPurchasedUnderResellAgreements,附賣回票券及債券投資,Securities purchased under resell agreements
@@ -68,7 +68,7 @@ basi,BS,13026,AllowanceForBadDebtsAccountsReceivableFactoringWithoutRecourse,備
 basi,BS,13027,CreditCardsAccountsReceivable,應收信用卡款項,Credit cards accounts receivable
 basi,BS,13028,AllowanceForBadDebtsCreditCardsAccountsReceivable,備抵呆帳－應收信用卡款項,"Allowance for bad debts, credit cards accounts receivable"
 basi,BS,13031,DerivativesDefaultSettlementReceivable,應收衍生性商品違約交割款,Derivatives default settlement receivable
-basi,BS,13032,AllowanceForBadDebtsDerivativesDefaultSettlementReceivable,備抵呆帳-應收衍生性商品違約交割款,"Allowance for bad debts, derivatives default settlement receivable"
+basi,BS,13032,AllowanceForBadDebtsDerivativesDefaultSettlementReceivable,備抵呆帳－應收衍生性商品違約交割款,"Allowance for bad debts, derivatives default settlement receivable"
 basi,BS,13041,SpotExchangeReceivableForeignCurrencies,應收即期外匯款,"Spot exchange receivable, foreign currencies"
 basi,BS,13071,RefinancingGuarantyDeposits,轉融通保證價款,Refinancing guaranty deposits
 basi,BS,13073,GuaranteedProceedsReceivableFromRefinancing,應收轉融通擔保價款,Guaranteed proceeds receivable from refinancing
@@ -140,7 +140,7 @@ basi,BS,15534,AllowanceForBadDebtsExchangeBillsNegotiated,備抵呆帳－買入�
 basi,BS,15541,OverdueReceivable,非放款轉列之催收款項,Overdue receivable
 basi,BS,15542,AllowanceForBadDebtsOverdueReceivable,備抵呆帳－非放款轉列之催收款項,Allowance for bad debts-overdue receivable
 basi,BS,15551,CallLoanToSecurityBrokers,拆放證券公司,Call loan to security brokers
-basi,BS,15552,AllowanceForBadDebtsCallLoanToSecurityBrokers,備抵呆帳-拆放證券公司,"Allowance for bad debts, call loan to security brokers"
+basi,BS,15552,AllowanceForBadDebtsCallLoanToSecurityBrokers,備抵呆帳－拆放證券公司,"Allowance for bad debts, call loan to security brokers"
 basi,BS,15597,OtherMiscellaneousFinancialAssets,其他什項金融資產,Other miscellaneous financial assets
 basi,BS,15598,AccumulatedImpairmentOtherMiscellaneousFinancialAssets,累計減損－其他什項金融資產,"Accumulated impairment, other miscellaneous financial assets"
 basi,BS,18500,PropertyPlantAndEquipment,不動產及設備－淨額,"Property and equipment, net"
@@ -285,7 +285,7 @@ basi,BS,22003,AdjustmentsForChangeInValueOfFinancialLiabilitiesHeldForTrading,�
 basi,BS,22097,FinancialLiabilitiesAtFairValueThroughProfitOrLossDesignatedAsUponInitialRecognition,指定為透過損益按公允價值衡量之金融負債,Financial liabilities designated at fair value through profit or loss
 basi,BS,22099,AdjustmentsForChangeInValueOfFinancialLiabilitiesAtFairValueThroughProfitOrLossDesignatedAsUponInitialRecognition,指定為透過損益按公允價值衡量之金融負債評價調整,Adjustments for change in value of financial liabilities designated at fair value through profit or loss
 basi,BS,22300,DerivativeFinancialLiabilitiesForHedgingNet,避險之衍生金融負債－淨額,"Derivative financial liabilities for hedging, net"
-basi,BS,22300,HedgingInstrumentLiabilities,避險之金融負債,"Financial liabilities for hedging, net"
+basi,BS,22300,HedgingInstrumentLiabilities,避險之金融負債－淨額,"Financial liabilities for hedging, net"
 basi,BS,22301,DerivativeFinancialLiabilitiesForHedging-DerivativeFinancialLiabilitiesForHedgingNet,避險之金融負債,Financial liabilities for hedging
 basi,BS,22500,NotesAndBondsIssuedUnderRepurchaseAgreement,附買回票券及債券負債,Notes and bonds issued under repurchase agreement
 basi,BS,22501,NotesAndBondsIssuedUnderRepurchaseAgreement-NotesAndBondsIssuedUnderRepurchaseAgreement,附買回票債券負債,Notes and bonds issued under repurchase agreement
@@ -429,7 +429,7 @@ basi,BS,31501,AdditionalPaidInCapital,股本溢價,Additional paid-in capital
 basi,BS,31501,AdditionalPaidinCapital,股本溢價,Additional paid-in capital
 basi,BS,31511,DonationSurplus,受贈公積,Donation surplus
 basi,BS,31513,CapitalSurplusFromTreasuryStocks,資本公積－庫藏股票交易,Capital surplus from treasury stocks
-basi,BS,31516,CapitalSurplusSecurityTokenOffer,資本公積-買回具證券性質之虛擬通貨,"Capital Surplus, Security Token Offer"
+basi,BS,31516,CapitalSurplusSecurityTokenOffer,資本公積－買回具證券性質之虛擬通貨,"Capital Surplus, Security Token Offer"
 basi,BS,31521,CapitalSurplusChangesInEquityOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,資本公積－採權益法認列關聯企業及合資股權淨值之變動數,"Capital surplus, changes in equity of associates and joint ventures accounted for using equity method"
 basi,BS,31599,OtherCapitalSurpluses,其他資本公積,Other capital surpluses
 basi,BS,32000,RetainedEarnings,保留盈餘合計,Total retained earnings
@@ -524,7 +524,7 @@ basi,CF,A24200,LossGainOnBondRedemption,買回應付公司債損失（利益）,
 basi,CF,A24300,LossOnDisposalOfNonPerformingLoans,出售及攤銷不良債權之損失,Loss on disposal of non-performing loans
 basi,CF,A24400,LossGainOnDisposalOfForeclosedProperties,處分承受擔保品損失（利益）,Loss (gain) on disposal of foreclosed properties
 basi,CF,A24500,OtherRevenueOverdueDividendsAndCompensationOfBoardAndDirectors,逾期未領董監酬勞轉列其他收入,"Other revenue, overdue compensation of board and directors"
-basi,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
+basi,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失（利益）,Loss (gain) on fair value adjustment of investment property
 basi,CF,A24600,LossGainOnFairValueAdjustmentOfInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
 basi,CF,A24700,LossGainArisingFromLeaseModification,租賃修改損失（利益）,Loss (gain) arising from lease modification
 basi,CF,A29900,OtherAdjustmentsToReconcileProfitLoss,其他項目,Other adjustments to reconcile profit (loss)
@@ -537,7 +537,7 @@ basi,CF,A33400,DividendsPaidClassifiedAsOperatingActivities,支付之股利,Divi
 basi,CF,A33500,IncomeTaxesPaidRefundClassifiedAsOperatingActivities,退還（支付）之所得稅,Income taxes refund (paid)
 basi,CF,A40000,ChangesInOperatingAssetsAndLiabilities,與營業活動相關之資產及負債之淨變動合計,Total changes in operating assets and liabilities
 basi,CF,A41000,ChangesInOperatingAssets,與營業活動相關之資產之淨變動合計,Total changes in operating assets
-basi,CF,A41110,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToBanks,存放央行及拆借金融同業（增加）減少,Adjustments for decrease (increase) in loans and advances to banks
+basi,CF,A41110,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToBanks,存放央行及拆借金融同業（增加）減少,Decrease (increase) in due from the central bank and call loans to banks
 basi,CF,A41110,DecreaseIncreaseInDueFromTheCentralBankAndCallLoansToBanks,存放央行及拆借金融同業（增加）減少,Decrease (increase) in due from the central bank and call loans to banks
 basi,CF,A41120,DecreaseIncreaseInFinancialAssetsAtFairValueThroughProfitOrLoss,透過損益按公允價值衡量之金融資產（增加）減少,Decrease (increase) in financial assets at fair value through profit or loss
 basi,CF,A41123,DecreaseIncreaseInFinancialAssetsAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之金融資產（增加）減少,Decrease (increase) in financial assets at fair value through other comprehensive income
@@ -545,25 +545,25 @@ basi,CF,A41125,DecreaseIncreaseInInvestmentsInDebtInstrumentsMeasuredAtAmortised
 basi,CF,A41130,DecreaseIncreaseInDerivativeFinancialAssetsForHedging,避險之金融資產（增加）減少,Decrease (increase) in financial assets for hedging
 basi,CF,A41140,DecreaseIncreaseInSecuritiesPurchasedUnderResellAgreements,附賣回票券及債券投資（增加）減少,Decrease (increase) in securities purchased under resell agreements
 basi,CF,A41150,DecreaseIncreaseInReceivables,應收款項（增加）減少,Decrease (increase) in receivables
-basi,CF,A41160,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToCustomers,貼現及放款（增加）減少,Adjustments for decrease (increase) in loans and advances to customers
+basi,CF,A41160,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToCustomers,貼現及放款（增加）減少,Decrease (increase) in discounts and loans
 basi,CF,A41160,DecreaseIncreaseInDiscountsAndLoans,貼現及放款（增加）減少,Decrease (increase) in discounts and loans
 basi,CF,A41170,DecreaseIncreaseInAvailableForSaleFinancialAssets,備供出售金融資產（增加）減少,Decrease (increase) in available-for-sale financial assets
 basi,CF,A41180,DecreaseIncreaseInHeldToMaturityFinancialAssets,持有至到期日金融資產（增加）減少,Decrease (increase) in held-to-maturity financial assets
 basi,CF,A41190,DecreaseIncreaseInOtherFinancialAssets,其他金融資產（增加）減少,Decrease (increase) in other financial assets
-basi,CF,A41990,AdjustmentsForDecreaseIncreaseInOtherAssets,其他資產（增加）減少,Adjustments for decrease (increase) in other assets
+basi,CF,A41990,AdjustmentsForDecreaseIncreaseInOtherAssets,其他資產（增加）減少,Decrease (increase) in other assets
 basi,CF,A41990,DecreaseIncreaseInOtherAssets,其他資產（增加）減少,Decrease (increase) in other assets
 basi,CF,A42000,ChangesInOperatingLiabilities,與營業活動相關之負債之淨變動合計,Total changes in operating liabilities
-basi,CF,A42110,AdjustmentsForIncreaseDecreaseInDepositsFromBanks,央行及銀行同業存款增加（減少）,Adjustments for increase (decrease) in deposits from banks
+basi,CF,A42110,AdjustmentsForIncreaseDecreaseInDepositsFromBanks,央行及銀行同業存款增加（減少）,Increase (decrease) in deposits from the central bank and banks
 basi,CF,A42110,IncreaseDecreaseInDepositsFromTheCentralBankAndBanks,央行及銀行同業存款增加（減少）,Increase (decrease) in deposits from the central bank and banks
 basi,CF,A42120,IncreaseDecreaseInFinancialLiabilitiesAtFairValueThroughProfitOrLoss,透過損益按公允價值衡量之金融負債增加（減少）,Increase (decrease) in financial liabilities at fair value through profit or loss
 basi,CF,A42130,IncreaseDecreaseInDerivativeFinancialLiabilitiesForHedging,避險之金融負債增加（減少）,Increase (decrease) in financial liabilities for hedging
 basi,CF,A42140,IncreaseDecreaseInNotesAndBondsIssuedUnderRepurchaseAgreement,附買回票券及債券負債增加（減少）,Increase (decrease) in notes and bonds issued under repurchase agreement
 basi,CF,A42150,IncreaseDecreaseInPayables,應付款項增加（減少）,Increase (decrease) in payable
-basi,CF,A42160,AdjustmentsForIncreaseDecreaseInDepositsFromCustomers,存款及匯款增加（減少）,Adjustments for increase (decrease) in deposits from customers
+basi,CF,A42160,AdjustmentsForIncreaseDecreaseInDepositsFromCustomers,存款及匯款增加（減少）,Increase (decrease) in deposits and remittances
 basi,CF,A42160,IncreaseDecreaseInDepositsAndRemittances,存款及匯款增加（減少）,Increase (decrease) in deposits and remittances
 basi,CF,A42170,IncreaseDecreaseInOtherFinancialLiabilities,其他金融負債增加（減少）,Increase (decrease) in other financial liabilities
 basi,CF,A42180,IncreaseDecreaseInProvisionsForEmployeeBenefits,員工福利負債準備增加（減少）,Increase (decrease) in provisions for employee benefits
-basi,CF,A42990,AdjustmentsForIncreaseDecreaseInOtherLiabilities,其他負債增加（減少）,Adjustments for increase (decrease) in other liabilities
+basi,CF,A42990,AdjustmentsForIncreaseDecreaseInOtherLiabilities,其他負債增加（減少）,Increase (decrease) in other liabilities
 basi,CF,A42990,IncreaseDecreaseInOtherLiabilities,其他負債增加（減少）,Increase (decrease) in other liabilities
 basi,CF,AA0000,ClassesOfCashReceiptsFromOperatingActivities,營業活動之收現類別合計,Total classes of cash receipts from operating activities
 basi,CF,AA0100,ReceiptsFromSalesOfGoodsAndRenderingOfServices,自銷售商品及提供勞務之收現,
@@ -763,8 +763,8 @@ basi,IS,42001,ServiceFeeImportAndExport,進出口業務手續費收入,"Service 
 basi,IS,42003,ServiceFeeLetterOfCredit,國內信用狀手續費收入,"Service fee, letter of credit"
 basi,IS,42005,ServiceFeeRemittances,匯費收入,"Service fee, remittances"
 basi,IS,42011,ServiceFeeInterbank,跨行手續費收入,"Service fee, interbank"
-basi,IS,42021,ServiceFeeLoan,放款手續費收入(企金),"Service fee, business loan"
-basi,IS,42022,ServiceFeeConsumerLoan,放款手續費收入(消金),"Service fee, consumer loan"
+basi,IS,42021,ServiceFeeLoan,放款手續費收入（企金）,"Service fee, business loan"
+basi,IS,42022,ServiceFeeConsumerLoan,放款手續費收入（消金）,"Service fee, consumer loan"
 basi,IS,42023,ServiceFeeGuarantee,保證手續費收入,"Service fee, guarantee"
 basi,IS,42025,ServiceFeeAcceptances,承兌手續費收入,"Service fee, acceptances"
 basi,IS,42027,ServiceFeeAccountsReceivableFactoring,承購帳款手續費收入,"Service fee, accounts receivable factoring"
@@ -772,18 +772,18 @@ basi,IS,42031,ServiceFeeLicenseCertification,簽證手續費收入,"Service fee,
 basi,IS,42033,ServiceFeeUnderwriting,承銷手續費收入,"Service fee, underwriting"
 basi,IS,42035,ServiceFeeBrokering,經紀手續費收入,"Service fee, brokering"
 basi,IS,42041,ServiceFeeTrust,信託業務收入,"Service fee, trust"
-basi,IS,42042,ServiceFeeTrustMutualFund,信託業務收入(屬國內外基金部分),"Service fee, trust, mutual fund"
+basi,IS,42042,ServiceFeeTrustMutualFund,信託業務收入（屬國內外基金部分）,"Service fee, trust, mutual fund"
 basi,IS,42043,ServiceFeeTrustAffiliated,信託附屬業務手續費收入,"Service fee, trust affiliated"
-basi,IS,42044,ServiceFeeTrustAffiliatedCustodyServices,信託附屬業務手續費收入(屬保管業務),"Service fee, trust affiliated, custody services"
+basi,IS,42044,ServiceFeeTrustAffiliatedCustodyServices,信託附屬業務手續費收入（屬保管業務）,"Service fee, trust affiliated, custody services"
 basi,IS,42051,ServiceFeeAgency,代理手續費收入,"Service fee, agency"
-basi,IS,42052,ProfitSharingCommissionNonInvestmentLinkedInsurance,非投資型保險佣金(分潤)收入,"Profit-sharing commission , non-investment-linked insurance"
-basi,IS,42053,ProfitSharingCommissionNonLifeInsurance,財產保險佣金(分潤)收入,"Profit-sharing commission, non-life insurance"
-basi,IS,42054,ProfitSharingCommissionInvestmentLinkedInsurance,投資型保險商品佣金(分潤)收入,"Profit-sharing commission, investment-linked insurance"
+basi,IS,42052,ProfitSharingCommissionNonInvestmentLinkedInsurance,非投資型保險佣金（分潤）收入,"Profit-sharing commission , non-investment-linked insurance"
+basi,IS,42053,ProfitSharingCommissionNonLifeInsurance,財產保險佣金（分潤）收入,"Profit-sharing commission, non-life insurance"
+basi,IS,42054,ProfitSharingCommissionInvestmentLinkedInsurance,投資型保險商品佣金（分潤）收入,"Profit-sharing commission, investment-linked insurance"
 basi,IS,42061,ServiceFeeCreditCards,信用卡手續費收入,"Service fee, credit cards"
 basi,IS,42063,ServiceFeeCashAdvanceCards,現金卡手續費收入,"Service fee, cash advance cards"
-basi,IS,42064,ServiceFeeCreditCardsAcquiringFee,信用卡手續費收入(屬收單部分),"Service fee, credit cards acquiring fee"
-basi,IS,42065,ServiceFeeCreditCardsAnnualFee,信用卡手續費收入(屬年費部分),"Service fee, credit cards annual fee"
-basi,IS,42066,ServiceFeeCreditCardsInterchangeFee,信用卡手續費收入(屬簽單部分),"Service fee, credit cards interchange fee"
+basi,IS,42064,ServiceFeeCreditCardsAcquiringFee,信用卡手續費收入（屬收單部分）,"Service fee, credit cards acquiring fee"
+basi,IS,42065,ServiceFeeCreditCardsAnnualFee,信用卡手續費收入（屬年費部分）,"Service fee, credit cards annual fee"
+basi,IS,42066,ServiceFeeCreditCardsInterchangeFee,信用卡手續費收入（屬簽單部分）,"Service fee, credit cards interchange fee"
 basi,IS,42070,RefundFromCreditCardAssociations,信用卡回饋金收入,Refund from credit card associations
 basi,IS,42075,ServiceFeeBusinessOfElectronicPaymentInstitution,電子支付機構業務收入,"Service fee, business of electronic payment institution"
 basi,IS,42099,ServiceFeeOthers,其他手續費收入,"Service fee, others"
@@ -839,7 +839,7 @@ basi,IS,48005,GainsOnFinancialAssetsAtCost,以成本衡量之金融資產利益,
 basi,IS,48007,GainsOnFinancialLiabilitiesAtCost,以成本衡量之金融負債利益,Gains on financial liabilities at cost
 basi,IS,48013,GainsOnDebtsInvestmentWithoutActiveMarket,無活絡市場之債務工具投資利益,Gains on investments in debt instrument without active market
 basi,IS,48015,GainsOnInvestmentProperty,投資性不動產利益,Gains on investment property
-basi,IS,48018,GainsOnFairValueAdjustmentInvestmentProperty,公允價值調整利益-投資性不動產,"Gains on fair value adjustment, investment property"
+basi,IS,48018,GainsOnFairValueAdjustmentInvestmentProperty,公允價值調整利益－投資性不動產,"Gains on fair value adjustment, investment property"
 basi,IS,48019,GainsOnTrustInvestments,信託投資利益,Gains on trust investments
 basi,IS,48021,GainsOnSaleOfNonperformingLoan,出售不良債權收入,Gains on sale of non-performing loan
 basi,IS,48023,GainsOnSaleOfForeclosedCollaterals,出售承受擔保品利益,Gains on sale of foreclosed collaterals
@@ -985,7 +985,7 @@ basi,IS,58005,LossesOnFinancialAssetsAtCost,以成本衡量之金融資產損失
 basi,IS,58007,LossesOnFinancialLiabilitiesAtCost,以成本衡量之金融負債損失,Losses on financial liabilities at cost
 basi,IS,58013,LossesOnDebtsInvestmentWithoutActiveMarket,無活絡市場之債務工具投資損失,Losses on investments in debt instrument without active market
 basi,IS,58015,LossesOnInvestmentProperty,投資性不動產損失,Losses on investment property
-basi,IS,58018,LossesOnInvestmentProperty,公允價值調整損失-投資性不動產,"Losses on fair value adjustment, investment property"
+basi,IS,58018,LossesOnInvestmentProperty,公允價值調整損失－投資性不動產,"Losses on fair value adjustment, investment property"
 basi,IS,58019,LossesOnTrustInvestments,信託投資損失,Losses on trust investments
 basi,IS,58021,LossesOnSaleOfNonperformingLoan,出售不良債權損失,Losses on sale of non-performing loan
 basi,IS,58023,LossesOnSaleOfForeclosedCollaterals,出售承受擔保品損失,Losses on sale of foreclosed collaterals
@@ -1080,7 +1080,7 @@ basi,IS,65051,OtherComprehensiveIncomeOther,其他綜合損益－其他,"Other c
 basi,IS,65091,IncomeTaxRelatedToComponentsOfOtherComprehensiveIncome,與其他綜合損益組成部分相關之所得稅,Income tax related to components of other comprehensive income
 basi,IS,65100,ComprehensiveIncomeAttributableToNoncontrollingInterestsBeforeBusinessCombinationUnderCommonControl,合併前非屬共同控制股權綜合損益淨額,Comprehensive income attributable to non-controlling interests before business combination under common control
 basi,IS,65200,ComponentsOfOtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLossNetOfTax,不重分類至損益之項目總額(稅後),"Components of other comprehensive income that will not be reclassified to profit or loss, net of tax"
-basi,IS,65200,OtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLossNetOfTax,不重分類至損益之項目總額(稅後),"Components of other comprehensive income that will not be reclassified to profit or loss, net of tax"
+basi,IS,65200,OtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLossNetOfTax,不重分類至損益之項目總額（稅後）,"Components of other comprehensive income that will not be reclassified to profit or loss, net of tax"
 basi,IS,65201,OtherComprehensiveIncomeBeforeTaxActuarialGainsLossesOnDefinedBenefitPlans,確定福利計畫之再衡量數,Gains (losses) on remeasurements of defined benefit plans
 basi,IS,65201,OtherComprehensiveIncomeBeforeTaxGainsLossesOnRemeasurementsOfDefinedBenefitPlans,確定福利計畫之再衡量數,Gains (losses) on remeasurements of defined benefit plans
 basi,IS,65202,GainsLossesOnRevaluation,不動產重估增值,Gains (losses) on revaluation
@@ -1090,20 +1090,20 @@ basi,IS,65204,OtherComprehensiveIncomeBeforeTaxGainsLossesFromInvestmentsInEquit
 basi,IS,65205,ChangeInFairValueOfFinancialLiabilityAttributableToChangeInCreditRiskOfLiabilityForIS,指定為透過損益按公允價值衡量之金融負債其變動金額來自信用風險,Change in fair value of financial liability attributable to change in credit risk of liability
 basi,IS,65205,OtherComprehensiveIncomeBeforeTaxChangeInFairValueOfFinancialLiabilityAttributableToChangeInCreditRiskOfLiability,指定為透過損益按公允價值衡量之金融負債其變動金額來自信用風險,Change in fair value of financial liability attributable to change in credit risk of liability
 basi,IS,65206,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之關聯企業及合資其他綜合損益之份額-不重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
-basi,IS,65206,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillNotBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資其他綜合損益之份額-不重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
+basi,IS,65206,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillNotBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資其他綜合損益之份額－不重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 basi,IS,65207,ShareOfOtherComprehensiveIncomeOfSubsidiariesAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之子公司、關聯企業及合資之其他綜合損益之份額-不重分類至損益之項目,"Share of other comprehensive income of subsidiaries, associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 basi,IS,65219,OtherComponentsOfOtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLoss,其他不重分類至損益之項目,Other components of other comprehensive income that will not be reclassified to profit or loss
 basi,IS,65220,IncomeTaxRelatedToComponentsOfOtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLoss,與不重分類之項目相關之所得稅,Income tax related to components of other comprehensive income that will not be reclassified to profit or loss
 basi,IS,65220,IncomeTaxRelatingToComponentsOfOtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLoss,與不重分類之項目相關之所得稅,Income tax related to components of other comprehensive income that will not be reclassified to profit or loss
 basi,IS,65300,ComponentsOfOtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLossNetOfTax,後續可能重分類至損益之項目總額(稅後),"Components of other comprehensive income that will be reclassified to profit or loss, net of tax"
-basi,IS,65300,OtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLossNetOfTax,後續可能重分類至損益之項目總額(稅後),"Components of other comprehensive income that will be reclassified to profit or loss, net of tax"
+basi,IS,65300,OtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLossNetOfTax,後續可能重分類至損益之項目總額（稅後）,"Components of other comprehensive income that will be reclassified to profit or loss, net of tax"
 basi,IS,65301,OtherComprehensiveIncomeBeforeTaxExchangeDifferencesOnTranslation,國外營運機構財務報表換算之兌換差額,Exchange differences on translation
 basi,IS,65302,OtherComprehensiveIncomeBeforeTaxAvailableforsaleFinancialAssets,備供出售金融資產未實現評價損益,Unrealised gains (losses) on valuation of available-for-sale financial assets
 basi,IS,65303,OtherComprehensiveIncomeBeforeTaxCashFlowHedges,現金流量避險中屬有效避險部分之避險工具利益（損失）,Gain (losses) on effective portion of cash flow hedges
 basi,IS,65304,OtherComprehensiveIncomeBeforeTaxHedgesOfNetInvestmentsInForeignOperations,國外營運機構淨投資避險屬有效避險部分之避險工具利益（損失）,Gain (losses) on effective portion of hedges of net investment in a foreign operation
 basi,IS,65305,GainsLossesOnHedgingInstrumentThatWillBeReclassifiedToProfitOrLoss,後續可能重分類至損益之避險工具損益,Gains (losses) on hedging instrument that will be reclassified to profit or loss
 basi,IS,65306,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodComponentsOfOtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLoss,採用權益法認列之關聯企業及合資其他綜合損益之份額-可能重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will be reclassified to profit or loss"
-basi,IS,65306,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資其他綜合損益之份額-可能重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will be reclassified to profit or loss"
+basi,IS,65306,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資其他綜合損益之份額－可能重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will be reclassified to profit or loss"
 basi,IS,65307,ShareOfCtherComprehensiveIncomeOfSubsidiariesAssociatesAndJointVenturesAccountedForUsingEquityMethodComponentsOfOtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLoss,採用權益法認列之子公司、關聯企業及合資之其他綜合損益之份額-可能重分類至損益之項目,"Share of other comprehensive income of subsidiaries, associates and joint ventures accounted for using equity method, components of other comprehensive income that will be reclassified to profit or loss"
 basi,IS,65308,GainsLossesFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之債務工具損益,Gains (losses) from investments in debt instruments measured at fair value through other comprehensive income
 basi,IS,65308,GainsLossesFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome2,透過其他綜合損益按公允價值衡量之債務工具損益,Gains (losses) from investments in debt instruments measured at fair value through other comprehensive income
@@ -1291,7 +1291,7 @@ bd,BS,114061,ReceivableOfSecuritiesBusinessMoneyLendingCustomerUsesPurchasedSecu
 bd,BS,114062,AllowanceForUncollectibleAccountsReceivableOfSecuritiesBusinessMoneyLendingCustomerUsesPurchasedSecuritiesAsCollateral,備抵損失－應收借貸款項－客戶以其買進證券或其他商品為擔保,"Loss allowance, uncollectible accounts-receivable of securities business money lending-customer uses purchased securities or other instruments as collateral"
 bd,BS,114063,ReceivableOfSecuritiesBusinessMoneyLendingCustomerUsesOwnedSecuritiesAsCollateral,應收借貸款項－客戶以其持有之有價證券或其他商品或外幣為擔保,Receivable of securities business money lending-customer uses owned securities or other instruments or foreign currencies as collateral
 bd,BS,114064,AllowanceForUncollectibleAccountsReceivableOfSecuritiesBusinessMoneyLendingCustomerUsesOwnedSecuritiesAsCollateral,備抵損失－應收借貸款項－客戶以其持有之有價證券或其他商品或外幣為擔保,"Loss allowance, uncollectible accounts-receivable of securities business money lending-customer uses owned securities or other instruments or foreign currencies as collateral"
-bd,BS,114066,ReceivableOfMoneyLendingAnyUse,應收借貸款項-不限用途,Receivable of money lending-any use
+bd,BS,114066,ReceivableOfMoneyLendingAnyUse,應收借貸款項－不限用途,Receivable of money lending-any use
 bd,BS,114069,AllowanceForUncollectibleAccountsReceivableOfMoneyLendingAnyUse,備抵損失－應收借貸款項－不限用途,"Loss allowance, uncollectible accounts-Receivable of money lending-any use"
 bd,BS,114070,CustomerMarginAccount,客戶保證金專戶,Customer margin account
 bd,BS,114071,CustomerMarginAccountBankDeposit,客戶保證金專戶－銀行存款,Customer margin account-bank deposit
@@ -1859,8 +1859,8 @@ bd,BS,305110,RevaluationSurplus,重估增值,Revaluation surplus
 bd,BS,305120,ExchangeDifferencesOnTranslationOfForeignFinancialStatements,國外營運機構財務報表換算之兌換差額,Exchange differences on translation of foreign financial statements
 bd,BS,305120,ReserveOfExchangeDifferencesOnTranslation,國外營運機構財務報表換算之兌換差額,Exchange differences on translation of foreign financial statements
 bd,BS,305130,GainsLossesOnEffectivePortionOfHedgesOfNetInvestmentInAForeignOperation-BS,國外營運機構淨投資避險屬有效避險部分之避險工具利益（損失）,Gains (losses) on effective portion of hedges of net investment in a foreign operation
-bd,BS,305140,ReserveOfGainsAndLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之金融資產未實現評價淨利益(損失),Unrealised gains (losses) on financial assets measured at fair value through other comprehensive income
-bd,BS,305141,UnrealisedGainsLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncomeEquityInstruments,透過其他綜合損益按公允價值衡量之權益工具投資未實現評價利益(損失),Unrealised gains (losses) from investments in equity instruments measured at fair value through other comprehensive income
+bd,BS,305140,ReserveOfGainsAndLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之金融資產未實現評價淨利益（損失）,Unrealised gains (losses) on financial assets measured at fair value through other comprehensive income
+bd,BS,305141,UnrealisedGainsLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncomeEquityInstruments,透過其他綜合損益按公允價值衡量之權益工具投資未實現評價利益（損失）,Unrealised gains (losses) from investments in equity instruments measured at fair value through other comprehensive income
 bd,BS,305142,UnrealisedGainsLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncomeDebtInstruments,透過其他綜合損益按公允價值衡量之債務工具投資未實現評價利益(損失),Unrealised gains (losses) from investments in debt instruments measured at fair value through other comprehensive income
 bd,BS,305143,LossAllowanceUnrealisedGainsLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncomeDebtInstruments,透過其他綜合損益按公允價值衡量之債務工具投資備抵損失,Loss allowance from investments in debt instruments measured at fair value through other comprehensive income
 bd,BS,305150,ReserveOfGainsAndLossesOnRemeasuringAvailableforsaleFinancialAssets,備供出售金融資產未實現損益,Unrealized gains (losses) on available-for-sale financial assets
@@ -1932,7 +1932,7 @@ bd,CF,A24100,AdjustmentsForUnrealisedForeignExchangeLossesGains,未實現外幣�
 bd,CF,A24100,UnrealizedForeignExchangeLossGain,未實現外幣兌換損失（利益）,Unrealized foreign exchange loss (gain)
 bd,CF,A24200,LossGainOnBondRedemption,買回應付公司債損失（利益）,Loss (gain) on bond redemption
 bd,CF,A24500,OtherRevenueOverdueDividendsAndCompensationOfBoardAndDirectors,逾期未領董監酬勞轉列其他收入,"Other revenue, overdue compensation of board and directors"
-bd,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
+bd,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失（利益）,Loss (gain) on fair value adjustment of investment property
 bd,CF,A24600,LossGainOnFairValueAdjustmentOfInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
 bd,CF,A29900,OtherAdjustmentsToReconcileProfitLoss,其他項目,Other adjustments to reconcile profit (loss)
 bd,CF,A33000,CashFlowsFromUsedInOperations,營運產生之現金流入（流出）,Cash inflow (outflow) generated from operations
@@ -2000,7 +2000,7 @@ bd,CF,A62300,IncreaseDecreaseInProvisions,負債準備增加（減少）,Increas
 bd,CF,A62310,IncreaseDecreaseInOtherFinancialLiabilities,其他金融負債增加（減少）,Increase (decrease) in other financial liabilities
 bd,CF,A62320,AdjustmentsForIncreaseDecreaseInOtherCurrentLiabilities,其他流動負債增加（減少）,Increase (decrease) in other current liabilities
 bd,CF,A62320,IncreaseDecreaseInOtherCurrentLiabilities,其他流動負債增加（減少）,Increase (decrease) in other current liabilities
-bd,CF,A62330,IncreaseDecreaseInLong-TermDeferredRevenue,長期遞延收入增加(減少),Increase (decrease) in long-term deferred revenue
+bd,CF,A62330,IncreaseDecreaseInLong-TermDeferredRevenue,長期遞延收入增加（減少）,Increase (decrease) in long-term deferred revenue
 bd,CF,A62340,IncreaseDecreaseInGuaranteeDepositsAndMarginsReceived,存入保證金增加（減少）,Increase (decrease) in refundable deposit
 bd,CF,A62990,IncreaseDecreaseInOtherOperatingAssets,其他營業負債增加（減少）,Increase (decrease) in other operating assets
 bd,CF,AA0000,ClassesOfCashReceiptsFromOperatingActivities,營業活動之收現類別合計,Total classes of cash receipts from operating activities
@@ -2027,7 +2027,7 @@ bd,CF,B00020,ProceedsFromDisposalOfFinancialAssetsAtFairValueThroughOtherCompreh
 bd,CF,B00030,ProceedsFromCapitalReductionOfFinancialAssetsAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之金融資產減資退回股款,Proceeds from capital reduction of financial assets at fair value through other comprehensive income
 bd,CF,B00040,AcquisitionOfFinancialAssetsAtAmortisedCost,取得按攤銷後成本衡量之金融資產,Acquisition of financial assets at amortised cost
 bd,CF,B00050,ProceedsFromDisposalOfFinancialAssetsAtAmortisedCost,處分按攤銷後成本衡量之金融資產,Proceeds from disposal of financial assets at amortised cost
-bd,CF,B00060,ProceedsFromRepaymentsOfFinancialAssetsAtAmortisedCost,按攤銷後成本衡量之金融資產到期還本,Proceeds from repayments of  financial assets at amortised cost
+bd,CF,B00060,ProceedsFromRepaymentsOfFinancialAssetsAtAmortisedCost,按攤銷後成本衡量之金融資產到期還本,Proceeds from repayments of financial assets at amortised cost
 bd,CF,B00100,AcquisitionOfFinancialAssetsAtFairValueThroughProfitOrLossDesignatedAsUponInitialRecognition,取得透過損益按公允價值衡量之金融資產,Acquisition of financial assets at fair value through profit or loss
 bd,CF,B00200,ProceedsFromDisposalOfFinancialAssetsAtFairValueThroughProfitOrLossDesignatedAsUponInitialRecognition,處分透過損益按公允價值衡量之金融資產,Proceeds from disposal of financial assets at fair value through profit or loss
 bd,CF,B00300,AcquisitionOfAvailableForSaleFinancialAssets,取得備供出售金融資產,Acquisition of available-for-sale financial assets
@@ -2252,7 +2252,7 @@ bd,IS,421632,ValuationLossesOnLiabilitiesOfSecuritiesForMarginRequirementAtFairV
 bd,IS,421700,ValuationGainsLossesOnSecuritiesHeldForCustomerDefaultAtFairValueThroughProfitOrLoss,違約證券透過損益按公允價值衡量之淨利益（損失）,Valuation gains (losses) on securities held for customer default at fair value through profit or loss
 bd,IS,421701,ValuationGainsOnSecuritiesHeldForCustomerDefaultAtFairValueThroughProfitOrLoss,違約證券透過損益按公允價值衡量之利益,Valuation gains on securities held for customer default at fair value through profit or loss
 bd,IS,421702,ValuationLossesOnSecuritiesHeldForCustomerDefaultAtFairValueThroughProfitOrLoss,違約證券透過損益按公允價值衡量之損失,Valuation losses on securities held for customer default at fair value through profit or loss
-bd,IS,421750,RealisedGainsLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncomeBonds,透過其他綜合損益按公允價值衡量之債務工具投資已實現淨利益(損失),Realised gains (losses) on financial assets measured at fair value through other comprehensive income-bonds
+bd,IS,421750,RealisedGainsLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncomeBonds,透過其他綜合損益按公允價值衡量之債務工具投資已實現淨利益（損失）,Realised gains (losses) on financial assets measured at fair value through other comprehensive income-bonds
 bd,IS,421751,RealisedGainsOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncomeDebtInstruments,透過其他綜合損益按公允價值衡量之債務工具投資已實現利益,Realised gains on financial assets measured at fair value through other comprehensive income- debt instruments
 bd,IS,421752,RealisedLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncomeDebtInstruments,透過其他綜合損益按公允價值衡量之債務工具投資已實現損失,Realised losses on financial assets measured at fair value through other comprehensive income- debt instruments
 bd,IS,421800,ValuationGainsLossesOnSecuritiesForFuturesMarginAtFairValueThroughProfitOrLoss,期貨交易保證金－有價證券透過損益按公允價值衡量之淨利益（損失）,Valuation gains (losses) on securities for futures margin at fair value through profit or loss
@@ -2261,7 +2261,7 @@ bd,IS,421802,ValuationLossesOnSecuritiesForFuturesMarginAtFairValueThroughProfit
 bd,IS,421900,ValuationGainsLossesOnBillsHeldForOperationsAtFairValueThroughProfitOrLoss,營業票券透過損益按公允價值衡量之淨利益（損失）,Valuation gains (losses) on bills held for operations at fair value through profit or loss
 bd,IS,421901,ValuationGainsOnBillsHeldForOperationsAtFairValueThroughProfitOrLoss,營業票券透過損益按公允價值衡量之利益,Valuation gains on bills held for operations at fair value through profit or loss
 bd,IS,421902,ValuationLossesOnBillsHeldForOperationsAtFairValueThroughProfitOrLoss,營業票券透過損益按公允價值衡量之損失,Valuation losses on bills held for operations at fair value through profit or loss
-bd,IS,422000,GainsLossesOnIssuanceOfETNs,發行指數投資證券淨利益(損失),Gains (losses) on issuance of ETNs
+bd,IS,422000,GainsLossesOnIssuanceOfETNs,發行指數投資證券淨利益（損失）,Gains (losses) on issuance of ETNs
 bd,IS,422001,GainsOnIssuanceOfETNs,發行指數投資證券利益,Gains on issuance of ETNs
 bd,IS,422002,LossesOnIssuanceOfETNs,發行指數投資證券損失,Losses on issuance of ETNs
 bd,IS,422100,AdministrativeAndHandlingFeeRevenuesFromIssuanceOfSTO,發行指數投資證券管理及手續費收入,Administrative and handling fee revenues from issuance of STO
@@ -2380,7 +2380,7 @@ bd,IS,425112,LossesOnFinancialLiabilitiesAtAmortisedCost,按攤銷後成本衡�
 bd,IS,425200,GainsLossesOnReclassificationOfFinancialAssets,金融資產重分類淨利益(損失)－自按攤銷後成本衡量重分類至透過損益按公允價值衡量,"Gains (losses) on reclassification of financial assets, from financial assets at amortised cost to financial assets at fair value through profit or loss"
 bd,IS,425210,GainsLossesOnReclassificationOfFinancialAssetsFromFinancialAssetsAtFairValueThroughOtherComprehensiveIncomeToFinancialAssetsAtFairValueThroughProfitOrLoss,金融資產重分類淨利益(損失)－自透過其他綜合損益按公允價值衡量重分類至透過損益按公允價值衡量,"Gains (losses) on reclassification of financial assets, from financial assets at fair value through other comprehensive income to financial assets at fair value through profit or loss"
 bd,IS,425300,ImpairmentLossImpairmentGainAndReversalOfImpairmentLoss,預期信用減損損失及迴轉利益,Impairment loss (impairment gain and reversal of impairment loss)
-bd,IS,425310,ImpairmentLossImpairmentGainAndReversalOfImpairmentLossAccountsReceivable,預期信用減損損失及迴轉利益-應收款項,Impairment loss (impairment gain and reversal of impairment loss)-Accounts receivable
+bd,IS,425310,ImpairmentLossImpairmentGainAndReversalOfImpairmentLossAccountsReceivable,預期信用減損損失及迴轉利益－應收款項,Impairment loss (impairment gain and reversal of impairment loss)-Accounts receivable
 bd,IS,425320,ImpairmentLossImpairmentGainAndReversalOfImpairmentLossFinancialAssetsAtFairValueThroughOtherComprehensiveIncome,預期信用減損損失及迴轉利益-透過其他綜合損益按公允價值衡量之金融資產,Impairment loss (impairment gain and reversal of impairment loss)-financial assets at fair value through other comprehensive income
 bd,IS,425330,ImpairmentLossImpairmentGainAndReversalOfImpairmentLossCurrentFinancialAssetsAtAmortisedCost,預期信用減損損失及迴轉利益-按攤銷後成本衡量之金融資產,Impairment loss (impairment gain and reversal of impairment loss)-Current financial assets at amortised cost
 bd,IS,425400,NetGainsLossOnHedgingInstrument,避險工具之淨損益,Net gains (loss) on hedging instrument
@@ -2403,7 +2403,7 @@ bd,IS,428060,IncomeFromEquityCrowdfunding,股權性質群眾募資業務淨收�
 bd,IS,428061,RevenueFromEquityCrowdfunding,股權性質群眾募資業務收入,Revenue from equity crowdfunding
 bd,IS,428062,ExpenseFromEquityCrowdfunding,股權性質群眾募資業務支出,Expense from equity crowdfunding
 bd,IS,428070,AdministrativeFeeRevenuesForEachCustomerInTheAccount,專戶分戶帳管理費收入,Administrative fee revenues for each customer in the account
-bd,IS,428080,ForeignExchangeGainsLosses_2,外幣兌換淨利益(損失)(證券業適用),Foreign exchange gains (losses)
+bd,IS,428080,ForeignExchangeGainsLosses_2,外幣兌換淨利益（損失）（證券業適用）,Foreign exchange gains (losses)
 bd,IS,428081,ForeignExchangeGain,外幣兌換利益（證券業適用）,Foreign exchange gains
 bd,IS,428081,ForeignExchangeGains_2,外幣兌換利益(證券業適用),Foreign exchange gains
 bd,IS,428082,ForeignExchangeLoss,外幣兌換損失（證券業適用）,Foreign exchange losses
@@ -2530,12 +2530,12 @@ bd,IS,602071,GainsOnFairValueAdjustmentInvestmentProperty,公允價值調整利�
 bd,IS,602072,LossesOnFairValueAdjustmentInvestmentProperty,公允價值調整損失－投資性不動產,Losses on fair value adjustment investment property
 bd,IS,602080,GainsLossesOnTransferInterestOfLeaseBackTransaction,售後租回移轉權利淨利益(損失),Gains (losses) on transfer interest of lease-back transaction
 bd,IS,602090,GainsLossesFromSubleasingRightOfUseAssets,使用權資產轉租淨利益(損失),Gains (losses) from subleasing right-of-use assets
-bd,IS,602095,GainsLossesFromLeaseModification,租賃修改淨利益(損失),Gains (losses) from lease modification
-bd,IS,602100,ValuationGainsLossesOnNonOperatingFinancialProductsAtFairValueThroughProfitOrLoss,營業外金融資產透過損益按公允價值衡量之淨利益(損失),Valuation gains (losses) on non-operating financial assets at fair value through profit or loss
+bd,IS,602095,GainsLossesFromLeaseModification,租賃修改淨利益（損失）,Gains (losses) from lease modification
+bd,IS,602100,ValuationGainsLossesOnNonOperatingFinancialProductsAtFairValueThroughProfitOrLoss,營業外金融資產透過損益按公允價值衡量之淨利益（損失）,Valuation gains (losses) on non-operating financial assets at fair value through profit or loss
 bd,IS,602110,ValuationGainsLossesOnSecuritiesInvestedBySecuritiesBrokerAtFairValueThroughProfitOrLoss,經紀商投資有價證券透過損益按公允價值衡量之淨利益（損失）,Valuation gains (losses) on securities invested by securities broker at fair value through profit or loss
 bd,IS,602111,ValuationGainsOnSecuritiesInvestedBySecuritiesBrokerAtFairValueThroughProfitOrLoss,經紀商投資有價證券透過損益按公允價值衡量之利益,Valuation gains on securities invested by securities broker at fair value through profit or loss
 bd,IS,602112,ValuationLossesOnSecuritiesInvestedBySecuritiesBrokerAtFairValueThroughProfitOrLoss,經紀商投資有價證券透過損益按公允價值衡量之損失,Valuation losses on securities invested by securities broker at fair value through profit or loss
-bd,IS,602120,ValuationGainsLossesOnOpenEndFundAndMoneyMarketInstrumentsAtFairValueThroughProfitOrLoss,開放式基金、貨幣市場工具及其他有價證券透過損益按公允價值衡量之淨利益(損失),"Valuation gains (losses) on open-end fund, money market instruments and other securities at fair value through profit or loss"
+bd,IS,602120,ValuationGainsLossesOnOpenEndFundAndMoneyMarketInstrumentsAtFairValueThroughProfitOrLoss,開放式基金、貨幣市場工具及其他有價證券透過損益按公允價值衡量之淨利益（損失）,"Valuation gains (losses) on open-end fund, money market instruments and other securities at fair value through profit or loss"
 bd,IS,602121,ValuationGainsOnOpenEndFundAndMoneyMarketInstrumentsAtFairValueThroughProfitOrLoss,開放式基金、貨幣市場工具及其他有價證券透過損益按公允價值衡量之利益,"Valuation gains on open-end fund, money market instruments and other securities at fair value through profit or loss"
 bd,IS,602122,ValuationLossesOnOpenEndFundAndMoneyMarketInstrumentsAtFairValueThroughProfitOrLoss,開放式基金、貨幣市場工具及其他有價證券透過損益按公允價值衡量之損失,"Valuation losses on open-end fund, money market instruments and other securities at fair value through profit or loss"
 bd,IS,602130,ValuationGainsLossesOnFinancialAssetsAtFairValueThroughProfitOrLossDesignatedAsUponInitialRecognition,原始認列時指定為透過損益按公允價值衡量之金融資產按公允價值衡量之淨利益（損失）,"Valuation gains (losses) on financial assets at fair value through profit or loss, designated as upon initial recognition"
@@ -2659,17 +2659,17 @@ bd,IS,805521,GainsOnRevaluation,重估增值之利益,Gains on revaluation
 bd,IS,805522,LossesOnRevaluation,重估增值之損失,Losses on revaluation
 bd,IS,805530,ChangeInFairValueOfFinancialLiabilityAttributableToChangeInCreditRiskOfLiability,指定按公允價值衡量之金融負債信用風險變動影響數,Change in fair value of financial liability attributable to change in credit risk of liability
 bd,IS,805530,OtherComprehensiveIncomeBeforeTaxChangeInFairValueOfFinancialLiabilityAttributableToChangeInCreditRiskOfLiability,指定按公允價值衡量之金融負債信用風險變動影響數,Change in fair value of financial liability attributable to change in credit risk of liability
-bd,IS,805540,OtherComprehensiveIncomeBeforeTaxGainsLossesFromInvestmentsInEquityInstruments,透過其他綜合損益按公允價值衡量之權益工具投資未實現評價淨利益(損失),Unrealised gains (losses) from investments in equity instruments measured at fair value through other comprehensive income
+bd,IS,805540,OtherComprehensiveIncomeBeforeTaxGainsLossesFromInvestmentsInEquityInstruments,透過其他綜合損益按公允價值衡量之權益工具投資未實現評價淨利益（損失）,Unrealised gains (losses) from investments in equity instruments measured at fair value through other comprehensive income
 bd,IS,805541,UnrealisedGainsFromInvestmentsInEquityInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之權益工具投資未實現評價利益,Unrealised gains from investments in equity instruments measured at fair value through other comprehensive income
 bd,IS,805542,UnrealisedLossesFromInvestmentsInEquityInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之權益工具投資未實現評價損失,Unrealised losses from investments in equity instruments measured at fair value through other comprehensive income
 bd,IS,805545,GainsLossesOnHedgingInstrument,避險工具淨利益(損失)－不重分類至損益,Gains (losses) on hedging instrument
 bd,IS,805546,GainsOnHedgingInstrument,避險工具利益－不重分類至損益,Gains on hedging instrument
 bd,IS,805547,LossesOnHedgingInstrument,避險工具損失－不重分類至損益,Losses on hedging instrument
 bd,IS,805550,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之關聯企業及合資之其他綜合損益份額-不重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
-bd,IS,805550,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillNotBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資之其他綜合損益份額-不重分類至損益,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
+bd,IS,805550,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillNotBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資之其他綜合損益份額－不重分類至損益,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 bd,IS,805551,ShareOfOtherComprehensiveProfitOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之關聯企業及合資之其他綜合利益份額-不重分類至損益,"Share of other comprehensive profit of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 bd,IS,805552,ShareOfOtherComprehensiveLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之關聯企業及合資之其他綜合損失份額-不重分類至損益,"Share of other comprehensive loss of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
-bd,IS,805560,ShareOfOtherComprehensiveIncomeOfSubsidiariesAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之子公司、關聯企業及合資之其他綜合損益份額-不重分類至損益,"Share of other comprehensive income of subsidiaries, associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
+bd,IS,805560,ShareOfOtherComprehensiveIncomeOfSubsidiariesAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之子公司、關聯企業及合資之其他綜合損益份額－不重分類至損益,"Share of other comprehensive income of subsidiaries, associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 bd,IS,805561,ShareOfOtherComprehensiveProfitOfSubsidiariesAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之子公司、關聯企業及合資之其他綜合利益份額-不重分類至損益,"Share of other comprehensive profit of subsidiaries, associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 bd,IS,805562,ShareOfOtherComprehensiveLossOfSubsidiariesAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之子公司、關聯企業及合資之其他綜合損失份額-不重分類至損益,"Share of other comprehensive loss of subsidiaries, associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 bd,IS,805590,OtherComponentsOfOtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLoss,不重分類至損益之其他項目,Other components of other comprehensive income that will not be reclassified to profit or loss
@@ -2680,7 +2680,7 @@ bd,IS,805600,OtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLossNetOfTa
 bd,IS,805610,OtherComprehensiveIncomeBeforeTaxExchangeDifferencesOnTranslation,國外營運機構財務報表換算之兌換差額,Exchange differences on translation
 bd,IS,805611,ExchangeDifferencesGainOnTranslation,國外營運機構財務報表換算之兌換差額利益,Exchange differences gain on translation
 bd,IS,805612,ExchangeDifferencesLossOnTranslation,國外營運機構財務報表換算之兌換差額損失,Exchange differences loss on translation
-bd,IS,805615,UnrealisedGainsLossesFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之債務工具投資未實現評價淨利益(損失),Unrealised gains (losses) from investments in debt instruments measured at fair value through other comprehensive income
+bd,IS,805615,UnrealisedGainsLossesFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之債務工具投資未實現評價淨利益（損失）,Unrealised gains (losses) from investments in debt instruments measured at fair value through other comprehensive income
 bd,IS,805616,UnrealisedGainsFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之債務工具投資未實現評價利益,Unrealised gains from investments in debt instruments measured at fair value through other comprehensive income
 bd,IS,805617,UnrealisedLossesFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之債務工具投資未實現評價損失,Unrealised losses from investments in debt instruments measured at fair value through other comprehensive income
 bd,IS,805618,LossAllowanceFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之債務工具投資備抵損失,Loss allowance from investments in debt instruments measured at fair value through other comprehensive income
@@ -2697,7 +2697,7 @@ bd,IS,805640,OtherComprehensiveIncomeBeforeTaxHedgesOfNetInvestmentsInForeignOpe
 bd,IS,805641,GainsOnEffectivePortionOfHedgesOfNetInvestmentInAForeignOperation,國外營運機構淨投資避險屬有效避險部分之避險工具利益,Gains on effective portion of hedges of net investment in a foreign operation
 bd,IS,805642,LossesOnEffectivePortionOfHedgesOfNetInvestmentInAForeignOperation,國外營運機構淨投資避險屬有效避險部分之避險工具損失,Losses on effective portion of hedges of net investment in a foreign operation
 bd,IS,805650,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodComponentsOfOtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLoss,採用權益法認列之關聯企業及合資之其他綜合損益份額-可能重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
-bd,IS,805650,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資之其他綜合損益份額-可能重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
+bd,IS,805650,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資之其他綜合損益份額－可能重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 bd,IS,805651,ShareOfOtherComprehensiveProfitOfAssociatesAndJointVenturesAccountedForUsingEquityMethodComponentsOfOtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLoss,採用權益法認列之關聯企業及合資之其他綜合利益份額-可能重分類至損益之項目,"Share of other comprehensive profit of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 bd,IS,805652,ShareOfOtherComprehensiveLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethodComponentsOfOtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLoss,採用權益法認列之關聯企業及合資之其他綜合損失份額-可能重分類至損益之項目,"Share of other comprehensive loss of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 bd,IS,805660,ShareOfOtherComprehensiveLossOfSubsidiariesAssociatesAndJointVenturesAccountedForUsingEquityMethodComponentsOfOtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLoss,採用權益法認列之子公司、關聯企業及合資之其他綜合損益份額-可能重分類至損益之項目,"Share of other comprehensive income of subsidiaries, associates and joint ventures accounted for using equity method, components of other comprehensive income that will be reclassified to profit or loss"
@@ -2912,8 +2912,8 @@ ci,BS,1450,NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSaleOrAsHeldForDis
 ci,BS,1451,NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners-NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,待分配予業主之非流動資產（或處分群組）,Non-current assets or disposal groups classified as held for distribution to owners
 ci,BS,1452,AccumulatedImpairmentNoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,累計減損－待分配予業主之非流動資產（或處分群組）,"Accumulated impairment, non-current assets or disposal groups classified as held for distribution to owners"
 ci,BS,1460,NoncurrentAssetsClassifiedAsHeldForSaleNet,待出售非流動資產(或處分群組)淨額,"Non-current assets or disposal groups classified as held for sale, net"
-ci,BS,1460,NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSale,待出售非流動資產(或處分群組)淨額,"Non-current assets or disposal groups classified as held for sale, net"
-ci,BS,1461,NoncurrentAssetsClassifiedAsHeldForSale,待出售非流動資產(或處分群組),Non-current assets or disposal groups classified as held for sale
+ci,BS,1460,NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSale,待出售非流動資產（或處分群組）淨額,"Non-current assets or disposal groups classified as held for sale, net"
+ci,BS,1461,NoncurrentAssetsClassifiedAsHeldForSale,待出售非流動資產（或處分群組）,Non-current assets or disposal groups classified as held for sale
 ci,BS,1462,AccumulatedImpairmentNoncurrentAssetsClassifiedAsHeldForSale,累計減損-待出售非流動資產(或處分群組),"Accumulated impairment, non-current assets or disposal groups classified as held for sale"
 ci,BS,1470,OtherCurrentAssets,其他流動資產,Other current assets
 ci,BS,1471,TemporaryDebits,暫付款,Temporary debits
@@ -3306,7 +3306,7 @@ ci,BS,1970,OtherLongtermInvestmentsNet,其他長期投資（淨額）,"Other lon
 ci,BS,1971,OtherLongtermInvestments-OtherLongtermInvestments,其他長期投資,Other long-term investments
 ci,BS,1972,AccumulatedImpairmentOtherLongtermInvestments,累計減損－其他長期投資,"Accumulated impairment, other long-term investments"
 ci,BS,1975,NoncurrentPrepaidPensionCost,淨確定福利資產-非流動,"Net defined benefit asset, non-current"
-ci,BS,1975,RecognisedAssetsDefinedBenefitPlan,淨確定福利資產-非流動,"Net defined benefit asset, non-current"
+ci,BS,1975,RecognisedAssetsDefinedBenefitPlan,淨確定福利資產－非流動,"Net defined benefit asset, non-current"
 ci,BS,1980,OtherNoncurrentFinancialAssets,其他金融資產－非流動,Other non-current financial assets
 ci,BS,1981,CashSurrenderValueOfLifeInsurance,人壽保險現金解約價值,Cash surrender value of life insurance
 ci,BS,1984,OtherNoncurrentFinancialAssetsOthers,其他金融資產－其他－非流動,"Other non-current financial assets, others"
@@ -3394,9 +3394,9 @@ ci,BS,2256,ShorttermProvisionForDecommissioningRestorationAndRehabilitationCosts
 ci,BS,2257,ShorttermProvisionForSalesReturnsAndDiscounts,銷貨退回及折讓之短期負債準備,Short-term provision for sales returns and discounts
 ci,BS,2258,ShorttermGuaranteeContractsProvision,保證合約之短期負債準備,Short-term guarantee contracts provision
 ci,BS,2259,OtherShorttermProvisions,其他短期負債準備,Other current provisions
-ci,BS,2260,LiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale,與待出售非流動資產直接相關(或處分群組)之負債,Liabilities related to non-current assets or disposal groups classified as held for sale
+ci,BS,2260,LiabilitiesIncludedInDisposalGroupsClassifiedAsHeldForSale,與待出售非流動資產直接相關（或處分群組）之負債,Liabilities related to non-current assets or disposal groups classified as held for sale
 ci,BS,2265,ProgressBillings,工程進度請款金額,Progress billings
-ci,BS,2270,LiabilitiesRelatedToNoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,與待分配予業主之非流動資產(或處分群組)直接相關之負債,Liabilities related to non-current assets or disposal groups classified as held for distribution to owners
+ci,BS,2270,LiabilitiesRelatedToNoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,與待分配予業主之非流動資產（或處分群組）直接相關之負債,Liabilities related to non-current assets or disposal groups classified as held for distribution to owners
 ci,BS,2280,CurrentLeaseLiabilities,租賃負債－流動,Current lease liabilities
 ci,BS,2281,CurrentLeaseLiabilitiesNonRelatedParties,租賃負債－非關係人,"Current lease liabilities, non related parties"
 ci,BS,2282,CurrentLeaseLiabilitiesRelatedParties,租賃負債－關係人,"Current lease liabilities, related parties"
@@ -3425,7 +3425,7 @@ ci,BS,2350,AgencyCurrentcreditForSeaLandAndShippingBusiness,代理店往來（�
 ci,BS,2355,CurrentFinanceLeaseLiabilities,應付租賃款－流動,Current lease obligations payable
 ci,BS,2355,CurrentFinanceLeaseLiabilities1,應付租賃款－流動,Current lease obligations payable
 ci,BS,2355,CurrentLeaseObligationsPayable,應付租賃款－流動,Current lease obligations payable
-ci,BS,2360,CurrentRecognisedLiabilitiesDefinedBenefitPlan,淨確定福利負債-流動,"Net defined benefit liability, current"
+ci,BS,2360,CurrentRecognisedLiabilitiesDefinedBenefitPlan,淨確定福利負債－流動,"Net defined benefit liability, current"
 ci,BS,2360,NetDefinedBenefitLiabilityCurrent,淨確定福利負債-流動,"Net defined benefit liability, current"
 ci,BS,2365,CurrentRefundLiabilities,退款負債－流動,Current refund liabilities
 ci,BS,2370,CurrentFinancialGuaranteeLiabilities,財務保證負債－流動,Current financial guarantee liabilities
@@ -3461,7 +3461,7 @@ ci,BS,2555,LongtermOnerousContractsProvision,虧損性合約之長期負債準�
 ci,BS,2556,LongtermProvisionForDecommissioningRestorationAndRehabilitationCosts,除役、復原及修復成本之長期負債準備,"Non-current provision for decommissioning, restoration and rehabilitation costs"
 ci,BS,2557,LongtermGuaranteeContractsProvision,保證合約之長期負債準備,Long-term guarantee contracts provision
 ci,BS,2559,OtherLongtermProvisions,其他長期負債準備,Other non-current provisions
-ci,BS,2560,CurrentTaxLiabilitiesNonCurrent,本期所得稅負債-非流動,Current tax liabilities-non current
+ci,BS,2560,CurrentTaxLiabilitiesNonCurrent,本期所得稅負債－非流動,Current tax liabilities-non current
 ci,BS,2570,DeferredTaxLiabilities,遞延所得稅負債,Deferred tax liabilities
 ci,BS,2571,DeferredTaxLiabilitiesLandValueIncrementTax,遞延所得稅負債－土地增值稅,"Deferred tax liabilities, land value increment tax"
 ci,BS,2572,DeferredTaxLiabilitiesIncomeTax,遞延所得稅負債－所得稅,"Deferred tax liabilities, income tax"
@@ -3490,7 +3490,7 @@ ci,BS,2630,DeferredIncomeClassifiedAsNoncurrent1,長期遞延收入,Long-term de
 ci,BS,2630,LongtermDeferredRevenue,長期遞延收入,Long-term deferred revenue
 ci,BS,2635,NoncurrentPreferenceShareLiabilities,特別股負債－非流動,Non-current preference share liabilities
 ci,BS,2640,AccruedPensionLiabilities,淨確定福利負債-非流動,"Net defined benefit liability, non-current"
-ci,BS,2640,NoncurrentRecognisedLiabilitiesDefinedBenefitPlan,淨確定福利負債-非流動,"Net defined benefit liability, non-current"
+ci,BS,2640,NoncurrentRecognisedLiabilitiesDefinedBenefitPlan,淨確定福利負債－非流動,"Net defined benefit liability, non-current"
 ci,BS,2645,GuaranteeDepositsReceived,存入保證金,Guarantee deposits received
 ci,BS,2650,CreditBalanceOfInvestmentsAccountedForUsingEquityMethod,採用權益法之投資貸餘,Credit balance of investments accounted for using equity method
 ci,BS,2655,ShareholderAccounts,股東往來,Shareholder accounts
@@ -3519,7 +3519,7 @@ ci,BS,3211,CapitalSurplusAdditionalPaidInCapitalArisingFromOrdinaryShare,資本�
 ci,BS,3212,CapitalSurplusAdditionalPaidInCapitalArisingFromPreferenceShare,資本公積－特別股股票溢價,"Capital surplus, additional paid-in capital arising from preference share"
 ci,BS,3213,CapitalSurplusAdditionalPaidInCapitalArisingFromBondConversion,資本公積－轉換公司債轉換溢價,"Capital surplus, additional paid-in capital arising from bond conversion"
 ci,BS,3220,CapitalSurplusTreasuryShareTransactions,資本公積－庫藏股票交易,"Capital surplus, treasury share transactions"
-ci,BS,3225,CapitalSurplusSecurityTokenOffer,資本公積-買回具證券性質之虛擬通貨,"Capital Surplus, Security Token Offer"
+ci,BS,3225,CapitalSurplusSecurityTokenOffer,資本公積－買回具證券性質之虛擬通貨,"Capital Surplus, Security Token Offer"
 ci,BS,3230,CapitalSurplusDifferenceBetweenConsiderationAndCarryingAmountOfSubsidiariesAcquiredOrDisposed,資本公積－實際取得或處分子公司股權價格與帳面價值差額,"Capital surplus, difference between consideration and carrying amount of subsidiaries acquired or disposed"
 ci,BS,3235,CapitalSurplusChangesInOwnershipInterestsInSubsidiaries,資本公積－認列對子公司所有權權益變動數,"Capital Surplus, changes in ownership interests in subsidiaries"
 ci,BS,3240,CapitalSurplusGainOnDisposalsOfPropertyPlanAndEquipment,資本公積－處分資產增益,"Capital surplus, gain on disposals of property, plant and equipment"
@@ -3545,12 +3545,12 @@ ci,BS,3353,CurrentProfitAndLoss,本期損益,Current profit and loss
 ci,BS,3400,OtherEquityInterest,其他權益合計,Total other equity interest
 ci,BS,3410,ExchangeDifferencesOnTranslationOfForeignFinancialStatements,國外營運機構財務報表換算之兌換差額,Exchange differences on translation of foreign financial statements
 ci,BS,3410,ReserveOfExchangeDifferencesOnTranslation,國外營運機構財務報表換算之兌換差額,Exchange differences on translation of foreign financial statements
-ci,BS,3411,ExchangeDifferencesOnTranslationOfForeignFinancialStatementsParent,國外營運機構財務報表換算之兌換差額 －母公司,"Exchange differences on translation of foreign financial statements, parent"
+ci,BS,3411,ExchangeDifferencesOnTranslationOfForeignFinancialStatementsParent,國外營運機構財務報表換算之兌換差額－母公司,"Exchange differences on translation of foreign financial statements, parent"
 ci,BS,3412,ExchangeDifferencesOnTranslationOfForeignFinancialStatementsSubsidiariesAccountedForUsingEquityMethod,國外營運機構財務報表換算之兌換差額－採用權益法之子公司,"Exchange differences on translation of foreign financial statements, subsidiaries accounted for using equity method"
 ci,BS,3413,ExchangeDifferencesOnTranslationOfForeignFinancialStatementsAssociatesAndJointVenturesAccountedForUsingEquityMethod,國外營運機構財務報表換算之兌換差額－採用權益法之關聯企業及合資,"Exchange differences on translation of foreign financial statements, associates and joint ventures accounted for using equity method"
 ci,BS,341A,GainsLossesOfEffectivePortionOnTheHedgingInstrumentOfANetInvestmentInAForeignOperationParent,國外營運機構淨投資避險中屬有效避險部分之避險工具利益(損失)-母公司,"Gains (losses) of effective portion on the hedging instrument of a net investment in a foreign operation, parent"
 ci,BS,341B,GainsLossesOfEffectivePortionOnTheHedgingInstrumentOfANetInvestmentInAForeignOperationSubsidiariesAccountedForUsingEquityMethod,國外營運機構淨投資避險中屬有效避險部分之避險工具利益(損失)-採用權益法之子公司,"Gains (losses) of effective portion on the hedging instrument of a net investment in a foreign operation, subsidiaries accounted for using equity method"
-ci,BS,341C,GainsLossesOfEffectivePortionOnTheHedgingInstrumentOfANetInvestmentInAForeignOperationAssociatesAndJointVenturesAccountedForUsingEquityMethod,國外營運機構淨投資避險中屬有效避險部分之避險工具利益(損失)-採用權益法之關聯企業及合資,"Gains (losses) of effective portion on the hedging instrument of a net investment in a foreign operation, associates and joint ventures accounted for using equity method"
+ci,BS,341C,GainsLossesOfEffectivePortionOnTheHedgingInstrumentOfANetInvestmentInAForeignOperationAssociatesAndJointVenturesAccountedForUsingEquityMethod,國外營運機構淨投資避險中屬有效避險部分之避險工具利益（損失）－採用權益法之關聯企業及合資,"Gains (losses) of effective portion on the hedging instrument of a net investment in a foreign operation, associates and joint ventures accounted for using equity method"
 ci,BS,3420,GainsLossesFromInvestmentsInEquityInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之權益工具投資利益（損失）,Gains (losses) from investments in equity instruments measured at fair value through other comprehensive income
 ci,BS,3420,ReserveOfGainsAndLossesOnFinancialAssetsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之金融資產未實現評價損益,Unrealised gains (losses) from financial assets measured at fair value through other comprehensive income
 ci,BS,3421,GainsLossesFromInvestmentsInEquityInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncomeParent,透過其他綜合損益按公允價值衡量之權益工具投資未實現評價損益－母公司,"Unrealised gains (losses) from investments in equity instruments measured at fair value through other comprehensive income, parent"
@@ -3617,7 +3617,7 @@ ci,BS,3460,RevaluationSurplus,不動產重估增值,Revaluation surplus
 ci,BS,3461,RevaluationSurplusParent,不動產重估增值－母公司,"Revaluation surplus, parent"
 ci,BS,3462,RevaluationSurplusSubsidiariesAccountedForUsingEquityMethod,不動產重估增值－採用權益法之子公司,"Revaluation surplus, subsidiaries accounted for using equity method"
 ci,BS,3463,RevaluationSurplusAssociatesAndJointVenturesAccountedForUsingEquityMethod,不動產重估增值－採用權益法之關聯企業及合資,"Revaluation surplus, associates and joint ventures accounted for using equity method"
-ci,BS,3470,AmountRecognisedInOtherComprehensiveIncomeAndAccumulatedInEquityRelatingToNoncurrentAssetsOrDisposalGroupsHeldForSale,與待出售非流動資產(或處分群組)直接相關之權益,Equity related to non-current assets or disposal groups classified as held for sale
+ci,BS,3470,AmountRecognisedInOtherComprehensiveIncomeAndAccumulatedInEquityRelatingToNoncurrentAssetsOrDisposalGroupsHeldForSale,與待出售非流動資產（或處分群組）直接相關之權益,Equity related to non-current assets or disposal groups classified as held for sale
 ci,BS,3470,EquityRelatedToNoncurrentAssetsClassifiedAsHeldForSale,與待出售非流動資產(或處分群組)直接相關之權益,Equity related to non-current assets or disposal groups classified as held for sale
 ci,BS,3471,EquityRelatedToNoncurrentAssetsClassifiedAsHeldForSaleParent,與待出售非流動資產(或處分群組)直接相關之權益-母公司,"Equity related to non-current assets or disposal groups classified as held for sale, parent"
 ci,BS,3472,EquityRelatedToNoncurrentAssetsClassifiedAsHeldForSaleSubsidiariesAccountedForUsingEquityMethod,與待出售非流動資產(或處分群組)直接相關之權益-採用權益法之子公司,"Equity related to non-current assets or disposal groups classified as held for sale, subsidiaries accounted for using equity method"
@@ -3643,7 +3643,7 @@ ci,BS,3997,NumberOfShareCapitalAwaitingRetirement,待註銷股本股數,Number o
 ci,BS,3998,EquivalentIssueSharesOfAdvanceReceiptsForOrdinaryShare,預收股款（權益項下）之約當發行股數,Equivalent issue shares of advance receipts for ordinary share
 ci,BS,3999,NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries,母公司暨子公司所持有之母公司庫藏股股數（單位：股）,Number of shares in entity held by entity and by its subsidiaries
 ci,BS,3X2X,EquityAndLiabilities,負債及權益總計,Total liabilities and equity
-ci,BS,3XXX,Equity,權益總額,Total equity
+ci,BS,3XXX,Equity,權益總計,Total equity
 ci,CF,11000,CashAndCashEquivalents,現金及約當現金合計,
 ci,CF,A00010,ProfitLossBeforeTax,繼續營業單位稅前淨利（淨損）,Profit (loss) from continuing operations before tax
 ci,CF,A00020,ProfitLossFromDiscontinuedOperationsBeforeTax,停業單位稅前淨利（淨損）,Profit (loss) from discontinued operations before tax
@@ -3688,7 +3688,7 @@ ci,CF,A24100,AdjustmentsForUnrealisedForeignExchangeLossesGains,未實現外幣�
 ci,CF,A24100,UnrealizedForeignExchangeLossGain,未實現外幣兌換損失（利益）,Unrealized foreign exchange loss (gain)
 ci,CF,A24200,LossGainOnBondRedemption,買回應付公司債損失（利益）,Loss (gain) on bond redemption
 ci,CF,A24500,OtherRevenueOverdueDividendsAndCompensationOfBoardAndDirectors,逾期未領董監酬勞轉列其他收入,"Other revenue, overdue compensation of board and directors"
-ci,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
+ci,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失（利益）,Loss (gain) on fair value adjustment of investment property
 ci,CF,A24600,LossGainOnFairValueAdjustmentOfInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
 ci,CF,A29900,OtherAdjustmentsToReconcileProfitLoss,其他項目,Other adjustments to reconcile profit (loss)
 ci,CF,A30000,ChangesInOperatingAssetsAndLiabilities,與營業活動相關之資產及負債之淨變動合計,Total changes in operating assets and liabilities
@@ -3735,7 +3735,7 @@ ci,CF,A32210,IncreaseDecreaseInReceiptsInAdvance,預收款項增加（減少）,
 ci,CF,A32220,IncreaseDecreaseInOtherFinancialLiabilities,其他金融負債增加（減少）,Increase (decrease) in other financial liabilities
 ci,CF,A32230,AdjustmentsForIncreaseDecreaseInOtherCurrentLiabilities,其他流動負債增加（減少）,Adjustments for increase (decrease) in other current liabilities
 ci,CF,A32230,IncreaseDecreaseInOtherCurrentLiabilities,其他流動負債增加（減少）,Increase (decrease) in other current liabilities
-ci,CF,A32240,IncreaseDecreaseInAccruedPensionLiabilities,淨確定福利負債增加(減少),Increase (decrease) in net defined benefit liability
+ci,CF,A32240,IncreaseDecreaseInAccruedPensionLiabilities,淨確定福利負債增加（減少）,Increase (decrease) in net defined benefit liability
 ci,CF,A32250,IncreaseDecreaseInDeferredCredits,遞延貸項增加（減少）,Increase (decrease) in deferred credits
 ci,CF,A32260,IncreaseDecreaseInFinancialLiabilitiesAtCost,以成本衡量之金融負債增加（減少）,Increase (decrease) in financial liabilities at cost
 ci,CF,A32990,IncreaseDecreaseInOtherOperatingLiabilities,其他營業負債增加（減少）,Increase (decrease) in other operating liabilities
@@ -4064,9 +4064,9 @@ ci,IS,5732,OverheadEfficiencyVariance,製造費用效率差異,Overhead efficien
 ci,IS,5733,OverheadVolumeVariance,製造費用數量差異,Overhead volume variance
 ci,IS,5800,OtherOperatingCosts,其他營業成本,Other operating costs
 ci,IS,5850,GainsLossOnInitialRecognitionOfBiologicalAssetsAndAgriculturalProduce,原始認列生物資產及農產品之利益(損失),Gains (loss) on initial recognition of biological assets and agricultural produce
-ci,IS,5850,GainsLossesOnInitialRecognitionOfBiologicalAssetsForCurrentPeriod,原始認列生物資產及農產品之利益(損失),Gains (losses) on initial recognition of biological assets and agricultural produce
+ci,IS,5850,GainsLossesOnInitialRecognitionOfBiologicalAssetsForCurrentPeriod,原始認列生物資產及農產品之利益（損失）,Gains (losses) on initial recognition of biological assets and agricultural produce
 ci,IS,5860,GainLossArisingFromChangeInFairValueLessCostsToSellOfBiologicalAsset,生物資產當期公允價值減出售成本之變動利益(損失),Gain (loss) arising from change in fair value less costs to sell of biological asset
-ci,IS,5860,GainsLossesOnChangeInFairValueEstimatesOfBiologicalAssetsForCurrentPeriod,生物資產當期公允價值減出售成本之變動利益(損失),Gain (losses) arising from change in fair value less costs to sell of biological asset
+ci,IS,5860,GainsLossesOnChangeInFairValueEstimatesOfBiologicalAssetsForCurrentPeriod,生物資產當期公允價值減出售成本之變動利益（損失）,Gain (losses) arising from change in fair value less costs to sell of biological asset
 ci,IS,5900,GrossProfitLossFromOperations,營業毛利（毛損）,Gross profit (loss) from operations
 ci,IS,5910,UnrealizedProfitLossFromSales,未實現銷貨（損）益,Unrealized profit (loss) from sales
 ci,IS,5920,RealizedProfitLossOnFromSales,已實現銷貨（損）益,Realized profit (loss) on from sales
@@ -4146,20 +4146,20 @@ ci,IS,6329,ContractedResearchExpense-ResearchAndDevelopmentExpenses,委託研究
 ci,IS,6331,TrainingExpense-ResearchAndDevelopmentExpenses,訓練費,Training expense
 ci,IS,6388,OtherExpenses-ResearchAndDevelopmentExpenses,其他費用,Other expenses
 ci,IS,6400,OtherExpenseByFunction,其他費用,Other expenses
-ci,IS,6450,ImpairmentLossImpairmentGainAndReversalOfImpairmentLossDeterminedInAccordanceWithIFRS9,預期信用減損損失(利益),Impairment loss (impairment gain and reversal of impairment loss) determined in accordance with IFRS 9
+ci,IS,6450,ImpairmentLossImpairmentGainAndReversalOfImpairmentLossDeterminedInAccordanceWithIFRS9,預期信用減損損失（利益）,Impairment loss (impairment gain and reversal of impairment loss) determined in accordance with IFRS 9
 ci,IS,6500,NetOtherIncomeExpenses,其他收益及費損淨額,Net other income (expenses)
 ci,IS,6510,OtherIncome,其他收益,Other income
 ci,IS,6511,GainsArisingFromTransferOfRightInSaleAndLeaseBackTransaction,售後租回移轉權利利益,Gains arising from transfer of right in sale and lease-back transaction
 ci,IS,6512,IncomeFromSubleasingRightOfUseAssets,使用權資產轉租利益,Income from subleasing right-of-use assets
 ci,IS,6513,ProfitFromLeaseModification,租賃修改利益,Profit from lease modification
 ci,IS,6514,ReversalOfImpairmentLossRightOfUseAssets,使用權資產減損迴轉利益,"Reversal of impairment loss, right-of-use assets"
-ci,IS,6520,OtherIncomeOther,其他收益-其他,Other income-other
+ci,IS,6520,OtherIncomeOther,其他收益－其他,Other income-other
 ci,IS,6550,OtherExpenses,其他費損,Other expenses
 ci,IS,6551,LossesArisingFromTransferOfRightInSaleAndLeaseBackTransaction,售後租回移轉權利損失,Losses arising from transfer of right in sale and lease-back transaction
 ci,IS,6552,LossesFromSubleasingRightOfUseAssets,使用權資產轉租損失,Losses from subleasing right-of-use assets
 ci,IS,6553,LossesFromLeaseModification,租賃修改損失,Losses from lease modification
 ci,IS,6554,ImpairmentLossRightOfUseAssets,使用權資產減損損失,"Impairment loss, right-of-use assets"
-ci,IS,6560,OtherExpensesOther,其他費損-其他,Other expenses-other
+ci,IS,6560,OtherExpensesOther,其他費損－其他,Other expenses-other
 ci,IS,6900,NetOperatingIncomeLoss,營業利益（損失）,Net operating income (loss)
 ci,IS,6900,ProfitLossFromOperatingActivities,營業利益（損失）,Net operating income (loss)
 ci,IS,7000,NonoperatingIncomeAndExpenses,營業外收入及支出合計,Total non-operating income and expenses
@@ -4169,7 +4169,7 @@ ci,IS,7030,GainLossArisingFromDerecognitionOfFinancialAssetsMeasuredAtAmortisedC
 ci,IS,7030,GainsLossesArisingFromDerecognitionOfFinancialAssetsMeasuredAtAmortisedCost,除列按攤銷後成本衡量金融資產淨損益,Gains (losses) arising from derecognition of financial assets measured at amortised cost
 ci,IS,7040,GainsLossesOnReclassificationOfFinancialAssets,金融資產重分類淨損益,Gains (losses) on reclassification of financial assets
 ci,IS,7050,FinanceCosts,財務成本淨額,"Finance costs, net"
-ci,IS,7055,ImpairmentLossImpairmentGainAndReversalOfImpairmentLossDeterminedInAccordanceWithIFRS9,預期信用減損損失(利益)淨額,"Impairment loss (impairment gain and reversal of impairment loss) determined in accordance with IFRS 9, net"
+ci,IS,7055,ImpairmentLossImpairmentGainAndReversalOfImpairmentLossDeterminedInAccordanceWithIFRS9,預期信用減損損失（利益）淨額,"Impairment loss (impairment gain and reversal of impairment loss) determined in accordance with IFRS 9, net"
 ci,IS,7060,ShareOfProfitLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之關聯企業及合資損益之份額淨額,"Share of profit (loss) of associates and joint ventures accounted for using equity method, net"
 ci,IS,7080,GainsLossesOnReclassificationOfFinancialAssets,金融資產重分類淨損益－自按攤銷後成本衡量重分類至透過損益按公允價值衡量,Gains (losses) on reclassification of financial assets from financial assets at amortised cost to financial assets at fair value through profit or loss
 ci,IS,7081,GainsLossesOnReclassificationOfFinancialAssetsFromFinancialAssetsAtFairValueThroughOtherComprehensiveIncomeToFinancialAssetsAtFairValueThroughProfitOrLoss,金融資產重分類淨損益－自透過其他綜合損益按公允價值衡量重分類至透過損益按公允價值衡量,Gains (losses) on reclassification of financial assets from financial assets at fair value through other comprehensive income to financial assets at fair value through profit or loss
@@ -4207,7 +4207,7 @@ ci,IS,7225,GainsOnDisposalsOfInvestments,處分投資利益,Gains on disposals o
 ci,IS,7226,OtherGainsAndLosses-GainsArisingFromTransferOfRightInSaleAndLeaseBackTransaction,售後租回移轉權利利益,Gains arising from transfer of right in sale and lease-back transaction
 ci,IS,7227,OtherGainsAndLosses-IncomeFromSubleasingRightOfUseAssets,使用權資產轉租利益,Income from subleasing right-of-use assets
 ci,IS,7228,OtherGainsAndLosses-ProfitFromLeaseModification,租賃修改利益,Profit from lease modification
-ci,IS,7229,GainsOnDisposalOfNonCurrentAssetOrDisposalGroupsHeldForSale,待出售非流動資產(群組)處分利益,Gains on disposal of non-current asset or disposal groups held for sale
+ci,IS,7229,GainsOnDisposalOfNonCurrentAssetOrDisposalGroupsHeldForSale,待出售非流動資產（群組）處分利益,Gains on disposal of non-current asset or disposal groups held for sale
 ci,IS,7230,ForeignExchangeGain,外幣兌換利益,Foreign exchange gains
 ci,IS,7230,ForeignExchangeGains,外幣兌換利益,Foreign exchange gains
 ci,IS,7235,GainsOnFinancialAssetsLiabilitiesAtFairValueThroughProfitOrLoss-NonoperatingIncomeAndExpenses,透過損益按公允價值衡量之金融資產（負債）利益,Gains on financial assets (liabilities) at fair value through profit or loss
@@ -4219,7 +4219,7 @@ ci,IS,7260,GainsOnRevaluationOfPropertyPlanAndEquipment,不動產、廠房及設
 ci,IS,7265,GainsOnRevaluationOfIntangibleAssetsOtherThanGoodwill,無形資產重估價利益,Gains on revaluation of intangible assets other than goodwill
 ci,IS,7270,ReversalOfImpairmentLossRecognisedInProfitOrLoss,減損迴轉利益,Reversal of impairment loss recognised in profit or loss
 ci,IS,7271,ReversalOfImpairmentLossRecognisedInProfitOrLossFinancialAssets,金融資產減損迴轉利益,"Reversal of impairment loss recognised in profit or loss, financial assets"
-ci,IS,7272,ReversalOfImpairmentLossRecognisedInProfitOrLossNoncurrentAssetHeldForSale,待出售非流動資產(或處分群組)減損迴轉利益,"Reversal of impairment loss recognised in profit or loss, non-current asset or disposal groups held for sale"
+ci,IS,7272,ReversalOfImpairmentLossRecognisedInProfitOrLossNoncurrentAssetHeldForSale,待出售非流動資產（或處分群組）減損迴轉利益,"Reversal of impairment loss recognised in profit or loss, non-current asset or disposal groups held for sale"
 ci,IS,7273,ReversalOfImpairmentLossRecognisedInProfitOrLossPropertyPlantAndEquipment,不動產、廠房及設備減損迴轉利益,"Reversal of impairment loss recognised in profit or loss, property, plant and equipment"
 ci,IS,7274,ReversalOfImpairmentLossRecognisedInProfitOrLossInvestmentProperty,投資性不動產減損迴轉利益,"Reversal of impairment loss recognised in profit or loss, investment property"
 ci,IS,7275,ReversalOfImpairmentLossRecognisedInProfitOrLossIntangibleAssetsOtherThanGoodwill,無形資產減損迴轉利益,"Reversal of impairment loss recognised in profit or loss, intangible assets other than goodwill"
@@ -4276,7 +4276,7 @@ ci,IS,7665,LossesOnRevaluationOfIntangibleAssetsOtherThanGoodwill,無形資產�
 ci,IS,7670,ImpairmentLoss,資產減損損失,Impairment losses on assets
 ci,IS,7670,ImpairmentLossRecognisedInProfitOrLoss,減損損失,Impairment loss
 ci,IS,7671,ImpairmentLossOnFinancialAssets,金融資產減損損失,Impairment loss on financial assets
-ci,IS,7672,ImpairmentLossRecognisedInProfitOrLossNoncurrentAssetHeldForSale,待出售非流動資產(或處分群組)減損損失,"Impairment loss recognised in profit or loss, non-current asset or disposal groups held for sale"
+ci,IS,7672,ImpairmentLossRecognisedInProfitOrLossNoncurrentAssetHeldForSale,待出售非流動資產（或處分群組）減損損失,"Impairment loss recognised in profit or loss, non-current asset or disposal groups held for sale"
 ci,IS,7673,ImpairmentLossRecognisedInProfitOrLossPropertyPlantAndEquipment,不動產、廠房及設備減損損失,"Impairment loss recognised in profit or loss, property, plant and equipment"
 ci,IS,7674,ImpairmentLossRecognisedInProfitOrLossInvestmentProperty,投資性不動產減損損失,"Impairment loss recognised in profit or loss, investment property"
 ci,IS,7675,ImpairmentLossRecognisedInProfitOrLossIntangibleAssetsOtherThanGoodwill,無形資產減損損失,"Impairment loss recognised in profit or loss, intangible assets other than goodwill"
@@ -4321,28 +4321,28 @@ ci,IS,8311,OtherComprehensiveIncomeBeforeTaxGainsLossesOnRemeasurementsOfDefined
 ci,IS,8312,OtherComprehensiveIncomeBeforeTaxGainsLossesOnRevaluation,不動產重估增值,Gains (losses) on revaluation
 ci,IS,8313,ChangeInFairValueOfFinancialLiabilityAttributableToChangeInCreditRiskOfLiability,指定按公允價值衡量之金融負債信用風險變動影響數,Change in fair value of financial liability attributable to change in credit risk of liability
 ci,IS,8313,OtherComprehensiveIncomeBeforeTaxChangeInFairValueOfFinancialLiabilityAttributableToChangeInCreditRiskOfLiability,指定按公允價值衡量之金融負債信用風險變動影響數,Change in fair value of financial liability attributable to change in credit risk of liability
-ci,IS,8314,EquityRelatedToNoncurrentAssetsClassifiedAsHeldForSale-CI,與待出售非流動資產(或處分群組)直接相關之權益－不重分類至損益,Equity related to non-current assets or disposal groups classified as held for sale that will not be reclassified to profit or loss
-ci,IS,8315,ComponentsOfOtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLoss-EquityRelatedToNoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,與待分配予業主之非流動資產(或處分群組)直接相關之權益－不重分類至損益,Equity related to non-current assets or disposal groups classified as held for distribution to owners that will not be reclassified to profit or loss
+ci,IS,8314,EquityRelatedToNoncurrentAssetsClassifiedAsHeldForSale-CI,與待出售非流動資產（或處分群組）直接相關之權益－不重分類至損益,Equity related to non-current assets or disposal groups classified as held for sale that will not be reclassified to profit or loss
+ci,IS,8315,ComponentsOfOtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLoss-EquityRelatedToNoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,與待分配予業主之非流動資產（或處分群組）直接相關之權益－不重分類至損益,Equity related to non-current assets or disposal groups classified as held for distribution to owners that will not be reclassified to profit or loss
 ci,IS,8315,OtherComprehensiveIncomeBeforeTaxGainsLossesFromInvestmentsInEquityInstruments,權益工具投資之利益（損失）,Gains (losses) from investments in equity instruments
 ci,IS,8316,OtherComprehensiveIncomeBeforeTaxGainsLossesFromInvestmentsInEquityInstruments,透過其他綜合損益按公允價值衡量之權益工具投資未實現評價損益,Unrealised gains (losses) from investments in equity instruments measured at fair value through other comprehensive income
 ci,IS,8317,GainsLossesOnHedgingInstrument,避險工具之損益－不重分類至損益,Gains (losses) on hedging instrument that will not be reclassified to profit or loss
-ci,IS,831A,GainsLossesOnEffectivePortionOfCashFlowHedges1,現金流量避險中屬有效避險部分之避險工具利益(損失),Gains (losses) on effective portion of cash flow hedges
+ci,IS,831A,GainsLossesOnEffectivePortionOfCashFlowHedges1,現金流量避險中屬有效避險部分之避險工具利益（損失）,Gains (losses) on effective portion of cash flow hedges
 ci,IS,831B,TheTimeValueOfTheOptionToHedgeTheTransaction-RelatedHedgedItems1,對交易相關之被避險項目進行避險之選擇權時間價值,The time value of the option to hedge the transaction-related hedged items
 ci,IS,831C,TheForwardElementOfTheForwardContractThatHedgesATransactionRelatedHedgedItem1,對交易相關之被避險項目進行避險之遠期合約之遠期部分,The forward element of the forward contract that hedges a transaction related hedged item
 ci,IS,831D,ForeignCurrencyBasisOfFinancialInstrumentsForHedgingTransactionsRelatedHedgedItems1,對交易相關之被避險項目進行避險之金融工具之外幣基差,Foreign currency basis of financial instruments for hedging transactions related hedged items
 ci,IS,8320,OtherComprehensiveIncomeBeforeTaxGainsLossesFromInvestmentsInEquityInstruments,權益工具投資之利益（損失）,Gains (losses) from investments in equity instruments
 ci,IS,8320,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之關聯企業及合資之其他綜合損益之份額-不重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
-ci,IS,8320,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillNotBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資之其他綜合損益之份額-不重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
+ci,IS,8320,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillNotBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資之其他綜合損益之份額－不重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will not be reclassified to profit or loss"
 ci,IS,8321,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodActuarialGainsLossesOnDefinedBenefitPlans,關聯企業及合資之確定福利計畫再衡量數,"Gains (losses) on remeasurements of defined benefit plans, associates and joint ventures accounted for using equity method"
 ci,IS,8322,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodRevaluationSurplus,關聯企業及合資之不動產重估增值,"Gains (losses) on revaluation, associates and joint ventures accounted for using equity method"
 ci,IS,8323,ChangeInFairValueOfFinancialLiabilityAttributableToChangeInCreditRiskOfLiabilityAssociatesAndJointVenturesAccountedForUsingEquityMethod,關聯企業及合資之指定損益按公允價值衡量之金融負債信用風險變動影響數,"Change in fair value of financial liability attributable to change in credit risk of liability, associates and joint ventures accounted for using equity method"
-ci,IS,8324,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodEquityRelatedToNoncurrentAssetsClassifiedAsHeldForSale,關聯企業及合資之與待出售非流動資產(或處分群組)直接相關之權益－不重分類至損益,"Equity related to non-current assets classified as held for sale that will not be reclassified to profit or loss, associates and joint ventures accounted for using equity method"
+ci,IS,8324,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodEquityRelatedToNoncurrentAssetsClassifiedAsHeldForSale,關聯企業及合資之與待出售非流動資產（或處分群組）直接相關之權益－不重分類至損益,"Equity related to non-current assets classified as held for sale that will not be reclassified to profit or loss, associates and joint ventures accounted for using equity method"
 ci,IS,8325,OtherComprehensiveIncomeBeforeTaxAvailableforsaleFinancialAssets,備供出售金融資產未實現評價損益,Unrealised gains (losses) on valuation of available-for-sale financial assets
-ci,IS,8325,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethod-EquityRelatedToNoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwnersAssociatesAndJointVenturesAccountedForUsingEquityMethod,關聯企業及合資之與待分配予業主之非流動資產(或處分群組)直接相關之權益－不重分類至損益,"Equity related to non-current assets or disposal groups classified as held for distribution to owners that will not be reclassified to profit or loss, associates and joint ventures accounted for using equity method"
+ci,IS,8325,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethod-EquityRelatedToNoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwnersAssociatesAndJointVenturesAccountedForUsingEquityMethod,關聯企業及合資之與待分配予業主之非流動資產（或處分群組）直接相關之權益－不重分類至損益,"Equity related to non-current assets or disposal groups classified as held for distribution to owners that will not be reclassified to profit or loss, associates and joint ventures accounted for using equity method"
 ci,IS,8325,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodGainsLossesFromInvestmentsInEquityInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,採用權益法認列關聯企業及合資之權益工具投資利益(損失),"Gains (losses) from investments in equity instruments, associates and joint ventures accounted for using equity method"
 ci,IS,8326,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodGainsLossesFromInvestmentsInEquityInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,關聯企業及合資之透過其他綜合損益按公允價值衡量之權益工具投資未實現評價損益,"Unrealised gains (losses) from investments in equity instruments measured at fair value through other comprehensive income, associates and joint ventures accounted for using equity method"
 ci,IS,8327,GainsLossesOnHedgingInstrumentAssociatesAndJointVenturesAccountedForUsingEquityMethod,關聯企業及合資之避險工具之損益－不重分類至損益,"Gains (losses) on hedging instrument that will not be reclassified to profit or loss, associates and joint ventures accounted for using equity method"
-ci,IS,832A,GainsLossesOnEffectivePortionOfCashFlowHedgesAssociatesAndJointVenturesAccountedForUsingEquityMethod1,關聯企業及合資之現金流量避險中屬有效避險部分之避險工具利益(損失),"Gains (losses) on effective portion of cash flow hedges, associates and joint ventures accounted for using equity method"
+ci,IS,832A,GainsLossesOnEffectivePortionOfCashFlowHedgesAssociatesAndJointVenturesAccountedForUsingEquityMethod1,關聯企業及合資之現金流量避險中屬有效避險部分之避險工具利益（損失）,"Gains (losses) on effective portion of cash flow hedges, associates and joint ventures accounted for using equity method"
 ci,IS,832B,TheTimeValueOfTheOptionToHedgeTheTransactionRelatedHedgedItemsAssociatesAndJointVenturesAccountedForUsingEquityMethod,關聯企業及合資之對交易相關之被避險項目進行避險之選擇權時間價值,"The time value of the option to hedge the transaction-related hedged items, associates and joint ventures accounted for using equity method"
 ci,IS,832C,TheForwardElementOfTheForwardContractThatHedgesATransactionRelatedHedgedItemAssociatesAndJointVenturesAccountedForUsingEquityMethod1,關聯企業及合資之對交易相關之被避險項目進行避險之遠期合約之遠期部分,"The forward element of the forward contract that hedges a transaction related hedged item, associates and joint ventures accounted for using equity method"
 ci,IS,832D,ForeignCurrencyBasisOfFinancialInstrumentsForHedgingTransactionsRelatedHedgedItemsAssociatesAndJointVenturesAccountedForUsingEquityMethod1,關聯企業及合資之對交易相關之被避險項目進行避險之金融工具之外幣基差,"Foreign currency basis of financial instruments for hedging transactions related hedged items, associates and joint ventures accounted for using equity method"
@@ -4360,14 +4360,14 @@ ci,IS,8362,OtherComprehensiveIncomeBeforeTaxAvailableforsaleFinancialAssets,備�
 ci,IS,8363,OtherComprehensiveIncomeBeforeTaxCashFlowHedges,現金流量避險中屬有效避險部分之避險工具利益(損失),Gains (losses) on effective portion of cash flow hedges
 ci,IS,8363,ShareOfOtherComprehensiveIncomeOfSubsidiariesAssociatesAndJointVenturesAccountedForUsingEquityMethod,現金流量避險中屬有效避險部分之避險工具利益(損失),Gains (losses) on effective portion of cash flow hedges
 ci,IS,8364,OtherComprehensiveIncomeBeforeTaxHedgesOfNetInvestmentsInForeignOperations,國外營運機構淨投資避險中屬有效避險部分之避險工具利益(損失),Gains (losses) on effective portion of hedges of net investments in foreign operations
-ci,IS,8365,EquityRelatedToNonCurrentAssetsClassifiedAsHeldForSale,與待出售非流動資產(或處分群組)直接相關之權益,Equity related to non-current assets or disposal groups classified as held for sale
+ci,IS,8365,EquityRelatedToNonCurrentAssetsClassifiedAsHeldForSale,與待出售非流動資產（或處分群組）直接相關之權益,Equity related to non-current assets or disposal groups classified as held for sale
 ci,IS,8365,EquityRelatedToNoncurrentAssetsClassifiedAsHeldForSale-CI,與待出售非流動資產直接相關之權益,Equity related to non-current assets classified as held for sale
-ci,IS,8366,EquityRelatedToNonCurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,與待分配予業主之非流動資產(或處分群組)直接相關之權益,Equity related to non-current assets or disposal groups classified as held for distribution to owners
+ci,IS,8366,EquityRelatedToNonCurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,與待分配予業主之非流動資產（或處分群組）直接相關之權益,Equity related to non-current assets or disposal groups classified as held for distribution to owners
 ci,IS,8367,UnrealisedGainsLossesFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之債務工具投資未實現評價損益,Unrealised gains (losses) from investments in debt instruments measured at fair value through other comprehensive income
 ci,IS,8368,ComponentsOfOtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLoss-GainsLossesOnHedgingInstrument,避險工具之損益,Gains (losses) on hedging instrument
 ci,IS,836A,UnrealisedGainsLossesFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome-UnrealisedGainsLossesFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之債務工具投資未實現評價損益,Unrealised gains (losses) from investments in debt instruments measured at fair value through other comprehensive income
 ci,IS,836B,LossAllowanceFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之債務工具投資備抵損失,Loss allowance from investments in debt instruments measured at fair value through other comprehensive income
-ci,IS,836C,GainsLossesOnEffectivePortionOfCashFlowHedges2,現金流量避險中屬有效避險部分之避險工具利益(損失),Gains (losses) on effective portion of cash flow hedges
+ci,IS,836C,GainsLossesOnEffectivePortionOfCashFlowHedges2,現金流量避險中屬有效避險部分之避險工具利益（損失）,Gains (losses) on effective portion of cash flow hedges
 ci,IS,836D,GainsLossesOnEffectivePortionOfHedgesOfNetInvestmentsInForeignOperation,國外營運機構淨投資避險中屬有效避險部分之避險工具利益(損失),Gains (losses) on effective portion of hedges of net investments in foreign operation
 ci,IS,836E,TheTimeValueOfTheOptionToHedgeTheTransaction-RelatedHedgedItems2,對交易相關之被避險項目進行避險之選擇權時間價值,The time value of the option to hedge the transaction-related hedged items
 ci,IS,836F,TheTimeValueOfTheOptionToHedgeTheTimePeriodRelatedHedgedItems,對期間相關之被避險項目進行避險之選擇權時間價值,The time value of the option to hedge the time period related hedged items
@@ -4379,7 +4379,7 @@ ci,IS,836K,ExchangeDifferencesOnTranslationOfForeignFinancialStatements,國外�
 ci,IS,836L,GainsLossesOnEffectivePortionOfHedgesOfNetInvestmentsInForeignOperations,國外營運機構淨投資避險中屬有效避險部分之避險工具利益(損失),Gains (losses) on effective portion of hedges of net investments in foreign operations
 ci,IS,8370,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之關聯企業及合資之其他綜合損益之份額,Total share of other comprehensive income of associates and joint ventures accounted for using equity method
 ci,IS,8370,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodComponentsOfOtherComprehensiveIncomeThatWillBeReclassifiedToProfitOrLoss,採用權益法認列關聯企業及合資之其他綜合損益之份額-可能重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will be reclassified to profit or loss"
-ci,IS,8370,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資之其他綜合損益之份額-可能重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will be reclassified to profit or loss"
+ci,IS,8370,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodThatWillBeReclassifiedToProfitOrLossBeforeTax,採用權益法認列之關聯企業及合資之其他綜合損益之份額－可能重分類至損益之項目,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, components of other comprehensive income that will be reclassified to profit or loss"
 ci,IS,8371,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodExchangeDifferencesOnTranslation,關聯企業及合資之國外營運機構財務報表換算之兌換差額,"Exchange differences on translation, associates and joint ventures accounted for using equity method"
 ci,IS,8372,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodGainsLossesFromInvestmentsInEquityInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,採用權益法認列之關聯企業及合資之其他綜合損益之份額－透過其他綜合損益按公允價值衡量之權益工具投資利益（損失）,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, gains (losses) from investments in equity instruments measured at fair value through other comprehensive income"
 ci,IS,8372,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodUnrealizedGainsLossesOnAvailableForSaleFinancialAssets,採用權益法認列關聯企業及合資之備供出售金融資產未實現損益,"Unrealized gains (losses) on available-for-sale financial assets, associates and joint ventures accounted for using equity method"
@@ -4387,9 +4387,9 @@ ci,IS,8373,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedF
 ci,IS,8373,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodUnrealizedGainsLossesOnAvailableForSaleFinancialAssets,採用權益法認列之關聯企業及合資之其他綜合損益之份額－備供出售金融商品未實現損益,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, unrealized gains (losses) on available-for-sale financial assets"
 ci,IS,8374,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodGainsLossesOnEffectivePortionOfCashFlowHedges,採用權益法認列之關聯企業及合資之其他綜合損益之份額－現金流量避險中屬有效避險部分之避險工具利益（損失）,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, gains (losses) on effective portion of cash flow hedges"
 ci,IS,8374,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodGainsLossesOnEffectivePortionOfHedgesOfNetInvestmentsInForeignOperations,採用權益法認列關聯企業及合資國外營運機構淨投資避險中屬有效避險部分之避險工具利益(損失),"Gains (losses) on effective portion of hedges of net investments in foreign operations, associates and joint ventures accounted for using equity method"
-ci,IS,8375,EquityRelatedToNonCurrentAssetsClassifiedAsHeldForSaleAssociatesAndJointVenturesAccountedForUsingEquityMethod,關聯企業及合資之與待出售非流動資產(或處分群組)直接相關之權益,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, equity related to non-current assets or disposal groups classified as held for sale"
+ci,IS,8375,EquityRelatedToNonCurrentAssetsClassifiedAsHeldForSaleAssociatesAndJointVenturesAccountedForUsingEquityMethod,關聯企業及合資之與待出售非流動資產（或處分群組）直接相關之權益,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, equity related to non-current assets or disposal groups classified as held for sale"
 ci,IS,8375,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodGainsLossesOnEffectivePortionOfHedgesOfNetInvestmentsInForeignOperations,採用權益法認列之關聯企業及合資之其他綜合損益之份額－國外營運機構淨投資避險中屬有效避險部分之避險工具利益（損失）,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, gains (losses) on effective portion of hedges of net investments in foreign operations"
-ci,IS,8376,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodEquityRelatedToNoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,關聯企業及合資之與待分配予業主之非流動資產(或處分群組)直接相關之權益,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, equity related to non-current assets or disposal groups classified as held for distribution to owners"
+ci,IS,8376,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodEquityRelatedToNoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForDistributionToOwners,關聯企業及合資之與待分配予業主之非流動資產（或處分群組）直接相關之權益,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, equity related to non-current assets or disposal groups classified as held for distribution to owners"
 ci,IS,8376,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodRevaluationSurplus,採用權益法認列之關聯企業及合資之其他綜合損益之份額－重估增值,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, revaluation surplus"
 ci,IS,8377,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodEquityRelatedToNoncurrentAssetsClassifiedAsHeldForSale,採用權益法認列之關聯企業及合資之其他綜合損益之份額－與待出售非流動資產直接相關之權益,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, equity related to non-current assets classified as held for sale"
 ci,IS,8377,ShareOfOtherComprehensiveIncomeOfAssociatesAndJointVenturesAccountedForUsingEquityMethodUnrealisedGainsLossesFromInvestmentsInDebtInstrumentsMeasuredAtFairValueThroughOtherComprehensiveIncome,關聯企業及合資之透過其他綜合損益按公允價值衡量之債務工具投資未實現評價損益,"Share of other comprehensive income of associates and joint ventures accounted for using equity method, unrealised gains (losses) from investments in debt instruments measured at fair value through other comprehensive income"
@@ -4763,7 +4763,7 @@ fh,CF,A24200,LossGainOnBondRedemption,買回應付公司債損失（利益）,Lo
 fh,CF,A24300,LossOnDisposalOfNonPerformingLoans,出售及攤銷不良債權之損失,Loss on disposal of non-performing loans
 fh,CF,A24400,LossGainOnDisposalOfForeclosedProperties,處分承受擔保品損失（利益）,Loss (gain) on disposal of foreclosed properties
 fh,CF,A24500,OtherRevenueOverdueDividendsAndCompensationOfBoardAndDirectors,逾期未領董監酬勞轉列其他收入,"Other revenue, overdue compensation of board and directors"
-fh,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
+fh,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失（利益）,Loss (gain) on fair value adjustment of investment property
 fh,CF,A24600,LossGainOnFairValueAdjustmentOfInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
 fh,CF,A29100,LossGainArisingFromLeaseModification,租賃修改損失（利益）,Loss (gain) arising from lease modification
 fh,CF,A29900,OtherAdjustmentsToReconcileProfitLoss,其他項目,Other adjustments to reconcile profit (loss)
@@ -4776,7 +4776,7 @@ fh,CF,A33400,DividendsPaidClassifiedAsOperatingActivities,支付之股利,Divide
 fh,CF,A33500,IncomeTaxesPaidRefundClassifiedAsOperatingActivities,退還（支付）之所得稅,Income taxes refund (paid)
 fh,CF,A70000,ChangesInOperatingAssetsAndLiabilities,與營業活動相關之資產及負債之淨變動合計,Total changes in operating assets and liabilities
 fh,CF,A71000,ChangesInOperatingAssets,與營業活動相關之資產之淨變動合計,Total changes in operating assets
-fh,CF,A71110,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToBanks,存放央行及拆借金融同業（增加）減少,Adjustments for decrease (increase) in loans and advances to banks
+fh,CF,A71110,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToBanks,存放央行及拆借金融同業（增加）減少,Decrease (increase) in due from the central bank and call loans to banks
 fh,CF,A71110,DecreaseIncreaseInDueFromTheCentralBankAndCallLoansToBanks,存放央行及拆借金融同業（增加）減少,Decrease (increase) in due from the central bank and call loans to banks
 fh,CF,A71120,DecreaseIncreaseInFinancialAssetsAtFairValueThroughProfitOrLoss,透過損益按公允價值衡量之金融資產（增加）減少,Decrease (increase) in financial assets at fair value through profit or loss
 fh,CF,A71121,DecreaseIncreaseInFinancialAssetsAtFairValueThroughOtherComprehensiveIncome,透過其他綜合損益按公允價值衡量之金融資產（增加）減少,Decrease (increase) in financial assets at fair value through other comprehensive income
@@ -4785,29 +4785,29 @@ fh,CF,A71130,DecreaseIncreaseInAvailableForSaleFinancialAssets,備供出售金�
 fh,CF,A71140,DecreaseIncreaseInDerivativeFinancialAssetsForHedging,避險之金融資產（增加）減少,Decrease (increase) in financial assets for hedging
 fh,CF,A71150,DecreaseIncreaseInSecuritiesPurchasedUnderAgreementsToResell,附賣回票券及債券投資（增加）減少,Decrease (increase) in securities purchased under agreements to resell
 fh,CF,A71160,DecreaseIncreaseInReceivables,應收款項（增加）減少,Decrease (increase) in receivables
-fh,CF,A71170,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToCustomers,貼現及放款（增加）減少,Adjustments for decrease (increase) in loans and advances to customers
+fh,CF,A71170,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToCustomers,貼現及放款（增加）減少,Decrease (increase) in discounts and loans
 fh,CF,A71170,DecreaseIncreaseInDiscountsAndLoans,貼現及放款（增加）減少,Decrease (increase) in discounts and loans
 fh,CF,A71180,DecreaseIncreaseInReinsuranceAssets,再保險合約資產（增加）減少,Decrease (increase) in reinsurance assets
 fh,CF,A71185,DecreaseIncreaseInInsuranceAndReinsuranceAssets,保險合約資產及再保險合約資產（增加）減少,Decrease (increase) in insurance and reinsurance assets
 fh,CF,A71190,DecreaseIncreaseInHeldToMaturityFinancialAssets,持有至到期日金融資產（增加）減少,Decrease (increase) in held-to-maturity financial assets
 fh,CF,A71200,DecreaseIncreaseInOtherFinancialAssets,其他金融資產（增加）減少,Decrease (increase) in other financial assets
-fh,CF,A71990,AdjustmentsForDecreaseIncreaseInOtherAssets,其他資產（增加）減少,Adjustments for decrease (increase) in other assets
+fh,CF,A71990,AdjustmentsForDecreaseIncreaseInOtherAssets,其他資產（增加）減少,Decrease (increase) in other assets
 fh,CF,A71990,DecreaseIncreaseInOtherAssets,其他資產（增加）減少,Decrease (increase) in other assets
 fh,CF,A72000,ChangesInOperatingLiabilities,與營業活動相關之負債之淨變動合計,Total changes in operating liabilities
-fh,CF,A72110,AdjustmentsForIncreaseDecreaseInDepositsFromBanks,央行及銀行同業存款增加（減少）,Adjustments for increase (decrease) in deposits from banks
+fh,CF,A72110,AdjustmentsForIncreaseDecreaseInDepositsFromBanks,央行及銀行同業存款增加（減少）,Increase (decrease) in deposits from the central bank and banks
 fh,CF,A72110,IncreaseDecreaseInDepositsFromTheCentralBankAndBanks,央行及銀行同業存款增加（減少）,Increase (decrease) in deposits from the central bank and banks
 fh,CF,A72120,IncreaseDecreaseInFinancialLiabilitiesAtFairValueThroughProfitOrLoss,透過損益按公允價值衡量之金融負債增加（減少）,Increase (decrease) in financial liabilities at fair value through profit or loss
 fh,CF,A72130,IncreaseDecreaseInDerivativeFinancialLiabilitiesForHedging,避險之金融負債增加（減少）,Increase (decrease) in financial liabilities for hedging
 fh,CF,A72140,IncreaseDecreaseInNotesAndBondsIssuedUnderRepurchaseAgreement,附買回票券及債券負債增加（減少）,Increase (decrease) in notes and bonds issued under repurchase agreement
 fh,CF,A72150,IncreaseDecreaseInCommercialPapersIssued,應付商業本票增加（減少）,Increase (decrease) in commercial papers issued
 fh,CF,A72160,IncreaseDecreaseInPayables,應付款項增加（減少）,Increase (decrease) in payable
-fh,CF,A72170,AdjustmentsForIncreaseDecreaseInDepositsFromCustomers,存款及匯款增加（減少）,Adjustments for increase (decrease) in deposits from customers
+fh,CF,A72170,AdjustmentsForIncreaseDecreaseInDepositsFromCustomers,存款及匯款增加（減少）,Increase (decrease) in deposits and remittances
 fh,CF,A72170,IncreaseDecreaseInDepositsAndRemittances,存款及匯款增加（減少）,Increase (decrease) in deposits and remittances
 fh,CF,A72180,IncreaseDecreaseInProvisionsForEmployeeBenefits,員工福利負債準備增加（減少）,Increase (decrease) in provisions for employee benefits
 fh,CF,A72190,IncreaseDecreaseInProvisions,負債準備增加（減少）,Increase (decrease) in provisions
 fh,CF,A72200,IncreaseDecreaseInOtherFinancialLiabilities,其他金融負債增加（減少）,Increase (decrease) in other financial liabilities
-fh,CF,A72300,IncreaseDecreaseInInsuranceAndReinsuranceLiabilities,保險合約負債及再保險合約負債增加（減少）,Increase (decrease) in insurance  and reinsurance liabilities
-fh,CF,A72990,AdjustmentsForIncreaseDecreaseInOtherLiabilities,其他負債增加（減少）,Adjustments for increase (decrease) in other liabilities
+fh,CF,A72300,IncreaseDecreaseInInsuranceAndReinsuranceLiabilities,保險合約負債及再保險合約負債增加（減少）,Increase (decrease) in insurance and reinsurance liabilities
+fh,CF,A72990,AdjustmentsForIncreaseDecreaseInOtherLiabilities,其他負債增加（減少）,Increase (decrease) in other liabilities
 fh,CF,A72990,IncreaseDecreaseInOtherLiabilities,其他負債增加（減少）,Increase (decrease) in other liabilities
 fh,CF,AA0000,ClassesOfCashReceiptsFromOperatingActivities,營業活動之收現類別合計,Total classes of cash receipts from operating activities
 fh,CF,AA0100,ReceiptsFromSalesOfGoodsAndRenderingOfServices,自銷售商品及提供勞務之收現,
@@ -5294,7 +5294,7 @@ ins,BS,12210,PremiumsReceivable,應收保費,Premiums receivable
 ins,BS,12220,AllowanceForBadDebtsPremiumsReceivable,備抵損失－應收保費,"Allowance for bad debts, premiums receivable"
 ins,BS,12230,OverduePremiumsReceivable,應收保費－催收款,Overdue premiums receivable
 ins,BS,12240,AllowanceForBadDebtsOverduePremiumsReceivable,備抵損失－應收保費－催收款,"Allowance for bad debts, overdue premiums receivable"
-ins,BS,12500,OtherReceivables,其他應收款－淨額,Other receivables
+ins,BS,12500,OtherReceivables,其他應收款－淨額,"Other receivables, net"
 ins,BS,12520,InterestReceivable,應收利息,Interests receivable
 ins,BS,12520,InterestsReceivable,應收利息,Interests receivable
 ins,BS,12530,AccruedIncome,應收收益,Accrued income
@@ -5667,7 +5667,7 @@ ins,BS,39700,NumberOfShareCapitalAwaitingRetirement,待註銷股本股數,Number
 ins,BS,39800,NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries,母公司暨子公司所持有之母公司庫藏股股數（單位：股）,Number of shares in entity held by entity and by its subsidiaries
 ins,BS,39900,EquivalentIssueSharesOfAdvanceReceiptsForOrdinaryShare,預收股款（權益項下）之約當發行股數（單位：股）,Equivalent issue shares of advance receipts for ordinary share
 ins,BS,3X2XX,EquityAndLiabilities,負債及權益總計,Total liabilities and equity
-ins,BS,3XXXX,Equity,權益總計,Total equity
+ins,BS,3XXXX,Equity,權益總額,Total equity
 ins,CF,11000,CashAndCashEquivalents,現金及約當現金合計,
 ins,CF,A00010,ProfitLossBeforeTax,繼續營業單位稅前淨利（淨損）,Profit (loss) from continuing operations before tax
 ins,CF,A00020,ProfitLossFromDiscontinuedOperationsBeforeTax,停業單位稅前淨利（淨損）,Profit (loss) from discontinued operations before tax
@@ -5695,7 +5695,7 @@ ins,CF,A21300,AdjustmentsForDividendIncome,股利收入,Dividend income
 ins,CF,A21300,DividendIncome,股利收入,Dividend income
 ins,CF,A21400,NetChangeInInsuranceLiabilities,各項保險負債淨變動,Net change in insurance liabilities
 ins,CF,A21500,NetChangeInReserveForInsuranceWithNatureOfFinancialInstrument,具金融商品性質之保險契約準備淨變動,Net change in reserve for insurance with nature of financial instrument
-ins,CF,A21600,NetChangeInReserveForForeignExchangeValuation,外匯價格變動準備淨變動,Net change in reserve for foreign exchange valuation
+ins,CF,A21600,NetChangeInReserveForForeignExchangeValuation,外匯價格變動準備本期淨變動,Net change in reserve for foreign exchange valuation
 ins,CF,A21610,NetChangeInSpecialClaimReserve,特別準備本期淨變動,Net change in special claim reserve
 ins,CF,A21620,NetChangeInOtherReserves,其他準備本期淨變動,Net change in other reserves
 ins,CF,A21800,NetChangeInOtherProvisions,其他各項負債準備淨變動,Net change in other provisions
@@ -5712,7 +5712,7 @@ ins,CF,A22450,LossProfitReclassifiedByApplyingOverlayApproach,採用覆蓋法重
 ins,CF,A22500,AdjustmentsForGainLossOnDisposalsPropertyPlantAndEquipment,處分及報廢不動產及設備損失（利益）,Loss (gain) on disposal of property and equipment
 ins,CF,A22500,LossGainOnDisposalOfPropertyPlanAndEquipment,處分及報廢不動產、廠房及設備損失（利益）,"Loss (gain) on disposal of property, plan and equipment"
 ins,CF,A22600,PropertyPlanAndEquipmentTransferredToExpenses,不動產及設備轉列費用數,Property and equipment transferred to expenses
-ins,CF,A22700,LossGainOnDisposalOfInvestmentProperties,處分投資性不動產損失（利益）,Loss (gain) on disposal of investment properties
+ins,CF,A22700,LossGainOnDisposalOfInvestmentProperties,處分投資性不動產投資損失（利益）,Loss (gain) on disposal of investment properties
 ins,CF,A22800,LossGainOnDisposalOfIntangibleAssets,處分無形資產損失（利益）,Loss (gain) on disposal of intangible assets
 ins,CF,A22900,LossGainOnDisposalOfOtherAssets,處分其他資產損失（利益）,Loss (gain) on disposal of other assets
 ins,CF,A23000,LossGainOnDisposalOfNoncurrentAssetsClassifiedAsHeldForSale,處分待出售資產損失（利益）,Loss (gain) on disposal of assets classified as held for sale
@@ -5728,7 +5728,7 @@ ins,CF,A24200,LossGainOnBondRedemption,買回應付公司債損失（利益）,L
 ins,CF,A24300,LossOnDisposalOfNonPerformingLoans,出售及攤銷不良債權之損失,Loss on disposal of non-performing loans
 ins,CF,A24400,LossGainOnDisposalOfForeclosedProperties,處分承受擔保品損失（利益）,Loss (gain) on disposal of foreclosed properties
 ins,CF,A24500,OtherRevenueOverdueDividendsAndCompensationOfBoardAndDirectors,逾期未領股利及董監酬勞轉列其他收入,"Other revenue, overdue dividends and compensation of board and directors"
-ins,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
+ins,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失（利益）,Loss (gain) on fair value adjustment of investment property
 ins,CF,A24600,LossGainOnFairValueAdjustmentOfInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
 ins,CF,A29100,LossGainArisingFromLeaseModification,租賃修改損失（利益）,Loss (gain) arising from lease modification
 ins,CF,A29900,OtherAdjustmentsToReconcileProfitLoss,其他項目,Other adjustments to reconcile profit (loss)
@@ -5986,7 +5986,7 @@ ins,IS,41527,RealizedGainsLossesOnFinancialAssetsAtFairValueThroughOtherComprehe
 ins,IS,41528,GainsLossesOnReclassificationOfFinancialAssets,金融資產重分類損益,Gains (losses) on reclassification of financial assets
 ins,IS,41540,ShareOfLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之關聯企業及合資損益之份額,Share of loss of associates and joint ventures accounted for using equity method
 ins,IS,41540,ShareOfProfitLossOfAssociatesAndJointVenturesAccountedForUsingEquityMethod,採用權益法認列之關聯企業及合資損益之份額,Share of loss of associates and joint ventures accounted for using equity method
-ins,IS,41550,ForeignExchangeGainsLossesInvestments,兌換損益－投資,"Foreign exchange gains (losses), investments"
+ins,IS,41550,ForeignExchangeGainsLossesInvestments,兌換損益,Foreign exchange gains (losses)
 ins,IS,41560,NetChangeInReserveForForeignExchangeValuation,外匯價格變動準備淨變動,Net change in reserve for foreign exchange valuation
 ins,IS,41561,ReserveForForeignExchangeValuation-CI,提存外匯價格變動準備,Reserve for foreign exchange valuation
 ins,IS,41562,RecoveredReserveForForeignExchangeValuation,收回外匯價格變動準備,Recovered reserve for foreign exchange valuation
@@ -6005,10 +6005,10 @@ ins,IS,41597,ReversalOfImpairmentLossesOnOtherInvestments,其他投資減損迴�
 ins,IS,41599,OtherNetIncomeLossFromInvestments,其他淨投資損益,Other net income (loss) from investments
 ins,IS,41600,GainsLossesOnReclassificationUnderTheOverlayApproach,採用覆蓋法重分類之損益,Gains (losses) on reclassification under the overlay approach
 ins,IS,41700,AssetManagementServiceIncome_41700,資產管理服務收入,Asset management service income
-ins,IS,41800,OtherOperatingIncome,其他營業收入合計,Total other operating income
+ins,IS,41800,OtherOperatingIncome,其他營業收入,Other operating income
 ins,IS,41810,InterestIncomeOtherOperatingIncome,利息收入,Interest income
 ins,IS,41820,LeasingIncomeFromOperatingAssets,營業資產租金收入,Leasing income from operating assets
-ins,IS,41830,ForeignExchangeGainsNoninvestments,兌換利益－非投資,"Foreign exchange gains, non-investments"
+ins,IS,41830,ForeignExchangeGainsNoninvestments,兌換利益－其他,Foreign exchange gains
 ins,IS,41890,OtherOperatingIncomeOthers,其他營業收入－其他,"Other operating income, others"
 ins,IS,41891,IncomeFromAffiliatesCompany,內部損益,Income from affiliates company
 ins,IS,41892,InterestIncomeFromAffiliatesCompany,內部利息收入,Interest income from affiliates company
@@ -6101,7 +6101,7 @@ ins,IS,51810,DisbursementsTowardIndustryStability,安定基金支出,Disbursemen
 ins,IS,51820,AmortizationOfDeferredAcquisitionCosts,攤銷遞延取得成本,Amortization of deferred acquisition costs
 ins,IS,51830,InterestExpense,利息支出,Interest expense
 ins,IS,51840,OperatingLeaseExpense,營業資產出租費用,Operating lease expense
-ins,IS,51850,ExchangeLossesNoninvestment,兌換損失－非投資,"Exchange losses, non-investment"
+ins,IS,51850,ExchangeLossesNoninvestment,兌換損失－其他,"Exchange losses, other"
 ins,IS,51870,NetChangeInSpecialClaimReserve,特別準備淨變動,Net change in special claim reserve
 ins,IS,51890,OtherOperatingCostsOthers,其他營業成本－其他,"Other operating costs, others"
 ins,IS,51891,ExpensesPayableToAffiliatesCompany,內部損失,Expenses payable to affiliates company
@@ -6110,7 +6110,7 @@ ins,IS,51893,FeeExpensePayableToAffiliatesCompany,內部手續費費用,Fee expe
 ins,IS,51894,MiscellaneousProvisions,各項提存,Miscellaneous provisions
 ins,IS,51899,OtherOperatingCostOthers,其他營業成本－其他,"Other operating cost, others"
 ins,IS,51900,DisbursementsOnInsuranceProductSeparatedAccount,分離帳戶保險商品費用,"Disbursements on insurance product, separated account"
-ins,IS,58000,OperatingExpense,營業費用合計,Total operating expenses
+ins,IS,58000,OperatingExpense,其他營業費用,Other operating expenses
 ins,IS,58000,OperatingExpenses,營業費用,Operating expenses
 ins,IS,58100,GeneralExpenses,業務費用,General expenses
 ins,IS,58200,AdministrativeExpense,管理費用,Administrative expenses
@@ -6248,7 +6248,7 @@ mim,BS,1270,Inventories,存貨,Current inventories
 mim,BS,1280,CurrentPrepayments,預付款項,Prepayments
 mim,BS,1280,Prepayments,預付款項,Prepayments
 mim,BS,1290,NoncurrentAssetsClassifiedAsHeldForSaleNet,待出售非流動資產(或處分群組)淨額,"Non-current assets or disposal groups classified as held for sale, net"
-mim,BS,1290,NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSale,待出售非流動資產(或處分群組)淨額,"Non-current assets or disposal groups classified as held for sale, net"
+mim,BS,1290,NoncurrentAssetsOrDisposalGroupsClassifiedAsHeldForSale,待出售非流動資產（或處分群組）淨額,"Non-current assets or disposal groups classified as held for sale, net"
 mim,BS,1291,EquityInvestmentHeldForSale,待處分股權投資,Equity investment held for sale
 mim,BS,1292,AccumulatedImpairmentEquityInvestmentHeldForSale,累計減損－待處分股權投資,"Accumulated impairment, equity investment held for sale"
 mim,BS,1293,OtherAssetsClassifiedAsHeldForSale,其他待出售資產（或處分群組）,Other assets or disposal groups classified as held for sale
@@ -6467,7 +6467,7 @@ mim,BS,3997,NumberOfShareCapitalAwaitingRetirement,待註銷股本股數,Number 
 mim,BS,3998,EquivalentIssueSharesOfAdvanceReceiptsForOrdinaryShareUnitShare,預收股款（權益項下）之約當發行股數（單位：股）,Equivalent issue shares of advance receipts for ordinary share (unit: share)
 mim,BS,3999,NumberOfSharesInEntityHeldByEntityAndByItsSubsidiariesUnitShare,母公司暨子公司所持有之母公司庫藏股股數（單位：股）,Number of shares in entity held by entity and by its subsidiaries (unit: share)
 mim,BS,3X2X,EquityAndLiabilities,負債及權益總計,Total liabilities and equity
-mim,BS,3XXX,Equity,權益總額,Total equity
+mim,BS,3XXX,Equity,權益總計,Total equity
 mim,CF,11000,CashAndCashEquivalents,現金及約當現金合計,
 mim,CF,A00010,ProfitLossBeforeTax,繼續營業單位稅前淨利（淨損）,Profit (loss) from continuing operations before tax
 mim,CF,A00020,ProfitLossFromDiscontinuedOperationsBeforeTax,停業單位稅前淨利（淨損）,Profit (loss) from discontinued operations before tax
@@ -6527,7 +6527,7 @@ mim,CF,A24200,LossGainOnBondRedemption,買回應付公司債損失（利益）,L
 mim,CF,A24300,LossOnDisposalOfNonPerformingLoans,出售及攤銷不良債權之損失,Loss on disposal of non-performing loans
 mim,CF,A24400,LossGainOnDisposalOfForeclosedProperties,處分承受擔保品損失（利益）,Loss (gain) on disposal of foreclosed properties
 mim,CF,A24500,OtherRevenueOverdueDividendsAndCompensationOfBoardAndDirectors,逾期未領股利及董監酬勞轉列其他收入,"Other revenue, overdue dividends and compensation of board and directors"
-mim,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
+mim,CF,A24600,AdjustmentsForGainsLossesOnFairValueAdjustmentInvestmentProperty,投資性不動產公允價值調整損失（利益）,Loss (gain) on fair value adjustment of investment property
 mim,CF,A24600,LossGainOnFairValueAdjustmentOfInvestmentProperty,投資性不動產公允價值調整損失(利益),Loss (gain) on fair value adjustment of investment property
 mim,CF,A24700,LossGainArisingFromLeaseModification,租賃修改損失（利益）,Loss (gain) arising from lease modification
 mim,CF,A24800,LossGainArisingFromInsuranceProductSeparatedAccount,分離帳戶保險商品資產淨損失（利益）,"Loss (gain) arising from insurance product, separated account"
@@ -6559,15 +6559,15 @@ mim,CF,A91210,DecreaseIncreaseInConstructionContractsReceivable,應收建造合�
 mim,CF,A91220,DecreaseIncreaseInConstructionContractsReceivableDueFromRelatedParties,應收建造合約款－關係人（增加）減少,Decrease (increase) in construction contracts receivable due from related parties
 mim,CF,A91230,DecreaseIncreaseInMarginLoansReceivable,應收證券融資款（增加）減少,Decrease (increase) in margin loans receivable
 mim,CF,A91240,DecreaseIncreaseInBalanceOfTheConstructionInProgressAccountExceedsTheBalanceOfBillingsOnConstructionInProgress,客戶保證金專戶（增加）減少,Decrease (increase) in balance of the construction-in-progress account exceeds the balance of billings on construction-in-progress
-mim,CF,A91250,AdjustmentsForDecreaseIncreaseInInventories,存貨減少(增加)之調整數,Adjustments for decrease (increase) in inventories
+mim,CF,A91250,AdjustmentsForDecreaseIncreaseInInventories,存貨（增加）減少,Decrease (increase) in inventories
 mim,CF,A91250,DecreaseIncreaseInInventories,存貨（增加）減少,Decrease (increase) in inventories
 mim,CF,A91260,DecreaseIncreaseInOtherPrepayments,預付款項（增加）減少,Decrease (increase) in other prepayments
 mim,CF,A91270,DecreaseIncreaseInReinsuranceAssets,再保險合約資產（增加）減少,Decrease (increase) in reinsurance assets
 mim,CF,A91271,DecreaseIncreaseInInsuranceAssets,保險合約資產（增加）減少,Decrease (increase) in insurance assets
 mim,CF,A91272,DecreaseIncreaseInReinsuranceAssets,再保險合約資產（增加）減少,Decrease (increase) in reinsurance assets
-mim,CF,A91280,AdjustmentsForDecreaseIncreaseInOtherCurrentAssets,其他流動資產（增加）減少,Adjustments for decrease (increase) in other current assets
+mim,CF,A91280,AdjustmentsForDecreaseIncreaseInOtherCurrentAssets,其他流動資產（增加）減少,Decrease (increase) in other current assets
 mim,CF,A91280,DecreaseIncreaseInOtherCurrentAssets,其他流動資產（增加）減少,Decrease (increase) in other current assets
-mim,CF,A91290,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToCustomers,貼現及放款（增加）減少,Adjustments for decrease (increase) in loans and advances to customers
+mim,CF,A91290,AdjustmentsForDecreaseIncreaseInLoansAndAdvancesToCustomers,貼現及放款（增加）減少,Decrease (increase) in discounts and loans
 mim,CF,A91290,DecreaseIncreaseInDiscountsAndLoans,貼現及放款（增加）減少,Decrease (increase) in discounts and loans
 mim,CF,A91300,AdjustmentsForDecreaseIncreaseInBiologicalAssets,生物資產（增加）減少,Decrease (increase) in biological assets
 mim,CF,A91300,DecreaseIncreaseInBiologicalAssets,生物資產（增加）減少,Decrease (increase) in biological assets
@@ -6596,9 +6596,9 @@ mim,CF,A92242,IncreaseDecreaseInReinsuranceLiabilities,再保險合約負債增�
 mim,CF,A92250,IncreaseDecreaseInGuaranteedPriceDepositsReceivedFromSecuritiesBorrowers,應付融券擔保價款增加（減少）,Increase (decrease) in guaranteed price deposits received from securities borrowers
 mim,CF,A92260,IncreaseDecreaseInFuturesTradersEquity,期貨交易人權益增加（減少）,Increase (decrease) in futures traders' equity
 mim,CF,A92270,IncreaseDecreaseInReceiptsInAdvance,預收款項增加（減少）,Increase (decrease) in receipts in advance
-mim,CF,A92280,AdjustmentsForIncreaseDecreaseInOtherCurrentLiabilities,其他流動負債增加（減少）,Adjustments for increase (decrease) in other current liabilities
+mim,CF,A92280,AdjustmentsForIncreaseDecreaseInOtherCurrentLiabilities,其他流動負債增加（減少）,Increase (decrease) in other current liabilities
 mim,CF,A92280,IncreaseDecreaseInOtherCurrentLiabilities,其他流動負債增加（減少）,Increase (decrease) in other current liabilities
-mim,CF,A92290,AdjustmentsForIncreaseDecreaseInDepositsFromCustomers,存款及匯款增加（減少）,Adjustments for increase (decrease) in deposits from customers
+mim,CF,A92290,AdjustmentsForIncreaseDecreaseInDepositsFromCustomers,存款及匯款增加（減少）,Increase (decrease) in deposits and remittances
 mim,CF,A92290,IncreaseDecreaseInDepositsAndRemittances,存款及匯款增加（減少）,Increase (decrease) in deposits and remittances
 mim,CF,A92300,IncreaseDecreaseInProvisions,負債準備增加（減少）,Increase (decrease) in provisions
 mim,CF,A92310,IncreaseDecreaseInProvisionsForEmployeeBenefits,員工福利負債準備增加（減少）,Increase (decrease) in provisions for employee benefits
@@ -6903,7 +6903,7 @@ mim,IS,5320,OtherExpenses,其他支出,Other expenses
 mim,IS,5XXX,Expenses,支出合計,Total expenses
 mim,IS,6100,ProfitLossBeforeTax,繼續營業單位稅前淨利（淨損）,Profit (loss) from continuing operations before tax
 mim,IS,6100,ProfitLossFromContinuingOperationsBeforeIncomeTax,繼續營業單位稅前淨利（淨損）,Profit (loss) from continuing operations before income tax
-mim,IS,6200,IncomeTaxExpenseContinuingOperations,所得稅費用-繼續營業單位,"Tax expense (income), continuing operations"
+mim,IS,6200,IncomeTaxExpenseContinuingOperations,所得稅費用－繼續營業單位,Tax expense (income)
 mim,IS,6200,TaxExpenseIncome,所得稅費用（利益）,
 mim,IS,6300,ProfitLossFromContinuingOperations,繼續營業單位本期淨利（淨損）,"Profit (loss) from continuing operations, net of tax"
 mim,IS,6300,ProfitLossFromContinuingOperationsNetOfTax,繼續營業單位本期淨利（淨損）,"Profit (loss) from continuing operations, net of tax"
@@ -6912,7 +6912,7 @@ mim,IS,6410,ProfitLossFromDiscontinuedOperationsNetOfTax,停業單位稅後損�
 mim,IS,6420,GainLossOnDisposalOfAssetsOrDisposalGroupsConstitutingDiscontinuedOperationNetOfTax,停業單位資產或處分群組處分損益（稅後）,"Gain (loss) on disposal of assets or disposal groups constituting discontinued operation, net of tax"
 mim,IS,6430,GainLossRecognisedOnMeasurementToFairValueLessCostsToSellOfAssetsOrDisposalGroupsConstitutingDiscontinuedOperationNetOfTax,停業單位資產或處分群組按公允價值減出售成本衡量損益（稅後）,"Gain (loss) recognised on measurement to fair value less costs to sell of assets or disposal groups constituting discontinued operation, net of tax"
 mim,IS,6500,ProfitLoss,本期淨利（淨損）,Profit (loss)
-mim,IS,6600,OtherComprehensiveIncome,其他綜合損益淨額,Total other comprehensive income
+mim,IS,6600,OtherComprehensiveIncome,其他綜合損益淨額,"Other comprehensive income, net"
 mim,IS,6610,ComponentsOfOtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLoss,不重分類至損益之項目,Components of other comprehensive income that will not be reclassified to profit or loss
 mim,IS,6610,OtherComprehensiveIncomeBeforeTaxExchangeDifferencesOnTranslation,國外營運機構財務報表換算之兌換差額,Exchange differences on translation
 mim,IS,6610,OtherComprehensiveIncomeThatWillNotBeReclassifiedToProfitOrLossNetOfTax,不重分類至損益之項目總額,Total Components of other comprehensive income that will not be reclassified to profit or loss
