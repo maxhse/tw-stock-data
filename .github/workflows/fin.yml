@@ -1,0 +1,81 @@
+name: fin
+# 財報三表（全部公司）：觀測站 XBRL 整批檔，一季一個 zip。
+# 不填季度＝補「申報期限已過、還沒有資料」的季度；要重抓某季（例如補上遲交的公司）就填季度，用空白隔開。
+# 只提交 data/fin，和每日更新改的檔案分開。
+on:
+  workflow_dispatch:
+    inputs:
+      quarters:
+        description: "季度，例：2026Q3（可多個，用空白隔開；留白＝補缺的）"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: fin
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      quarters: ${{ steps.p.outputs.quarters }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "engine\ndata/fin", sparse-checkout-cone-mode: false }
+      - id: p
+        env:
+          Q: ${{ inputs.quarters }}
+        run: |
+          pip install --quiet pandas
+          [ -n "$Q" ] || Q=$(python engine/fin.py missing)
+          echo "季度：$Q"
+          echo "quarters=$(python -c 'import json,sys;print(json.dumps(sys.argv[1].split()))' "$Q")" >> "$GITHUB_OUTPUT"
+  quarter:
+    needs: plan
+    if: needs.plan.outputs.quarters != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6   # 對觀測站客氣一點，不要再調高
+      matrix:
+        q: ${{ fromJson(needs.plan.outputs.quarters) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "engine\ndata/fin/taxonomy.csv\ndata/fin/meta", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pandas lxml pyarrow
+      - env:
+          Q: ${{ matrix.q }}
+        run: python engine/fin.py quarter "$Q"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fin-${{ matrix.q }}
+          path: |
+            data/fin/full
+            data/fin/core
+            data/fin/meta
+            data/fin/_labels
+          retention-days: 5
+  commit:
+    needs: quarter
+    if: always() && needs.quarter.result != 'skipped' && needs.quarter.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pandas
+      - uses: actions/download-artifact@v4
+        with: { pattern: fin-*, merge-multiple: true, path: data/fin }
+      - run: |
+          python engine/fin.py index
+          rm -rf data/fin/_labels
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/fin
+          git diff --cached --quiet && exit 0
+          git commit -q -m "財報三表 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q && exit 0; sleep 20; done
+          exit 1
