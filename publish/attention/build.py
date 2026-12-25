@@ -38,6 +38,7 @@ def snap(p: float, up: bool) -> float:
 def triggers(M, c: str, new: bool = True) -> list[dict]:
     """下一個營業日收盤到哪裡（配合多少量）會被列入注意。只算計入處置的款次。
     與大盤、同類股的差距：假設明天大盤和類股平盤。
+    量比、週轉率與全體平均的差距：假設明天的全體平均跟今天一樣（比用近 5 日、20 日平均準）。
     new：下一個營業日已是 115/12/18 新制（第一款 35%、差幅 30、沒有價差那條；上櫃其他款與上市相同）。"""
     k = M.calc
     r = k.RN if new else k.R
@@ -67,12 +68,14 @@ def triggers(M, c: str, new: bool = True) -> list[dict]:
 
     sh = k.M.shares[c].iloc[-1]
     v = k.lots[c][~M.halt[c]].iloc[-59:].fillna(0)
-    lots = []
+    lots = {}                                                     # 款次 → 需要的張數
     if sh == sh:
-        need = sh * r["c4_to"] / 100 / 1000
-        lots.append(math.ceil(need) if r["c4_to_ge"] else math.floor(need) + 1)
+        need = sh * r["c4_to"] / 1e5
+        lots[4] = max(math.ceil(need) if r["c4_to_ge"] else math.floor(need) + 1, math.ceil(sh * (M.av_to + r["c4_togap"]) / 1e5))
     if len(v) >= 20:
-        lots.append(max(math.ceil(r["c3_x"] * v.sum() / (len(v) + 1 - r["c3_x"])), r["c3_lots"], math.ceil(sh * r["c3_to"] / 1e5) if sh == sh else 0))
+        x = max(r["c3_x"], M.av_x + r["c3_xgap"])                  # 量要到 60 日均量（含明天）的幾倍
+        lots[3] = max(math.ceil(x * v.sum() / (len(v) + 1 - x)), r["c3_lots"], math.ceil(sh * r["c3_to"] / 1e5) if sh == sh else 0)
+    kv = min(lots, key=lots.get) if lots else 0
     for s in (1, -1):
         if new:
             p, _ = price(s, r["c1n"], r["c1n_gap"])
@@ -90,7 +93,7 @@ def triggers(M, c: str, new: bool = True) -> list[dict]:
         if ok4 and lots:
             p4 = max(p4, lim[-1]) if s > 0 else min(p4, lim[1])
             if not (ok and (p4 >= p if s > 0 else p4 <= p)):
-                out.append({"k": 4 if lots[0] <= min(lots) else 3, "dir": s, "px": p4, "pct": round((p4 / close - 1) * 100, 2), "lots": int(min(lots))})
+                out.append({"k": kv, "dir": s, "px": p4, "pct": round((p4 / close - 1) * 100, 2), "lots": int(lots[kv])})
     # 第二款（漲幅）
     cl = M.close[c][~M.halt[c]]
     g = k.gain[c][~M.halt[c]]
@@ -153,6 +156,8 @@ def main():
     i = len(bk.days) - 1
     today = bk.days[i]
     for M in bk.ms.values():
+        M.av_x = float((M.calc.lots / M.calc.v60).iloc[-1].mean())    # 今天全體平均的量比（當日量 ÷ 60 日均量）、週轉率
+        M.av_to = float(M.calc.to.iloc[-1].mean())
         M.span_av = {}
         for n in M.calc.R["c2"]:
             M.span_av[n] = float(M.calc._avg(M.calc.span(n))[0].iloc[-1])
