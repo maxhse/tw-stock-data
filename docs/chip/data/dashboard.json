@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-25T21:32:59+08:00",
+ "built_at": "2026-12-25T22:32:45+08:00",
  "rankings": {
   "1": {
    "complete": true,
@@ -3633,18 +3633,18 @@
   ]
  },
  "status": {
-  "_checked_at": "2026-12-25T21:32:58+08:00",
+  "_checked_at": "2026-12-25T22:32:43+08:00",
   "stock_flows": {
    "data_date": "2026-12-24",
    "error": null,
    "label": "個股買賣超排行",
    "ok": true,
-   "updated_at": "2026-12-25T21:32:58+08:00"
+   "updated_at": "2026-12-25T22:32:43+08:00"
   },
   "taifex_tx": {
    "data_date": "2026-12-24",
    "error": "2026-12-25: POST failed: https://www.taifex.com.tw/cht/3/futContractsDateDown :: 403 Client Error: Forbidden for url: https://www.taifex.com.tw/cht/3/futContractsDateDown",
-   "failed_at": "2026-12-25T21:32:18+08:00",
+   "failed_at": "2026-12-25T22:32:32+08:00",
    "label": "台指期外資未平倉",
    "ok": false,
    "updated_at": "2026-12-24T22:31:40+08:00"
@@ -3654,28 +3654,28 @@
    "error": null,
    "label": "櫃買三大法人",
    "ok": true,
-   "updated_at": "2026-12-25T21:31:18+08:00"
+   "updated_at": "2026-12-25T22:31:36+08:00"
   },
   "tpex_margin": {
    "data_date": "2026-12-24",
    "error": null,
    "label": "上櫃融資餘額",
    "ok": true,
-   "updated_at": "2026-12-25T21:31:21+08:00"
+   "updated_at": "2026-12-25T22:31:37+08:00"
   },
   "twse_insti": {
    "data_date": "2026-12-24",
    "error": null,
    "label": "證交所三大法人",
    "ok": true,
-   "updated_at": "2026-12-25T21:31:08+08:00"
+   "updated_at": "2026-12-25T22:31:35+08:00"
   },
   "twse_margin": {
    "data_date": "2026-12-24",
    "error": null,
    "label": "上市融資餘額",
    "ok": true,
-   "updated_at": "2026-12-25T21:31:19+08:00"
+   "updated_at": "2026-12-25T22:31:37+08:00"
   }
  },
  "summary": {
