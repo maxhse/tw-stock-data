@@ -5,8 +5,8 @@
 ## 職責
 - **只負責排程抓公開資料**（證交所、櫃買、期交所、集保）並存進 `data/`。
 - **不放模型、選股策略，不放券商（凱基、永豐）或 TEJ 資料**。這個 repo 是公開的。
-- 2026-12-25 起（Max）：財報、月營收、產業指數、處置股預測的「整理給網站讀」也在這裡做（公開 repo 的 Actions 不計分鐘數）。程式在 `publish/`，結果放 **`site` 分支**，不放 `main`；各檔說明在那個分支的 README.md。
-- 其他計算（水位、選股）和網站都在 tw-terminal；資料更新後用 repository_dispatch 通知它。
+- 2026-12-25 起（Max）：產業指數、處置股預測的「整理給網站讀」也在這裡做（公開 repo 的 Actions 不計分鐘數）。程式在 `publish/`，結果放 **`site` 分支**，不放 `main`；各檔說明在那個分支的 README.md。
+- 其他計算（水位、選股、財報頁的檔）和網站都在 tw-terminal；資料更新後用 repository_dispatch 通知它。
 
 ## 排程
 - `daily.yml`：由 cron-job.org 觸發（平日 14:30、15:30、17:30、18:30、21:30、22:30；2026-12-17 起）。**改之前先問 Max**，很多功能共用它。
@@ -18,9 +18,9 @@
 - `us.yml`：美股分頁的所有資料 → `data/us/`（各檔說明在 `data/us/README.md`；網站直接讀 raw.githubusercontent.com，水位不讀、不發通知）。cron-job.org 週二到週六台北 07:30，內建排程只當備援；Max 在網站改類股成分股（`data/us/groups.json`）時也會觸發。
 - `info.yml` 公司資訊（重大訊息、法說會、股東會、除權息、內部人轉讓、董監持股質押、庫藏股、可轉債、新上市櫃、裁罰、經營權異動）→ `data/info/`（說明在那裡的 README.md）：每次 daily 完成後，加上內建排程台北 08:10、10:10、12:10、22:10（會晚）；網站「資訊」分頁直接讀，不發通知。
 - 美股收盤價一律用 `engine/us_common.py` 的 `last_closed()` 濾掉還沒收盤的那根（daily 22:30 執行時美股剛開盤）。
-- `site.yml` 產業指數、處置股預測：每次 daily 完成後；Max 在網站存產業標籤（`data/industry/tags.json`，正本就在這裡）或按「重新計算」時也會跑產業指數。財報、月營收的網站檔由 `fin.yml`、`rev.yml` 抓完後接著更新。改了 `publish/fin.py`、`rev.py` 要重做全部時，手動執行並勾 `site`。
+- `site.yml` 產業指數、處置股預測：每次 daily 完成後；Max 在網站存產業標籤（`data/industry/tags.json`，正本就在這裡）或按「重新計算」時也會跑產業指數。
 - GitHub 內建排程不準時，不要依賴。
-- 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、選股）、`tw-stock-data-short`（選股頁的觀察資料）。通知會附內容：`kline` 附 `what`（ohlcv／insti／margin／tx）、`short` 附 `what`（events／credit／late）。`daily.yml` 還會發 `tw-stock-data-attention`，2026-12-25 起已經沒有人收。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
+- 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、選股）、`tw-stock-data-short`（選股頁的觀察資料）、`tw-stock-data-fin`（財報、月營收；月營收附 `what: rev`）。通知會附內容：`kline` 附 `what`（ohlcv／insti／margin／tx）、`short` 附 `what`（events／credit／late）。`daily.yml` 還會發 `tw-stock-data-attention`，2026-12-25 起已經沒有人收。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
 
 ## 注意
 - 證交所偶爾會擋 GitHub Actions（例：12/1 14:03–17:03），程式要能重試、缺資料時不要產生錯的檔。
