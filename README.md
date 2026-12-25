@@ -31,7 +31,7 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 資料夾名稱沿用 market-regime 的 `engine/`、`chip/`，讓程式碼原封不動搬過來。
 
 ## 整理給網站讀的檔（`site` 分支）
-財報、月營收（每家公司一個檔）、產業指數、處置股預測。程式在 `publish/`，由 `site.yml`、`fin.yml`、`rev.yml` 更新；各檔說明在 [`site` 分支的 README](https://github.com/maxhse/tw-stock-data/tree/site)。
+產業指數、處置股預測。程式在 `publish/`，由 `site.yml` 更新；各檔說明在 [`site` 分支的 README](https://github.com/maxhse/tw-stock-data/tree/site)。
 
 ## 讀取方式
 公開 repo，任何程式都能直接讀，例如：

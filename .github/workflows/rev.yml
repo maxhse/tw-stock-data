@@ -4,7 +4,7 @@ name: rev
 #   清晨再看一次，補晚上和假日公布的，順便輪流看舊月份有沒有更正（GitHub 內建排程會晚幾小時，沒跑到就等下一次）。
 # 每月 16 日以後新公布的很少，一天只跟 14:30 那次。
 # 手動：填月份＝指定重抓（例：202611，可多個，用空白隔開）；留白＝最近 3 個月。
-# 只提交 data/rev，和每日更新改的檔案分開；有變就接著更新 site 分支的 rev/（網站「財報」頁讀）。
+# 只提交 data/rev，和每日更新改的檔案分開。有變動就通知訂閱的 repo（tw-stock-data-fin，和財報共用）。
 on:
   schedule:
     - cron: "15 19 * * *"    # 台北 03:15
@@ -17,10 +17,6 @@ on:
         description: "月份，例：202611（可多個，用空白隔開；留白＝最近 3 個月）"
         required: false
         default: ""
-      site:
-        description: "月營收沒變也重做網站的檔（改了 publish/rev.py 之後用）"
-        type: boolean
-        default: false
 permissions:
   contents: write
 concurrency:
@@ -31,6 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
       M: ${{ inputs.months }}
       EV: ${{ github.event_name }}
     steps:
@@ -40,7 +37,7 @@ jobs:
           if [ "$EV" = workflow_run ] && [ $d -gt 15 ] && [ $h -ge 15 ]; then echo "go=false" >> "$GITHUB_OUTPUT"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
         if: steps.when.outputs.go == 'true'
-        with: { ref: "${{ github.ref_name }}", sparse-checkout: "engine\npublish\ndata/rev" }
+        with: { ref: "${{ github.ref_name }}", sparse-checkout: "engine\ndata/rev" }
       - name: 抓月營收
         if: steps.when.outputs.go == 'true'
         run: |
@@ -58,12 +55,12 @@ jobs:
           git commit -q -m "月營收 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
           for t in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && { echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; }; sleep 20; done
           exit 1
-      # 整理成每家公司一個檔，放 site 分支給網站「財報」頁直接讀（說明在 publish/rev.py）
-      - uses: actions/checkout@v4
-        if: (steps.commit.outputs.changed == 'true' || inputs.site) && github.ref_name == 'main'
-        with: { ref: site, path: _site, sparse-checkout: rev }
-      - name: 更新網站的月營收
-        if: (steps.commit.outputs.changed == 'true' || inputs.site) && github.ref_name == 'main'
+      - name: 有更新 → 發出「tw-stock-data-fin」通知給訂閱的 repo
+        if: steps.commit.outputs.changed == 'true' && github.ref_name == 'main' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != ''
         run: |
-          python3 publish/rev.py . _site
-          bash publish/push.sh _site "月營收" rev
+          for repo in ${{ vars.SUBSCRIBERS }}; do
+            curl -sS -o /dev/null -w "通知 $repo：HTTP %{http_code}\n" -X POST \
+              -H "Authorization: Bearer $NOTIFY_TOKEN" -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/$repo/dispatches \
+              -d '{"event_type":"tw-stock-data-fin","client_payload":{"what":"rev"}}'
+          done

@@ -2,7 +2,6 @@ name: site
 # 產業指數、處置股預測：用公開資料算好，放到 site 分支給網站直接讀（各檔說明在 site 分支的 README.md）。
 # 觸發：每次 daily 完成後；Max 在網站「產業」頁存了標籤（data/industry/tags.json）；網站「重新計算」按鈕（site-industry）；手動。
 # 內容沒變就不提交。放獨立分支是因為檔案多，放 main 會讓每個流程（含 tw-terminal 的水位）下載變慢。
-# 財報、月營收的網站檔由 fin.yml、rev.yml 抓完後自己更新。
 on:
   workflow_run:
     workflows: [daily]
