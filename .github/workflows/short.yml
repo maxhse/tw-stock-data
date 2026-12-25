@@ -26,21 +26,30 @@ jobs:
       - run: python -u engine/short_watch.py --wait 50
       - name: 提交變更
         id: commit
+        if: ${{ !cancelled() }}   # 抓取中途失敗也要往下走，選股才不會整晚沒更新
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add data/short
-          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          # what：這次變的是哪幾種（events＝停券預告、credit＝融券借券餘額或券差），tw-terminal 的選股只在 credit、late 時重跑
+          what=""
+          git diff --cached --quiet -- data/short/events.json || what="events"
+          git diff --cached --quiet -- data/short/flows data/short/fees || what="$what credit"
+          # late：21 點後等不到今天的餘額（或抓取失敗）→ 還是通知一次，讓選股用已經有的法人資料算今晚的名單
+          d=$(TZ=Asia/Taipei date +%F)
+          if [ "$(TZ=Asia/Taipei date +%H)" -ge 21 ] && [ -f "data/insti/${d%%-*}/$d.json.gz" ] && [ ! -f "data/short/flows/${d%%-*}/$d.json.gz" ]; then what="$what late"; fi
+          what="${what# }"
+          echo "what=$what" >> "$GITHUB_OUTPUT"
+          if git diff --cached --quiet; then exit 0; fi
           git commit -m "停券與券差更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
           git pull -q --rebase origin main
           git push
       - name: 有新資料 → 發出「tw-stock-data-short」通知（tw-terminal 重算選股頁的觀察資料）
-        if: steps.commit.outputs.changed == 'true' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != ''
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.commit.outputs.what != '' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != '' }}
         run: |
           for repo in ${{ vars.SUBSCRIBERS }}; do
             curl -sS -o /dev/null -w "通知 $repo：HTTP %{http_code}\n" -X POST \
               -H "Authorization: Bearer $NOTIFY_TOKEN" -H "Accept: application/vnd.github+json" \
               https://api.github.com/repos/$repo/dispatches \
-              -d '{"event_type":"tw-stock-data-short"}'
+              -d '{"event_type":"tw-stock-data-short","client_payload":{"what":"${{ steps.commit.outputs.what }}"}}'
           done
