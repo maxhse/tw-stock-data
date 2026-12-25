@@ -18,7 +18,7 @@
 - `info.yml` 公司資訊（重大訊息、法說會、股東會、除權息、內部人轉讓、董監持股質押、庫藏股、可轉債、新上市櫃、裁罰、經營權異動）→ `data/info/`（說明在那裡的 README.md）：每次 daily 完成後，加上內建排程台北 08:10、10:10、12:10、22:10（會晚）；網站「資訊」分頁直接讀，不發通知。
 - 美股收盤價一律用 `engine/us_common.py` 的 `last_closed()` 濾掉還沒收盤的那根（daily 22:30 執行時美股剛開盤）。
 - GitHub 內建排程不準時，不要依賴。
-- 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）、`tw-stock-data-short`（選股頁的觀察資料）、`tw-stock-data-fin`（財報、月營收；月營收附 `what: rev`）。通知會附內容：`updated` 附 `ready`（水位要用的資料到齊沒有，`engine/ready.py`；no 時 tw-terminal 不重算）、`kline` 附 `what`（ohlcv／insti／margin／tx）、`short` 附 `what`（events／credit／late）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
+- 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、產業、選股）、`tw-stock-data-attention`（處置）、`tw-stock-data-short`（選股頁的觀察資料）、`tw-stock-data-fin`（財報、月營收；月營收附 `what: rev`）。通知會附內容：`kline` 附 `what`（ohlcv／insti／margin／tx）、`short` 附 `what`（events／credit／late）。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
 
 ## 注意
 - 證交所偶爾會擋 GitHub Actions（例：12/1 14:03–17:03），程式要能重試、缺資料時不要產生錯的檔。

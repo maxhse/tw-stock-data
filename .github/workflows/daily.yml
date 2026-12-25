@@ -86,8 +86,6 @@ jobs:
           git diff --cached --quiet -- data/market/margin || what="$what margin"
           git diff --cached --quiet -- data/market/tx_raw.csv || what="$what tx"
           echo "what=${what# }" >> "$GITHUB_OUTPUT"
-          # 水位模型要用的資料到齊了沒（yes／no／late，見 engine/ready.py）；檢查失敗就當作到齊，寧可多算
-          echo "ready=$(python engine/ready.py || echo yes)" >> "$GITHUB_OUTPUT"
           git diff --cached --quiet || git commit -m "資料更新 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
           # 產生檔（margin_ratio.csv、dashboard.json 等）若與遠端衝突，以本次最新結果為準
           git pull -q --rebase -X theirs origin main
@@ -96,14 +94,13 @@ jobs:
         # 只負責通知，收到後要做什麼由各 repo 自己決定（例：tw-terminal 重算持股水位）。
         # 訂閱者寫在 repo variable SUBSCRIBERS（空白分隔，例：maxhse/tw-terminal）；
         # 需要 repo secret NOTIFY_TOKEN（Fine-grained，只開訂閱 repo 的 Contents 讀寫）；任一未設定就跳過。
-        # ready：水位要用的資料到齊沒有（late＝過了 22 點還缺，就算這次沒有新資料也通知，用現有資料算一次）
-        if: (steps.commit.outputs.changed == 'true' || steps.commit.outputs.ready == 'late') && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != ''
+        if: steps.commit.outputs.changed == 'true' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != ''
         run: |
           for repo in ${{ vars.SUBSCRIBERS }}; do
             curl -sS -o /dev/null -w "通知 $repo：HTTP %{http_code}\n" -X POST \
               -H "Authorization: Bearer $NOTIFY_TOKEN" -H "Accept: application/vnd.github+json" \
               https://api.github.com/repos/$repo/dispatches \
-              -d '{"event_type":"tw-stock-data-updated","client_payload":{"ready":"${{ steps.commit.outputs.ready }}"}}'
+              -d '{"event_type":"tw-stock-data-updated"}'
           done
       - name: 日 K 有更新 → 發出「tw-stock-data-kline」通知（tw-terminal 把日 K 整理成每檔一個檔放 R2）
         if: steps.commit.outputs.kline == 'true' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != ''
