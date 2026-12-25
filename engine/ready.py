@@ -11,6 +11,7 @@ v9 每天讀的資料與大約公布時間：
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 import sys
 from datetime import datetime, timedelta, timezone
@@ -34,6 +35,10 @@ def missing(root: Path) -> tuple[str, list[str]]:
     out = [k for k, sub in NEED.items() if (rec.get(k) or {}).get(sub) is None]
     mk = rows(root / "public" / "market.csv").get(day, {})
     out += [f"market.{k}" for k in ("up", "turnover", "tpex_close") if not mk.get(k)]
+    # market.csv 是上市、上櫃合併的數字，其中一個市場沒抓到也會有值 → 看原始日檔兩邊個股收盤都在不在（櫃買來源本來就沒有漲跌家數）
+    p = root / "market" / "day" / day[:4] / f"{day}.json.gz"
+    raw = json.loads(gzip.decompress(p.read_bytes())) if p.exists() else {}
+    out += [f"day.{m}" for m in ("twse", "tpex") if not (raw.get(m) or {}).get("close")]
     if not rows(root / "public" / "fx.csv").get(day, {}).get("usdtwd"):
         out.append("fx")
     return day, out

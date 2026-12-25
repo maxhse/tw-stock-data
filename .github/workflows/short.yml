@@ -45,7 +45,7 @@ jobs:
           git pull -q --rebase origin main
           git push
       - name: 有新資料 → 發出「tw-stock-data-short」通知（tw-terminal 重算選股頁的觀察資料）
-        if: ${{ !cancelled() && steps.commit.outputs.what != '' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != '' }}
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.commit.outputs.what != '' && env.NOTIFY_TOKEN != '' && vars.SUBSCRIBERS != '' }}
         run: |
           for repo in ${{ vars.SUBSCRIBERS }}; do
             curl -sS -o /dev/null -w "通知 $repo：HTTP %{http_code}\n" -X POST \
