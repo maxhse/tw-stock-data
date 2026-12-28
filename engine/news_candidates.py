@@ -11,10 +11,11 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import urlopen
 
 TW = timezone(timedelta(hours=8))
-# 媒體：(語言, 最多幾個標題)。前五家是 Max 指定的主要來源；標題太少會只剩最近幾小時，漏掉前一天的收盤
+# 媒體：(語言, 最多幾個標題)。都是 Max 指定的主要來源；標題太少會只剩最近幾小時，漏掉前一天的收盤
 SOURCES = {
     "reuters.com": ("en", 40), "cnn.com": ("en", 20), "news.cnyes.com": ("zh", 40), "money.udn.com": ("zh", 40), "ctee.com.tw": ("zh", 40),
     "bloomberg.com": ("en", 30), "cnbc.com": ("en", 30), "wsj.com": ("en", 20),
+    "ft.com": ("en", 20), "nikkei.com": ("en", 20), "economist.com": ("en", 10), "investing.com": ("en", 20),
 }
 
 

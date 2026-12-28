@@ -40,7 +40,7 @@ SITES = (
     "twse.com.tw", "tpex.org.tw", "taifex.com.tw", "businesswire.com", "prnewswire.com", "globenewswire.com",
 )
 OFFICIAL = re.compile(r"(^|\.)gov(\.[a-z]{2})?$|^(ir|investors?)\.")         # 政府（.gov、.gov.tw）、公司投資人關係網站
-REPRINT = re.compile(r"^(Reuters|Bloomberg)（.+）$")                         # 原站擋 AI，別家轉載的全文可以用，來源要寫明轉載網站
+REPRINT = re.compile(r"^(Reuters|Bloomberg|CNBC|WSJ|Financial Times|日經|Economist|Investing\.com)（.+）$")   # 原站擋 AI 或要付費，別家轉載的全文可以用（Max），來源要寫明轉載網站
 TEXT = {"title": (True, 80), "summary": (True, 300), "impact": (False, 150), "source": (True, 30)}   # 欄位: (必填, 字數上限)
 KEYS = {*TEXT, "cat", "kind", "url", "time", "stocks"}
 TIME = re.compile(r"^\d{4}-\d{2}-\d{2}( ([01]\d|2[0-3]):[0-5]\d)?$")
