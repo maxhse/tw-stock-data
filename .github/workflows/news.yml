@@ -1,0 +1,50 @@
+name: news
+# 每日新聞：ChatGPT 雲端排程把 JSON 放到 news-inbox 分支的 inbox/，這裡檢查，通過的併進 main 的 data/news/，tw-terminal 網站「資訊 › 每日新聞」直接讀。
+# 規則和格式在 data/news/README.md，程式 engine/news.py。只動 data/news，和其他流程分開，不發通知。
+# push 觸發讀的是 news-inbox 分支上的這個檔：改了這裡，要把同一份複製到 news-inbox 分支。檢查程式一律用 main 的。
+on:
+  push:
+    branches: [news-inbox]
+    paths: ["inbox/*.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: news
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: data, sparse-checkout: "engine\ndata/news" }
+      - uses: actions/checkout@v4
+        with: { ref: news-inbox, path: box }
+      - name: 檢查並收下（有沒通過的會記下來，最後才標成失敗）
+        id: run
+        run: |
+          rc=0
+          python3 data/engine/news.py box/inbox || rc=$?
+          [ $rc = 0 ] || [ $rc = 3 ] || exit 1
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - name: 提交（先 main，再清收件匣；中途失敗重跑也不會重複）
+        run: |
+          push() {   # 資料夾、分支、要提交的路徑、訊息
+            cd "$GITHUB_WORKSPACE/$1"
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add -A "$3"
+            git diff --cached --quiet && return 0
+            git commit -qm "$4"
+            for t in 1 2 3 4 5; do git pull -q --rebase origin "$2" && git push -q origin "HEAD:$2" && return 0; sleep 10; done
+            return 1
+          }
+          NOW=$(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')
+          push data main data/news "每日新聞 $NOW"
+          push box news-inbox . "收件處理完 $NOW"
+      - name: 有沒通過的就標成失敗（GitHub 會寄信）
+        if: steps.run.outputs.rc == '3'
+        run: |
+          echo "有新聞沒通過檢查，原因在 news-inbox 分支的 recent.md；其他通過的已經上網站"
+          exit 1
