@@ -8,7 +8,7 @@
 
 - 逐則檢查：對的收下，錯的丟掉，原因寫在 recent.md 給下次排程看（新聞隔天就過時，不留著重送）。
 - 新聞網址會實際連一次：404、410 或網域不存在就不收，擋 AI 編出來的連結。其他情況（擋機器人、逾時）照收。
-- 近 7 天已經有的同一篇（網址一樣）略過。同一天可以送好幾次，新的接在後面，摘要換成最新的。
+- 近 7 天已經有的同一篇（網址一樣）略過。同一天可以送好幾次，新的接在後面，「今日重點」換成最新的。
 這次有沒通過的就以 3 結束（workflow 會標成失敗，GitHub 寄信通知）。
 """
 from __future__ import annotations
@@ -28,6 +28,8 @@ from urllib.parse import urlsplit, urlunsplit
 OUT = Path(__file__).resolve().parents[1] / "data" / "news"
 TPE = dt.timezone(dt.timedelta(hours=8))
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+CODE = re.compile(r"^[0-9]{4,6}[A-Z]?$")                      # 台股
+USCODE = re.compile(r"^[A-Z][A-Z0-9]{0,5}(-[A-Z]{1,2})?$")    # 美股，寫法跟網站美股頁一樣：NVDA、BRK-B
 CATS = ("美股", "國際", "總經", "產業", "匯率原物料", "台股", "今日留意")   # 畫面照這個順序排
 KINDS = ("官方公告", "媒體報導", "市場傳聞")   # 消息有沒有被證實，怎麼分看 README
 # 只收財經專業媒體和官方（2026-12-28 Max），要加媒體就加在這裡。綜合新聞網（民視、三立、Newtalk、聯合新聞網…）不收
@@ -39,11 +41,11 @@ SITES = (
 )
 OFFICIAL = re.compile(r"(^|\.)gov(\.[a-z]{2})?$|^(ir|investors?)\.")         # 政府（.gov、.gov.tw）、公司投資人關係網站
 REPRINT = re.compile(r"^(Reuters|Bloomberg)（.+）$")                         # 原站擋 AI，別家轉載的全文可以用，來源要寫明轉載網站
-TEXT = {"title": (True, 80), "summary": (False, 300), "source": (True, 30)}   # 欄位: (必填, 字數上限)
-KEYS = {*TEXT, "cat", "kind", "url", "time"}
+TEXT = {"title": (True, 80), "summary": (True, 300), "impact": (False, 150), "source": (True, 30)}   # 欄位: (必填, 字數上限)
+KEYS = {*TEXT, "cat", "kind", "url", "time", "stocks"}
 TIME = re.compile(r"^\d{4}-\d{2}-\d{2}( ([01]\d|2[0-3]):[0-5]\d)?$")
 OLD_DAYS = 4       # 新聞最多幾天前的（週一早上要能收週五的）；「今日留意」是預告，不限
-BRIEF = (200, 350)   # 摘要合計字數：Max 要 350 字內
+BRIEF = (200, 350)   # 今日重點合計字數：Max 要 350 字內
 SEEN_DAYS = 7      # 往前幾天算重複
 RECENT_DAYS = 3    # recent.md 列幾天的標題
 
@@ -85,6 +87,10 @@ def bad_url(url) -> str:
     return ""
 
 
+def is_code(c, name) -> bool:
+    return isinstance(c, str) and bool(CODE.match(c) or USCODE.match(c)) and isinstance(name, str) and bool(name.strip())
+
+
 def pro(url: str, source) -> bool:
     host = urlsplit(url.strip()).hostname or ""
     return any(host == s or host.endswith("." + s) for s in SITES) or bool(OFFICIAL.search(host)) or isinstance(source, str) and bool(REPRINT.match(source))
@@ -120,18 +126,21 @@ def check(r, date: str, now: dt.datetime) -> list[str]:
         e.append(f"time {t} 還沒到，要換算成台北時間")
     elif r.get("cat") != "今日留意" and t[:10] < (dt.date.fromisoformat(date) - dt.timedelta(days=OLD_DAYS)).isoformat():
         e.append(f"舊聞：{t} 發布，超過 {OLD_DAYS} 天")
+    st = r.get("stocks", [])
+    if not isinstance(st, list) or len(st) > 12 or any(not isinstance(s, dict) or not is_code(s.get("code"), s.get("name")) for s in st):
+        e.append('stocks 格式：[{"code": "2330", "name": "台積電"}]，最多 12 檔，code 要加引號，美股放美股代號')
     return e
 
 
 def check_brief(b, total: int) -> str:
     """送來的 brief：每條附上內容出自 items 的第幾則（從 1 起算）"""
-    if not isinstance(b, list) or not 4 <= len(b) <= 10 or any(
+    if not isinstance(b, list) or not 3 <= len(b) <= 7 or any(
         not isinstance(x, dict) or set(x) != {"text", "from"} or not isinstance(x["text"], str) or not x["text"].strip()
         or not isinstance(x["from"], list) or not x["from"] or any(type(i) is not int or not 1 <= i <= total for i in x["from"]) for x in b
     ):
-        return 'brief（摘要）必填，拆成 4 到 10 段，照順序接起來就是一整段，格式：{"text": "重點", "from": [1, 3]}，from 是內容出自 items 的第幾則（從 1 起算）'
+        return 'brief（今日重點）必填，3 到 7 條，格式：{"text": "重點", "from": [1, 3]}，from 是內容出自 items 的第幾則（從 1 起算）'
     n = sum(len(x["text"]) for x in b)
-    return "" if BRIEF[0] <= n <= BRIEF[1] else f"brief（摘要）合計 {n} 字，要在 {BRIEF[0]} 到 {BRIEF[1]} 字"
+    return "" if BRIEF[0] <= n <= BRIEF[1] else f"brief（今日重點）合計 {n} 字，要在 {BRIEF[0]} 到 {BRIEF[1]} 字"
 
 
 def dead(url: str) -> str:
@@ -194,7 +203,7 @@ def take(p: Path, old: dict[str, dict], now: dt.datetime, offline: bool) -> tupl
         brief = None
     else:   # 用到被剔除新聞的那幾條不能上網站；全部都用到就保留原本的重點
         cut = [b for b in brief if out & set(b["from"])]
-        bad += [f"brief 拿掉一段（用到沒通過的第 {'、'.join(str(i) for i in sorted(out & set(b['from'])))} 則）：{b['text']}" for b in cut]
+        bad += [f"brief 拿掉一條（用到沒通過的第 {'、'.join(str(i) for i in sorted(out & set(b['from'])))} 則）：{b['text']}" for b in cut]
         brief = [b["text"] for b in brief if b not in cut] or None
     cur = old.get(date, {"items": []})
     if not good and (brief is None or not cur["items"]):
