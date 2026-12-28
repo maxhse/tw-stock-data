@@ -18,7 +18,7 @@
 - `us.yml`：美股分頁的所有資料 → `data/us/`（各檔說明在 `data/us/README.md`；網站直接讀 raw.githubusercontent.com，水位不讀、不發通知）。cron-job.org 週二到週六台北 07:30，內建排程只當備援；Max 在網站改類股成分股（`data/us/groups.json`）時也會觸發。
 - `info.yml` 公司資訊（重大訊息、法說會、股東會、除權息、內部人轉讓、董監持股質押、庫藏股、可轉債、新上市櫃、裁罰、經營權異動）→ `data/info/`（說明在那裡的 README.md）：每次 daily 完成後，加上內建排程台北 08:10、10:10、12:10、22:10（會晚）；重大訊息另外每小時 5 分更新一次，由 tw-terminal 的 Worker 發 `info-news` 觸發；網站「資訊」分頁直接讀，不發通知。
 - 美股收盤價一律用 `engine/us_common.py` 的 `last_closed()` 濾掉還沒收盤的那根（daily 22:30 執行時美股剛開盤）。
-- `news.yml` 每日新聞：ChatGPT 雲端排程把摘要寫到 **`news-inbox` 分支（不要刪、不要併進 `main`）**，檢查後放 `data/news/`，網站「資訊 › 每日新聞」直接讀，不發通知。規則和格式在 `data/news/README.md`。
+- `news.yml` 每日新聞：Claude 雲端排程（每天台北 06:43）把摘要寫到 **`news-inbox` 分支（不要刪、不要併進 `main`）**，檢查後放 `data/news/`，網站「資訊 › 每日新聞」直接讀，不發通知。規則和格式在 `data/news/README.md`。`news-candidates.yml` 每天 06:05 由 tw-terminal 的 Worker 觸發，先抓五家媒體的標題當線索。
 - `site.yml` 產業指數、處置股預測：每次 daily 完成後；Max 在網站存產業標籤（`data/industry/tags.json`，正本就在這裡）或按「重新計算」時也會跑產業指數。
 - GitHub 內建排程不準時，不要依賴。
 - 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、選股）、`tw-stock-data-short`（選股頁的觀察資料）、`tw-stock-data-fin`（財報、月營收；月營收附 `what: rev`）。通知會附內容：`kline` 附 `what`（ohlcv／insti／margin／tx）、`short` 附 `what`（events／credit／late）。`daily.yml` 還會發 `tw-stock-data-attention`，2026-12-25 起已經沒有人收。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。

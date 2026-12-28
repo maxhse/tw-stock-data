@@ -1,5 +1,5 @@
 name: news
-# 每日新聞：ChatGPT 雲端排程把 JSON 放到 news-inbox 分支的 inbox/，這裡檢查，通過的併進 main 的 data/news/，tw-terminal 網站「資訊 › 每日新聞」直接讀。
+# 每日新聞：Claude 雲端排程把 JSON 放到 news-inbox 分支的 inbox/，這裡檢查，通過的併進 main 的 data/news/，tw-terminal 網站「資訊 › 每日新聞」直接讀。
 # 規則和格式在 data/news/README.md，程式 engine/news.py。只動 data/news，和其他流程分開，不發通知。
 # push 觸發讀的是 news-inbox 分支上的這個檔：改了這裡，要把同一份複製到 news-inbox 分支。檢查程式一律用 main 的。
 on:
