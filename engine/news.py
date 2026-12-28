@@ -31,8 +31,9 @@ DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 CODE = re.compile(r"^[0-9]{4,6}[A-Z]?$")                      # 台股
 USCODE = re.compile(r"^[A-Z][A-Z0-9]{0,5}(-[A-Z]{1,2})?$")    # 美股，寫法跟網站美股頁一樣：NVDA、BRK-B
 CATS = ("國際", "總經", "台股", "產業", "個股", "匯率原物料", "今日留意")   # 畫面照這個順序排
+KINDS = ("官方公告", "媒體報導", "市場傳聞")   # 消息有沒有被證實，怎麼分看 README
 TEXT = {"title": (True, 80), "summary": (True, 300), "impact": (False, 150), "source": (True, 30)}   # 欄位: (必填, 字數上限)
-KEYS = {*TEXT, "cat", "url", "time", "stocks"}
+KEYS = {*TEXT, "cat", "kind", "url", "time", "stocks"}
 TIME = re.compile(r"^\d{4}-\d{2}-\d{2}( ([01]\d|2[0-3]):[0-5]\d)?$")
 OLD_DAYS = 4       # 新聞最多幾天前的（週一早上要能收週五的）；「今日留意」是預告，不限
 BRIEF = (200, 400)   # 今日重點合計字數：目標 300
@@ -87,6 +88,10 @@ def check(r, date: str, now: dt.datetime) -> list[str]:
     e = [f"不認得的欄位：{k}" for k in r if k not in KEYS]
     if r.get("cat") not in CATS:
         e.append(f"cat 只能是 {'、'.join(CATS)}")
+    if r.get("kind") not in KINDS:
+        e.append(f"kind 只能是 {'、'.join(KINDS)}")
+    elif r["kind"] == "市場傳聞" and isinstance(r.get("title"), str) and not re.search("[傳據]", r["title"]):
+        e.append("市場傳聞的 title 要寫「傳」或「據報導」，不能寫得像已經證實")
     for k, (must, n) in TEXT.items():
         v = r.get(k)
         if v is None and not must:
