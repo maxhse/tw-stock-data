@@ -11,8 +11,11 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import urlopen
 
 TW = timezone(timedelta(hours=8))
-LIMIT = 40  # 每家最多幾個標題；太少會只剩最近幾小時，漏掉前一天盤後
-SOURCES = ["money.udn.com", "ctee.com.tw", "news.cnyes.com", "cnn.com", "reuters.com"]
+# 媒體：(語言, 最多幾個標題)。前五家是 Max 指定的主要來源；標題太少會只剩最近幾小時，漏掉前一天的收盤
+SOURCES = {
+    "reuters.com": ("en", 40), "cnn.com": ("en", 20), "news.cnyes.com": ("zh", 40), "money.udn.com": ("zh", 40), "ctee.com.tw": ("zh", 40),
+    "bloomberg.com": ("en", 30), "cnbc.com": ("en", 30), "wsj.com": ("en", 20),
+}
 
 
 def key(title):
@@ -40,9 +43,9 @@ def parse(xml, domain, now, days):
 
 
 def collect(domain, now):
-    en = domain in SOURCES[-2:]
+    en = SOURCES[domain][0] == "en"
     locale = "US" if en else "TW"
-    topic = "(markets OR earnings OR economy OR chips OR tariffs)" if en else "(台股 OR 美股 OR 產業 OR 財報 OR 央行)"
+    topic = "(stocks OR markets OR earnings OR economy OR Fed OR chips OR tariffs OR oil)" if en else "(台股 OR 美股 OR 產業 OR 財報 OR 央行)"
     query = urlencode(dict(q=f"site:{domain} {topic} when:4d", hl="en-US" if en else "zh-TW",
                            gl=locale, ceid="US:en" if en else "TW:zh-Hant"))
     try:
@@ -56,7 +59,7 @@ def collect(domain, now):
 def build(now):
     seen = set()
     result = {"generated": now.isoformat(timespec="minutes"), "sources": {}}
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=len(SOURCES)) as pool:
         for domain, (rows, error) in zip(SOURCES, pool.map(lambda d: collect(d, now), SOURCES)):
             selected = []
             for row in rows:
@@ -65,7 +68,7 @@ def build(now):
                     continue
                 seen.add(normalized)
                 selected.append(row)
-                if len(selected) == LIMIT:
+                if len(selected) == SOURCES[domain][1]:
                     break
             result["sources"][domain] = {"error": error, "items": selected}
             print(domain, len(selected), error or "")
