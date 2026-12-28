@@ -11,6 +11,7 @@
 
 用法：
   python engine/info.py update                       給 workflow 用
+  python engine/info.py news                         每小時一次：只抓重大訊息（1～2 頁，不到 1 分鐘）
   python engine/info.py msg 2026-10-01 2026-12-24    回補重大訊息
   python engine/info.py conf 202601 202612           回補法說會
   python engine/info.py buyback 2021-01-01           回補庫藏股（到今天）
@@ -495,10 +496,14 @@ def main():
         finish((conf if what == "conf" else insider)(ms), False)
     if what == "buyback":
         finish(buyback(date.fromisoformat(a[0])), False)
-    if what != "update":
+    if what not in ("update", "news"):
         raise SystemExit(__doc__)
     # 從上次更新的那天看到明天；停了幾天也會自己補（最多 14 天）
     last = read("index.json", {}).get("updated", "")[:10] or today.isoformat()
+    if what == "news":                   # 17:30 以後的在隔天那頁，17 點前不用看
+        since = max(min(date.fromisoformat(last), today), today - timedelta(days=14))
+        bad = msg_range(since, today + timedelta(days=now().hour >= 17))
+        finish(bad, not bad)
     since = max(min(date.fromisoformat(last), today) - timedelta(days=1), today - timedelta(days=14))
     bad = msg_range(since, today + timedelta(days=1))
     msg_ok = not bad
