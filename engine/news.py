@@ -81,7 +81,7 @@ def is_code(c, name) -> bool:
     return isinstance(c, str) and bool(CODE.match(c) or USCODE.match(c)) and isinstance(name, str) and bool(name.strip())
 
 
-def check(r, date: str) -> list[str]:
+def check(r, date: str, now: dt.datetime) -> list[str]:
     if not isinstance(r, dict):
         return ["不是物件"]
     e = [f"不認得的欄位：{k}" for k in r if k not in KEYS]
@@ -101,8 +101,8 @@ def check(r, date: str) -> list[str]:
             e.append("time（新聞的發布時間）必填，找不到發布時間的新聞不要用")
     elif not (isinstance(t, str) and TIME.match(t) and is_day(t[:10])):
         e.append('time（新聞的發布時間，台北）格式："2026-12-28 15:54"，只知道日期就寫 "2026-12-28"')
-    elif t[:10] > date:
-        e.append(f"time {t} 比 date 還晚，要換算成台北時間")
+    elif t[:10] > date or t > (now + dt.timedelta(minutes=10)).strftime("%Y-%m-%d %H:%M"):   # 只有日期的，字串一定比當天的時分小
+        e.append(f"time {t} 還沒到，要換算成台北時間")
     elif r.get("cat") != "今日留意" and t[:10] < (dt.date.fromisoformat(date) - dt.timedelta(days=OLD_DAYS)).isoformat():
         e.append(f"舊聞：{t} 發布，超過 {OLD_DAYS} 天")
     st = r.get("stocks", [])
@@ -111,10 +111,14 @@ def check(r, date: str) -> list[str]:
     return e
 
 
-def check_brief(b) -> str:
-    if not isinstance(b, list) or not 3 <= len(b) <= 6 or any(not isinstance(s, str) or not s.strip() for s in b):
-        return "brief（今日重點）必填，要是 3 到 6 條文字"
-    n = sum(map(len, b))
+def check_brief(b, total: int) -> str:
+    """送來的 brief：每條附上內容出自 items 的第幾則（從 1 起算）"""
+    if not isinstance(b, list) or not 3 <= len(b) <= 6 or any(
+        not isinstance(x, dict) or set(x) != {"text", "from"} or not isinstance(x["text"], str) or not x["text"].strip()
+        or not isinstance(x["from"], list) or not x["from"] or any(type(i) is not int or not 1 <= i <= total for i in x["from"]) for x in b
+    ):
+        return 'brief（今日重點）必填，3 到 6 條，格式：{"text": "重點", "from": [1, 3]}，from 是內容出自 items 的第幾則（從 1 起算）'
+    n = sum(len(x["text"]) for x in b)
     return "" if BRIEF[0] <= n <= BRIEF[1] else f"brief（今日重點）合計 {n} 字，要在 {BRIEF[0]} 到 {BRIEF[1]} 字，目標 300 字"
 
 
@@ -153,9 +157,10 @@ def take(p: Path, old: dict[str, dict], now: dt.datetime, offline: bool) -> tupl
     bad, good, skip = [], [], 0
     since = (dt.date.fromisoformat(date) - dt.timedelta(days=SEEN_DAYS)).isoformat()
     seen = {i["url"] for d, v in old.items() if d >= since for i in v["items"]}
-    mine = set()
+    mine, out = set(), set()   # out＝被剔除的是第幾則
     for n, r in enumerate(x["items"], 1):
-        if e := check(r, date):
+        if e := check(r, date, now):
+            out.add(n)
             bad.append(f"第 {n} 則 {r.get('title', '') if isinstance(r, dict) else ''}：{'；'.join(e)}")
             continue
         r = {**r, "url": clean(r["url"])}
@@ -168,12 +173,17 @@ def take(p: Path, old: dict[str, dict], now: dt.datetime, offline: bool) -> tupl
         with ThreadPoolExecutor(8) as ex:
             res = list(ex.map(lambda g: dead(g[1]["url"]), good))
         bad += [f"第 {n} 則 {r['title']}：{m}" for (n, r), m in zip(good, res) if m]
+        out |= {n for (n, _), m in zip(good, res) if m}
         good = [g for g, m in zip(good, res) if not m]
 
     brief = x.get("brief")
-    if m := check_brief(brief):
+    if m := check_brief(brief, len(x["items"])):
         bad.append(m)
         brief = None
+    else:   # 用到被剔除新聞的那幾條不能上網站；全部都用到就保留原本的重點
+        cut = [b for b in brief if out & set(b["from"])]
+        bad += [f"brief 拿掉一條（用到沒通過的第 {'、'.join(str(i) for i in sorted(out & set(b['from'])))} 則）：{b['text']}" for b in cut]
+        brief = [b["text"] for b in brief if b not in cut] or None
     cur = old.get(date, {"items": []})
     if not good and (brief is None or not cur["items"]):
         return 0, skip, bad   # 沒有新聞就不要只留一段重點
@@ -207,8 +217,8 @@ def main() -> int:
     old = days()
 
     if a.check:
-        bad = [f"{d} 第 {n} 則：{m}" for d, x in old.items() for n, r in enumerate(x["items"], 1) for m in check(r, d)]
-        bad += [f"{d}：{m}" for d, x in old.items() if "brief" in x and (m := check_brief(x["brief"]))]
+        bad = [f"{d} 第 {n} 則：{m}" for d, x in old.items() for n, r in enumerate(x["items"], 1) for m in check(r, d, dt.datetime.now(TPE))]
+        bad += [f"{d}：brief 要是文字陣列" for d, x in old.items() if "brief" in x and not (x["brief"] and all(isinstance(s, str) and s for s in x["brief"]))]
         print("\n".join(bad) or f"{len(old)} 天都沒問題")
         return bool(bad)
     if not a.box:
