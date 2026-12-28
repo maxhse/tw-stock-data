@@ -11,11 +11,13 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import urlopen
 
 TW = timezone(timedelta(hours=8))
+LIMIT = 40  # 每家最多幾個標題；太少會只剩最近幾小時，漏掉前一天盤後
 SOURCES = ["money.udn.com", "ctee.com.tw", "news.cnyes.com", "cnn.com", "reuters.com"]
 
 
 def key(title):
-    return re.sub(r"\W+", "", title.casefold())
+    """認同一篇用：拿掉「| 市場焦點 | 證券」這種欄目名稱、標點和空白"""
+    return re.sub(r"\W+", "", title.split(" | ")[0].casefold())
 
 
 def parse(xml, domain, now, days):
@@ -63,7 +65,7 @@ def build(now):
                     continue
                 seen.add(normalized)
                 selected.append(row)
-                if len(selected) == 15:
+                if len(selected) == LIMIT:
                     break
             result["sources"][domain] = {"error": error, "items": selected}
             print(domain, len(selected), error or "")

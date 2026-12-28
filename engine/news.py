@@ -1,5 +1,5 @@
-"""每日新聞：接收 ChatGPT 雲端排程寫的新聞摘要（news-inbox 分支的 inbox/），檢查後併進 data/news/，網站「資訊 › 每日新聞」直接讀。
-由 .github/workflows/news.yml 執行；格式和 ChatGPT 要照做的規則在 data/news/README.md。只用標準函式庫。
+"""每日新聞：接收 Claude 雲端排程寫的新聞摘要（news-inbox 分支的 inbox/），檢查後併進 data/news/，網站「資訊 › 每日新聞」直接讀。
+由 .github/workflows/news.yml 執行；格式和排程要照做的規則在 data/news/README.md。只用標準函式庫。
 
 用法（在 repo 根目錄）：
   python engine/news.py <inbox 資料夾>             收下 *.json，處理完刪掉，並更新上一層的 recent.md
@@ -58,7 +58,7 @@ def write(p: Path, obj) -> None:
 
 
 def clean(url: str) -> str:
-    """拿掉 utm_ 追蹤參數（ChatGPT 會自己加 utm_source=chatgpt.com）和 #:~:text=，才認得出同一篇；其他參數原封不動"""
+    """拿掉 utm_ 追蹤參數（搜尋工具常會加）和 #:~:text=，才認得出同一篇；其他參數原封不動"""
     u = urlsplit(url.strip())
     q = "&".join(x for x in u.query.split("&") if not x.lower().startswith("utm_"))
     return urlunsplit((u.scheme, u.netloc, u.path, q, "" if u.fragment.startswith(":~:") else u.fragment))
