@@ -102,7 +102,7 @@ def parse(day, r, text):
     if not CB.search(name + r[4]):
         return []
     fix = bool(re.search(r"補充|更正|變更|修正", r[4]))
-    first = min(filter(None, [roc(get(1)) or day, fix and roc(r[4])]))
+    first = min(filter(None, [roc(get(1)), fix and roc(r[4])]), default="")      # 補充公告常把決議日寫 NA：留空，不拿公告日代替
     out = []
     for no in list(dict.fromkeys(number(m[1]) for m in NO.finditer(name))) or [None]:
         own = lambda k: part(get(k), no) if len(NO.findall(name)) > 1 else get(k)
@@ -136,13 +136,13 @@ def build(days, load):
             for x in parse(d, r, t[1]) if t and CB.search(r[4] + t[1][:200]) else []:
                 k = x["code"], x["area"], x["no"]
                 if k in got and not got[k]["stop"]:             # 上次決定不發行、這次重新決議的，當成新的一檔
-                    x["fix"], x["day"] = 1, min(x["day"], got[k]["day"])
+                    x["fix"], x["day"] = 1, min(filter(None, [x["day"], got[k]["day"]]), default="")
                 got[k] = x
             if STOP.search(r[4]) and CB.search(r[4]):
                 for n in NO.findall(r[4]):
                     if k := next((k for k in got if k[0] == r[0] and k[2] == number(n)), None):
                         got[k]["stop"] = d
-    return [[x[c] for c in COLS] for x in sorted(got.values(), key=lambda x: (x["day"], x["last"], x["code"], x["no"]), reverse=True)]
+    return [[x[c] for c in COLS] for x in sorted(got.values(), key=lambda x: (x["day"] or x["last"], x["last"], x["code"], x["no"]), reverse=True)]
 
 
 if __name__ == "__main__":
