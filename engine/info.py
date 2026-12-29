@@ -33,6 +33,7 @@ PAUSE = 12           # 觀測站短時間多次請求會回 307 警告頁，不�
 HOLD_MONTHS = 13     # 董監持股留幾個月
 IPO_SINCE = "2024-01-01"
 CB_NEWS_DAYS = 90    # 可轉債公告看最近幾天
+AUCTION = "https://www.twse.com.tw/rwd/zh/announcement/auction?date={}&response=json"
 CB_WORD = re.compile(r"轉換公司債|可轉債|交換公司債")
 CB_SKIP = re.compile(r"增資基準日|變更登記")     # 債券換成股票後的例行登記，重大訊息裡還看得到
 
@@ -291,6 +292,33 @@ def cb():
     return bad
 
 
+def cb_auction():
+    """可轉債競價拍賣（證交所公告，上市、上櫃都在這裡）：投標期間、開標結果、實際承銷價"""
+    n = lambda s: float(s.replace(",", "") or 0) or None
+    doc, bad, d = read("cb_auction.json", {"items": []}), [], None
+    got = {r[0]: r for r in doc["items"]}
+    for i in range(3):
+        try:
+            d = json.loads(curl(AUCTION.format(now().year)))      # 依開標日的年份，舊的留在檔案裡
+            break
+        except ValueError:
+            time.sleep(20)
+    try:
+        c = {name: i for i, name in enumerate(d.get("fields", []))}
+        day = lambda r, k: r[c[k]].strip().replace("/", "-")
+        for r in d.get("data") or []:                             # 年初還沒有資料時沒有 data
+            if CB_WORD.search(r[c["發行性質"]]):
+                v = lambda k: n(r[c[k]])
+                code = r[c["證券代號"]].strip()
+                got[code] = [code, r[c["證券名稱"]].strip(), day(r, "投標開始日"), day(r, "投標結束日"), day(r, "開標日期"), v("競拍數量(張)"), v("最低投標價格(元)"),
+                             v("最低得標價格(元)"), v("最高得標價格(元)"), v("得標加權平均價格(元)"), v("實際承銷價格(元)"), day(r, "撥券日期(上市、上櫃日期)"), int(bool(r[c["取消競價拍賣(流標或取消)"]].strip()))]
+    except (AttributeError, ValueError, KeyError, IndexError) as e:
+        bad.append(f"可轉債競拍（{e!r}）")
+    write("cb_auction.json", {"updated": doc.get("updated", "") if bad else now().strftime("%Y-%m-%d %H:%M"), "items": sorted(got.values(), key=lambda r: (r[4], r[0]), reverse=True)})
+    print(f"可轉債競拍：{len(got)}", flush=True)
+    return bad
+
+
 # ---------- 內部人轉讓 ----------
 def parse_insider(t, mk):
     if "筆數過多" in t:
@@ -518,7 +546,7 @@ def main():
         bad += conf([m(-1), m(0), m(1), m(2)]) + buyback(today - timedelta(days=200)) + insider([m(-1), m(0)]) + hold()
     else:
         bad += conf([m(0), m(1)]) + insider([m(0)])
-    bad += meet() + exright() + ipo() + alert() + cb()
+    bad += meet() + exright() + ipo() + alert() + cb() + cb_auction()
     finish(bad, msg_ok)
 
 

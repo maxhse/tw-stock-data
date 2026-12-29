@@ -12,7 +12,8 @@ ZH = "[" + "".join(DIGIT) + "".join(TEN) + "]+"
 NUM = rf"(?:[\d,，]+(?:\.\d+)?|{ZH})"
 NO = re.compile(rf"第({NUM})次")
 CB = re.compile(r"轉換公司債|可轉債|交換公司債")
-STOP = re.compile(r"不繼續|撤銷|撤回|廢止")
+STOP = re.compile(r"不繼續|撤銷|撒銷|撤回|廢止")         # 有公司真的打成「撒銷」
+PRICED = re.compile(r"訂價|定價|溢價率")
 UNSET = re.compile(r"授權|待定|未定|不適用|另行|洽定|^無$")
 
 
@@ -119,11 +120,20 @@ def parse(day, r, text):
         out.append({"code": r[0], "name": r[1], "mkt": r[2], "day": first, "area": "子公司" if re.search(r"代.*子公司", r[4]) else "海外" if re.search(r"海外|境外", name + r[4]) else "國內", "no": int(no or 0),
                     "guard": int("有擔保" in kind), "amt": amt and round(amt), "cur": cur, "sum": int(whole), "yr": yr and round(number(yr[1]) or 0, 1) or None,
                     "px": px, "way": "或".join(way), "use": "" if UNSET.search(use) else use, "uw": "" if UNSET.search(uw) else uw,
-                    "fix": int(fix), "last": day, "time": r[3], "title": r[4], "seq": r[6], "stop": ""})
+                    "fix": int(fix), "last": day, "time": r[3], "title": r[4], "seq": r[6], "stop": "", "ok": "", "prem": None, "cv": None})
     return out
 
 
-COLS = ["code", "name", "mkt", "day", "area", "no", "guard", "amt", "cur", "sum", "yr", "px", "way", "use", "uw", "fix", "last", "time", "title", "seq", "stop"]
+def priced(text):
+    """訂價公告 → (生效日, 溢價率 %, 轉換價)，沒寫的是 None 或空字串"""
+    s = re.sub(r"\s", "", text)
+    ok = re.search(r"(\d{3}年\d{1,2}月\d{1,2}日)[^年]{0,60}申報生效", s)
+    pr = re.search(r"溢價率(?:為|:)?(\d+(?:\.\d+)?)[%％]", s)
+    px = re.search(r"轉換價格為?(?:每股)?(?:新[台臺]幣)?([\d,]+(?:\.\d+)?)元", s)
+    return roc(ok[1]) if ok else "", number(pr[1]) if pr else None, number(px[1]) if px else None
+
+
+COLS = ["code", "name", "mkt", "day", "area", "no", "guard", "amt", "cur", "sum", "yr", "px", "way", "use", "uw", "fix", "last", "time", "title", "seq", "stop", "ok", "prem", "cv"]
 
 
 def build(days, load):
@@ -136,8 +146,13 @@ def build(days, load):
             for x in parse(d, r, t[1]) if t and CB.search(r[4] + t[1][:200]) else []:
                 k = x["code"], x["area"], x["no"]
                 if k in got and not got[k]["stop"]:             # 上次決定不發行、這次重新決議的，當成新的一檔
+                    x.update({c: got[k][c] for c in ("ok", "prem", "cv")})
                     x["fix"], x["day"] = 1, min(filter(None, [x["day"], got[k]["day"]]), default="")
                 got[k] = x
+            if t and PRICED.search(r[4]) and CB.search(r[4]) and not re.search("海外|境外|私募|調整", r[4]):
+                for n in NO.findall(r[4]):
+                    if (k := (r[0], "國內", int(number(n) or 0))) in got:
+                        got[k]["ok"], got[k]["prem"], got[k]["cv"] = priced(t[1])
             if STOP.search(r[4]) and CB.search(r[4]):
                 for n in NO.findall(r[4]):
                     if k := next((k for k in got if k[0] == r[0] and k[2] == number(n)), None):
