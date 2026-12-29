@@ -5,7 +5,7 @@
   重大訊息 公開資訊觀測站「當日重大訊息」（ajax_t05st02，含全文）。D 日的頁面＝前一日 17:30 以後到 D 日 17:30，所以晚上的要看隔天那頁
   法說會   觀測站「法人說明會一覽表」（ajax_t100sb02_1），一個月、一個市場一頁
   庫藏股   觀測站「買回自己公司股份彙總統計表」（ajax_t35sc09），依董事會決議日
-  可轉債   櫃買 OpenAPI bond_ISSBD5_data（還在外流通的轉換債），加上重大訊息裡標題提到可轉債的
+  可轉債   櫃買 OpenAPI bond_ISSBD5_data（還在外流通的轉換債），加上重大訊息裡標題提到可轉債的；董事會決議發行的從全文抽重點（cb_board.py）
   內部人轉讓 觀測站「內部人持股轉讓事前申報彙總表」（ajax_t56sb21），一個月、一個市場一頁，舊的月份也查得到
   其他      證交所、櫃買 OpenAPI（只有最新的，歷史靠自己累積）：董監持股餘額明細、股東會、除權除息預告、申請上市櫃、裁罰、經營權異動
 
@@ -20,6 +20,8 @@
 """
 import html, json, os, re, subprocess, sys, time, unicodedata
 from datetime import date, datetime, timedelta, timezone
+
+import cb_board
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "info")
 MOPS = "https://mopsov.twse.com.tw/mops/web/"
@@ -476,6 +478,10 @@ def alert():
 
 def finish(bad, stamp=True):
     days = msg_days()
+    try:                                 # 整理失敗不影響重大訊息本身
+        write("cb_board.json", {"updated": now().strftime("%Y-%m-%d %H:%M") if stamp else read("cb_board.json", {}).get("updated", ""), "items": cb_board.build(days, lambda n: read(n, {}))})
+    except Exception as e:
+        bad = bad + [f"董事會決議發行可轉債（{e!r}）"]
     old = read("index.json", {})
     write("index.json", {"updated": now().strftime("%Y-%m-%d %H:%M") if stamp else old.get("updated", ""), "days": days})
     for b in bad:
