@@ -1,7 +1,8 @@
 name: ssf
 # 個股期貨日資料（每個商品的近月、次月）→ data/ssf/，說明在 data/ssf/README.md。
-# 期交所 OpenAPI 只給最新一天，而且隔天早上約 06:40 才換成新的一天，所以接在美股更新（cron-job.org 週二到週六 07:30）後面跑；
-#   那次沒抓到就由當天 daily（平日 14:30 起）完成後補。已經有的日子不會重寫。中間漏掉的日子會自動用 FinMind 補（最近 20 個交易日）。
+# 從期交所網站抓，日盤（含結算價、未平倉）當天 15:40 前就有，所以接在 daily（cron-job.org 平日 14:30、15:30、17:30…）後面跑：
+#   15:30 那次就會有當天資料，14:30 還沒公布完整時不存檔。隔天早上美股更新後再看一次前一天有沒有更正。
+#   網站抓不到時改用期交所 OpenAPI（隔天早上才更新）。最近 20 個交易日漏掉的日子會自動補。
 # 只提交 data/ssf，不發通知，不影響水位、選股。
 on:
   workflow_run:
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:

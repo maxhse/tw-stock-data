@@ -1,53 +1,57 @@
 """個股期貨日資料：每天每個商品的近月、次月（含小型、ETF 期貨、除權息調整後的契約），2014 起。說明在 data/ssf/README.md。
 
 來源
-  每天更新：期交所 OpenAPI「期貨每日交易行情」。只給最新一個交易日，隔天台北約 06:40 才換成新的一天。
-  回補、補漏：FinMind TaiwanFuturesDaily（免費；沒有金鑰每小時約 300 次，一個商品一次）。
+  期交所網站「期貨每日交易行情下載」futDataDown（和 tx_hist.py 台指期日線同一個）：一次可抓全部商品、最長一個月。
+    夜盤當天早上就有，日盤（含結算價、未平倉）當天台北約 15:40 前就有。
+  備援：期交所 OpenAPI，只給最新一天，而且隔天台北約 06:40 才更新。網站抓不到時才用。
 
 輸出
   data/ssf/<年>/<日期>.json.gz   每天一檔
   data/ssf/names.json            商品代碼 → [股票代號, 名稱]，含已下市的商品（只增不刪）
 
 用法
-  python engine/ssf.py daily                 存最新一天，並補最近 20 個交易日缺的日子
-  python engine/ssf.py backfill <暫存資料夾>  逐商品抓 2014 起全部歷史（分好幾小時，可中斷續跑），抓完後整理成每天一檔
+  python engine/ssf.py daily                       存最新一天、重看前一個交易日，並補最近 20 個交易日缺的日子
+  python engine/ssf.py range 2014-01-01 2014-12-31  指定期間重抓（逐月）
 """
 from __future__ import annotations
 
+import csv
 import gzip
+import io
 import json
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "ssf"
 NAMES = OUT / "names.json"
 OPEN = "https://openapi.taifex.com.tw/v1/"
-FINMIND = "https://api.finmindtrade.com/api/v4/data"
-FIRST = "2014-01-01"
-MIN = 200                                # 一天少於這麼多個商品就當作資料不完整，不存檔
+SITE = "https://www.taifex.com.tw/cht/3/futDataDown"
+MIN = 150                                # 一天少於這麼多個商品就當作資料不完整，不存檔
 MONTH = re.compile(r"\d{6}")            # 只要月契約，跳過價差單（202701/202702）
 
 
-def get(url: str, tries: int = 4):
+def fetch(url: str, form: dict | None = None, tries: int = 4) -> bytes:
+    body = urllib.parse.urlencode(form).encode() if form else None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            return json.loads(urllib.request.urlopen(req, timeout=120).read())
-        except urllib.error.HTTPError as e:
-            if e.code == 402 or i == tries - 1:
-                raise
+            req = urllib.request.Request(url, data=body, headers={"User-Agent": "Mozilla/5.0"})
+            return urllib.request.urlopen(req, timeout=60).read()
         except Exception:  # noqa: BLE001
             if i == tries - 1:
                 raise
         time.sleep(5 * (i + 1))
+    raise AssertionError
+
+
+def get(url: str):
+    return json.loads(fetch(url))
 
 
 def num(x):
@@ -116,100 +120,86 @@ def is_ssf(code: str, names: dict) -> bool:
     return len(code) == 3 and (code in names or (code[2].isdigit() and code[:2] + "F" in names))
 
 
-def latest(names: dict) -> tuple[str, dict]:
-    rows = get(OPEN + "DailyMarketReportFut")
-    days = {r["Date"] for r in rows}
-    if len(days) != 1:
-        raise RuntimeError(f"期交所回應有 {len(days)} 個日期，不存檔")
-    d = datetime.strptime(days.pop(), "%Y%m%d").strftime("%Y-%m-%d")
-    acc: dict = defaultdict(lambda: defaultdict(dict))
-    for r in rows:
-        c, m = r["Contract"].strip(), r["ContractMonth(Week)"].strip()
+def table(rows, names: dict) -> dict:
+    """rows：(日期, 商品, 月份, 日盤?, 開, 高, 低, 收, 量, 結算價, 未平倉) → {日期: {商品: 近月次月}}，只留日盤已經公布完整的日子"""
+    acc: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
+    for d, c, m, day, o, h, l, cl, v, settle, oi in rows:
+        c, m = c.strip(), m.strip()
         if not (is_ssf(c, names) and MONTH.fullmatch(m)):
             continue
-        bar = ohlcv(r["Open"], r["High"], r["Low"], r["Last"], r["Volume"])
-        if r["TradingSession"] == "一般":
-            acc[c][m]["day"] = bar + [price(r["SettlementPrice"]), num(r["OpenInterest"]) or 0]
+        bar = ohlcv(o, h, l, cl, v)
+        if day:
+            acc[d][c][m]["day"] = bar + [price(settle), num(oi) or 0]
         else:
-            acc[c][m]["night"] = bar
-    fut = {c: v for c in acc if (v := pick(acc[c]))}
-    if len(fut) < MIN:
-        raise RuntimeError(f"只有 {len(fut)} 個商品，資料不完整，不存檔")
-    return d, fut
-
-
-def finmind(code: str, a: str, b: str, wait_until: float) -> dict:
-    """一個商品 a～b 的資料 → {日期: 近月次月}。額度用完就等，等到 wait_until 為止。"""
-    q = urllib.parse.urlencode({"dataset": "TaiwanFuturesDaily", "data_id": code, "start_date": a, "end_date": b})
-    while True:
-        try:
-            r = get(f"{FINMIND}?{q}")
-            if r.get("status") != 200:
-                raise RuntimeError(f"FinMind：{r.get('msg')}")
-            break
-        except urllib.error.HTTPError as e:
-            if e.code != 402 or time.time() + 60 > wait_until:
-                raise
-            time.sleep(60)
-    acc: dict = defaultdict(lambda: defaultdict(dict))
-    for x in r["data"]:
-        if not MONTH.fullmatch(x["contract_date"]):
-            continue
-        bar = ohlcv(x["open"], x["max"], x["min"], x["close"], x["volume"])
-        if x["trading_session"] == "position":
-            acc[x["date"]][x["contract_date"]]["day"] = bar + [price(x["settlement_price"]), num(x["open_interest"]) or 0]
+            acc[d][c][m]["night"] = bar
+    out = {}
+    for d in sorted(acc):
+        fut = {c: v for c in acc[d] if (v := pick(acc[d][c]))}
+        # 早上只有夜盤、剛收盤時可能還沒有結算價或未平倉 → 先不存，等下一次（結算日到期月沒有結算價，所以只要求過半）
+        n = sum(any(k["day"][5] for k in v.values()) for v in fut.values())
+        oi = sum(any(k["day"][6] for k in v.values()) for v in fut.values())
+        if len(fut) >= MIN and n >= len(fut) * .5 and oi >= len(fut) * .5:
+            out[d] = fut
         else:
-            acc[x["date"]][x["contract_date"]]["night"] = bar
-    return {d: v for d in acc if (v := pick(acc[d]))}
+            print(f"{d} 還沒公布完整（日盤 {len(fut)} 個商品、有結算價 {n}、有未平倉 {oi}），不存檔")
+    return out
 
 
-def fill(days: list[str], names: dict, limit_min: int = 100) -> None:
-    """用 FinMind 補缺的日子。全部商品都抓到才存檔，不留下只有一半的檔。"""
-    end = time.time() + limit_min * 60
-    codes = set(names)
-    for p in sorted(OUT.glob("*/*.json.gz"))[-30:]:      # 調整契約不在清單裡，從附近的日子找
-        codes |= set(json.loads(gzip.decompress(p.read_bytes()))["fut"])
-    acc: dict = defaultdict(dict)
-    for c in sorted(codes):
-        for d, v in finmind(c, days[0], days[-1], end).items():
-            acc[d][c] = v
-    for d in days:
-        if len(acc.get(d, {})) >= MIN:
-            save(d, acc[d]); print("補", d, len(acc[d]), "個商品")
-        else:
-            print("FinMind 還沒有", d)
+def site(a: str, b: str, names: dict) -> dict:
+    """期交所網站 a～b（最長一個月）全部商品"""
+    raw = fetch(SITE, {"down_type": "1", "commodity_id": "all", "queryStartDate": a.replace("-", "/"), "queryEndDate": b.replace("-", "/")})
+    rows = [r for r in csv.reader(io.StringIO(raw.decode("big5", errors="replace"))) if len(r) >= 12 and r[0][:1].isdigit()]
+    # 2017-05-15 前沒有夜盤，也沒有「交易時段」這欄的內容
+    return table(((r[0].strip().replace("/", "-"), r[1], r[2], len(r) < 18 or "盤後" not in r[17], *r[3:7], *r[9:12]) for r in rows), names)
+
+
+def openapi(names: dict) -> dict:
+    return table(((datetime.strptime(r["Date"], "%Y%m%d").strftime("%Y-%m-%d"), r["Contract"], r["ContractMonth(Week)"], r["TradingSession"] == "一般",
+                   r["Open"], r["High"], r["Low"], r["Last"], r["Volume"], r["SettlementPrice"], r["OpenInterest"])
+                  for r in get(OPEN + "DailyMarketReportFut")), names)
+
+
+def store(got: dict) -> None:
+    for d, fut in got.items():
+        print(d, len(fut), "個商品", "→ 已存檔" if save(d, fut) else "（已經有了，沒有變）")
 
 
 def daily() -> None:
-    names = update_names()
-    d, fut = latest(names)
-    print(d, len(fut), "個商品", "→ 已存檔" if save(d, fut) else "（已經有了，沒有變）")
-    # 交易日以個股日 K 的檔名為準；期交所只給最新一天，中間漏掉的用 FinMind 補
-    trade = sorted(p.name[:10] for y in (int(d[:4]) - 1, int(d[:4])) for p in (ROOT / "data" / "ohlcv" / str(y)).glob("*.json.gz"))
-    miss = [x for x in trade if x < d][-20:]
-    miss = [x for x in miss if not path(x).exists()]
-    if miss:
-        print("缺", miss, "→ 用 FinMind 補")
-        fill(miss, names)
+    try:
+        names = update_names()
+    except Exception as e:  # noqa: BLE001
+        print("標的清單抓取失敗，沿用舊的：", e); names = load_names()
+    today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+    # 交易日以個股日 K 的檔名為準：從最近 20 天裡最早缺的那天開始抓；都沒缺就從前一個交易日開始（順便看有沒有更正）
+    trade = sorted(p.name[:10] for y in (int(today[:4]) - 1, int(today[:4])) for p in (ROOT / "data" / "ohlcv" / str(y)).glob("*.json.gz"))
+    trade = [x for x in trade if x < today][-20:]
+    miss = [x for x in trade if not path(x).exists()]
+    a = min(miss + trade[-1:] + [today])
+    try:
+        got = {}
+        while a <= today:
+            b = min((date.fromisoformat(a) + timedelta(days=27)).isoformat(), today)
+            got.update(site(a, b, names))
+            a = (date.fromisoformat(b) + timedelta(days=1)).isoformat()
+        if not got:
+            raise RuntimeError("期交所網站沒有完整的資料")
+    except Exception as e:  # noqa: BLE001
+        print("期交所網站失敗，改用 OpenAPI：", e)
+        got = openapi(names)
+    store(got)
+    left = [x for x in miss if not path(x).exists()]
+    if left:
+        raise SystemExit(f"還缺 {left}")
 
 
-def backfill(tmp: str) -> None:
-    cache = Path(tmp); cache.mkdir(parents=True, exist_ok=True)
-    end = (datetime.now(timezone(timedelta(hours=8))) - timedelta(days=1)).strftime("%Y-%m-%d")
-    names = load_names()
-    adj = [r["code"] for r in get(f"{FINMIND}?dataset=TaiwanFutOptDailyInfo")["data"] if r["type"] == "TaiwanFuturesDaily"]
-    codes = sorted(set(names) | {c for c in adj if is_ssf(c, names)})
-    for c in codes:
-        f = cache / f"{c}.json"
-        if not f.exists():
-            f.write_text(json.dumps(finmind(c, FIRST, end, time.time() + 6 * 3600)))
-    days: dict = defaultdict(dict)
-    for c in codes:
-        for d, v in json.loads((cache / f"{c}.json").read_text()).items():
-            days[d][c] = v
-    n = sum(save(d, days[d]) for d in sorted(days))
-    print(f"{len(codes)} 個商品、{len(days)} 天，寫了 {n} 個檔")
+def rng(a: str, b: str) -> None:
+    names, d, end = load_names(), date.fromisoformat(a), date.fromisoformat(b)
+    while d <= end:
+        last = min((d.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1), end)
+        store(site(d.isoformat(), last.isoformat(), names))
+        d = last + timedelta(days=1)
+        time.sleep(2)
 
 
 if __name__ == "__main__":
-    {"daily": daily, "backfill": backfill}[sys.argv[1]](*sys.argv[2:])
+    {"daily": daily, "range": rng}[sys.argv[1]](*sys.argv[2:])
