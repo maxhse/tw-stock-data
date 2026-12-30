@@ -3,9 +3,10 @@
 
   python engine/market.py daily                 抓最近幾個交易日缺的資料，再彙整
   python engine/market.py backfill [分鐘數]      由新到舊回補，跑到時間上限就停（可重複執行、會接續）
+  python engine/market.py repair                全部歷史裡缺上櫃資料的日子補抓（只補缺的，不動其他欄位）
   python engine/market.py build                 只彙整
 
-原始資料（只增不改，每天一個小檔，避免 repo 膨脹）：
+原始資料（每天一個小檔；存檔後只補當時還沒公布的上櫃資料，其他不改）：
   data/market/day/YYYY/YYYY-MM-DD.json.gz   當日：上市＋上櫃個股收盤、官方漲跌家數、報酬指數、櫃買指數與市值、成交金額
   data/market/exright.csv                   上市＋上櫃除權息（除權息前收盤價、參考價）→ 還原因子
   data/market/pcratio.csv                   期交所 P/C ratio
@@ -153,6 +154,20 @@ def twse_day(d: date) -> dict | None:
     return out if out["close"] else None
 
 
+def tpex_highlight(d: date) -> dict:
+    """櫃買每日彙總：櫃買指數、市值、成交值、漲跌家數、漲跌停家數。約 15 點才公布，14:30 查會是空的 → {}"""
+    h = jget("tpex", "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight",
+             {"date": f"{d:%Y/%m/%d}", "response": "json"})
+    t = (h.get("tables") or [{}])[0]
+    if not t.get("data"):
+        return {}
+    f, r = t["fields"], t["data"][0]
+    g = lambda name: num(r[f.index(name)]) if name in f else None  # noqa: E731
+    return {"index": g("收市指數"), "mktcap": g("總市值(佰萬元)"), "value": g("本日總成交值(佰萬元)"),
+            "up": g("上漲家數"), "limit_up": g("漲停家數"), "down": g("下跌家數"),
+            "limit_down": g("跌停家數"), "flat": g("平盤家數")}
+
+
 def tpex_day(d: date) -> dict | None:
     j = jget("tpex", "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc",
              {"date": f"{d:%Y/%m/%d}", "type": "EW", "response": "json"})
@@ -165,15 +180,10 @@ def tpex_day(d: date) -> dict | None:
     etf = {str(r[ci]).strip(): num(r[cc]) for r in tables[0]["data"] if is_etf(str(r[ci]).strip())}
     if etf:
         out["etf_close"] = etf
-    h = jget("tpex", "https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight",
-             {"date": f"{d:%Y/%m/%d}", "response": "json"})
-    t = (h.get("tables") or [{}])[0]
-    if t.get("data"):
-        f, r = t["fields"], t["data"][0]
-        g = lambda name: num(r[f.index(name)]) if name in f else None  # noqa: E731
-        out.update({"index": g("收市指數"), "mktcap": g("總市值(佰萬元)"), "value": g("本日總成交值(佰萬元)"),
-                    "up": g("上漲家數"), "limit_up": g("漲停家數"), "down": g("下跌家數"),
-                    "limit_down": g("跌停家數"), "flat": g("平盤家數")})
+    try:
+        out.update(tpex_highlight(d))
+    except Exception as e:  # noqa: BLE001
+        print(d, "櫃買每日彙總失敗，下次由 fix_tpex 補", repr(e)[:120])
     return out
 
 
@@ -209,6 +219,27 @@ def get_day(d: date) -> bool:
     if tw is None:
         return False
     save_day(ds, {"date": ds, "twse": tw, "tpex": tp or {}})
+    return True
+
+
+def fix_tpex(d: date) -> bool:
+    """已存的檔缺上櫃資料就補（只補缺的那部分，上市不動）。14:30 那次存檔時櫃買每日彙總還沒公布，
+    不補的話漲跌家數、跌停家數會一直只有上市（2026-11-20～12-30 就是這樣）。回傳有沒有改檔。"""
+    ds = f"{d:%Y-%m-%d}"
+    rec = load_day(ds)
+    if rec is None:
+        return False
+    tp = rec.get("tpex") or {}
+    new = {}
+    if not tp.get("close"):
+        new = tpex_day(d) or {}
+    elif tp.get("up") is None or tp.get("index") is None:
+        new = tpex_highlight(d)
+    new = {k: v for k, v in new.items() if v is not None and tp.get(k) != v}
+    if not new:
+        return False
+    rec["tpex"] = {**tp, **new}
+    save_day(ds, rec)
     return True
 
 
@@ -341,6 +372,12 @@ def daily():
                 print(d, "OK" if ok else "無資料")
             except Exception as e:  # noqa: BLE001
                 print(d, "失敗", repr(e)[:200])
+        else:
+            try:
+                if fix_tpex(d):
+                    print(d, "補上櫃資料")
+            except Exception as e:  # noqa: BLE001
+                print(d, "補上櫃資料失敗", repr(e)[:200])
     ms = months_between(today - timedelta(days=35), today)
     for name, fn, field in (("turnover", fmtqik_month, "turnover"), ("tpex_index", tpex_index_month, "tpex_index")):
         try:
@@ -425,6 +462,16 @@ def backfill(minutes: float):
             print(d, "失敗", repr(e)[:200])
     left = sum(1 for d in trading_days(f"{first:%Y-%m-%d}") if f"{d:%Y-%m-%d}" < recent and not day_path(f"{d:%Y-%m-%d}").exists())
     print(f"本次回補 {n} 天，尚缺 {left} 天，用時 {(time.time() - t0) / 60:.0f} 分鐘")
+
+
+def repair():
+    """全部歷史檢查一次，缺上櫃資料的日子補抓（daily 只看最近 20 天）"""
+    for p in sorted(DAY.glob("*/*.json.gz")):
+        rec = load_day(p.name[:10])
+        tp = rec.get("tpex") or {}
+        if not tp.get("close") or tp.get("up") is None or tp.get("index") is None:
+            d = datetime.strptime(rec["date"], "%Y-%m-%d").date()
+            print(d, "補上櫃資料" if fix_tpex(d) else "櫃買也查無資料", flush=True)
 
 
 def fill_tr_gaps():
@@ -527,5 +574,7 @@ if __name__ == "__main__":
         daily(); build()
     elif cmd == "backfill":
         backfill(float(sys.argv[2]) if len(sys.argv) > 2 else 50)
+    elif cmd == "repair":
+        repair()
     else:
         build()

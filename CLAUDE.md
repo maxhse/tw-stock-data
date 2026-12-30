@@ -26,6 +26,7 @@
 
 ## 注意
 - 證交所偶爾會擋 GitHub Actions（例：12/1 14:03–17:03），程式要能重試、缺資料時不要產生錯的檔。
+- **存了檔不代表數字已經定案**：14:30 時櫃買每日彙總還沒公布，證交所法人晚上會更正。新增來源時要想清楚什麼時候重抓（2026-11-20～12-30 上櫃漲跌家數整段漏掉，就是存檔後不再補）。現在 `market.py` 會補缺的上櫃欄位、`insti.py` 會核對更正。`data/ohlcv` 的成交量仍是 14:30 的數字（2026-12-02 起，比官方全日量少），等 Max 決定口徑。
 - 新增資料檔時，確認用 sparse checkout 的 workflow（這裡的 `site.yml`、tw-terminal 的 `kline-daily.yml`、`screen.yml`）有把新路徑加進去。
 - push 前先 `git pull --rebase`。
 - 研究分支 `research/short-cover-history`（2026-12-14 建立）先保留，**待 Max 決定是否刪除**。

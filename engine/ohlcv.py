@@ -9,6 +9,7 @@
      "twse": {"2330": [開, 高, 低, 收, 成交股數, 成交金額(元), 成交筆數], ...},
      "tpex": {...}}
     沒有成交的欄位為 null。含普通股、特別股、ETF、DR；不含權證、牛熊證。
+  data/ohlcv/ref.csv      減資、變更面額、ETF 分割的恢復買賣參考價（engine/refprice.py，daily 會一起更新）
   data/ohlcv/names.json   代號 → 名稱（每日更新覆蓋；回補只補沒有的，保留下市股名稱）
 
 用法：
@@ -146,6 +147,12 @@ def daily():
         save(rec)
         update_names(names, overwrite=True)
         print(f"{ds} 日 K：上市 {len(rec['twse'])} 檔、上櫃 {len(rec['tpex'])} 檔")
+    if datetime.now(MK.TPE).hour < 15:      # 參考價在恢復買賣前就公告，一天查一次就夠
+        try:
+            import refprice
+            refprice.daily()
+        except Exception as e:  # noqa: BLE001
+            print("恢復買賣參考價失敗，明天會再查", repr(e)[:200])
 
 
 def backfill(minutes: float):
