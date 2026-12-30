@@ -37,6 +37,7 @@ import gzip
 import json
 import sys
 import time
+from bisect import bisect_left
 from collections import defaultdict
 from pathlib import Path
 
@@ -177,7 +178,11 @@ def load_market(root: Path):
     p = root / "data/ohlcv/ref.csv"           # 減資、變更面額、ETF 分割：官方恢復買賣參考價
     if p.exists():
         for r in csv.DictReader(open(p, encoding="utf-8")):
-            ex[r["date"]][r["code"]] = px[r["date"]][r["code"]] = float(r["ref"])
+            j, t = codes.get(r["code"]), bisect_left(dates, r["date"])
+            hit = np.flatnonzero(~np.isnan(C[t:, j])) if j is not None else []
+            if len(hit):                      # 恢復買賣當天沒成交 → 用在之後第一個有成交的日子
+                d = dates[t + hit[0]]
+                ex[d][r["code"]] = px[d][r["code"]] = float(r["ref"])
     # 基準指數日 K：加權＝data/public/twii.csv（開高低收）＋ turnover（成交金額）；櫃買＝data/market/tpex_ohlc.csv
     # ＋ 上櫃個股成交金額合計。沒有開高低收的日子退回只有收盤（day 檔、tpex_index*.csv）
     bench: dict[str, dict[str, list]] = {"taiex": {}, "tpex": {}}
