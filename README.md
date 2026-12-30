@@ -25,6 +25,7 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 | `data/market/tdcc/` | 集保股權分散（每週） | `engine/tdcc.py` | tdcc |
 | `data/public/` | 加權日線、匯率、費半、彙整後的市場表、融資維持率 | `engine/fetch_public.py`、`engine/market.py`、`engine/margin.py` | daily |
 | `data/daily/` | 三大法人、融資、外資期貨（籌碼儀錶板） | `chip/update.py` | daily |
+| `data/ssf/` | 個股期貨近月、次月日資料，2014 起（說明在 `data/ssf/README.md`） | `engine/ssf.py` | ssf |
 | `docs/chip/data/` | 法人籌碼 `dashboard.json`、大戶 `tdcc.json`（網站直接讀） | `chip/build.py`、`engine/tdcc_build.py` | daily / tdcc |
 | `data/status.json` | 各資料來源最後成功時間 | `chip/update.py` | daily |
 

@@ -1,0 +1,37 @@
+name: ssf
+# 個股期貨日資料（每個商品的近月、次月）→ data/ssf/，說明在 data/ssf/README.md。
+# 期交所 OpenAPI 只給最新一天，而且隔天早上約 06:40 才換成新的一天，所以接在美股更新（cron-job.org 週二到週六 07:30）後面跑；
+#   那次沒抓到就由當天 daily（平日 14:30 起）完成後補。已經有的日子不會重寫。中間漏掉的日子會自動用 FinMind 補（最近 20 個交易日）。
+# 只提交 data/ssf，不發通知，不影響水位、選股。
+on:
+  workflow_run:
+    workflows: ["us（美股觀察）", daily]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ssf
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "${{ github.ref_name }}"
+          sparse-checkout: |
+            engine
+            data/ssf
+            data/ohlcv
+      - run: python3 engine/ssf.py daily
+      - name: 提交
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add data/ssf
+          git diff --cached --quiet && exit 0
+          git commit -q -m "個股期 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+          for t in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 10; done
+          exit 1
