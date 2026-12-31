@@ -89,7 +89,8 @@ DAILY = [
     ("個股市值", lambda: newest("mcap")),
     ("個股融資", lambda: newest("market/margin")),
     ("注意股計算資料", lambda: newest("attention/day", lambda j: [n for k, n in ATT.items() if k not in j["has"]])),
-    ("注意股公告", lambda: last(max((DATA / "attention/notice").glob("*.csv")).relative_to(DATA))),
+    *((f"{n}注意股公告", lambda m=m: last(max((DATA / "attention/notice").glob("*.csv")).relative_to(DATA), lambda r: r["market"] == m))   # 2020 起兩個市場每個交易日都有公告
+      for m, n in (("twse", "上市"), ("tpex", "上櫃"))),
     ("融券借券餘額", lambda: newest("short/flows")),
     ("個股期貨", lambda: newest("ssf", lambda j: [] if j.get("fut") else ["報價"])),
     ("網站的產業指數", lambda: next(x for x in site("ind/summary.json")["items"] if x["id"] == "IB01")["last"]),
@@ -109,15 +110,17 @@ def trading_day(d, shut):
 
 
 def no_trade(d):
-    """颱風等臨時休市不在休市日表，直接問證交所那天有沒有交易。問不到就當成有交易（寧可多報）"""
+    """颱風等臨時休市不在休市日表，直接問證交所那天有沒有交易。證交所偶爾會擋，隔一下再問；三次都問不到就當成有交易（寧可多報）"""
     url = f"https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={d:%Y%m%d}&type=MS&response=json"
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
-            j = json.load(r)
-        return j.get("date") == f"{d:%Y%m%d}" and "沒有符合條件的資料" in j.get("stat", "")
-    except Exception as e:
-        print(f"證交所問不到 {d} 有沒有交易（{type(e).__name__}），當成有交易")
-        return False
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+                j = json.load(r)
+            return j.get("date") == f"{d:%Y%m%d}" and "沒有符合條件的資料" in j.get("stat", "")
+        except Exception as e:
+            print(f"證交所問不到 {d} 有沒有交易（{type(e).__name__}）")
+            time.sleep(15 * (i + 1))
+    return False
 
 
 def check(now, closed=no_trade):
