@@ -61,6 +61,12 @@ CHIP = {"flows": "個股買賣超", "taifex_tx": "期貨未平倉", "twse_insti"
 ATT = {"twse_dt": "上市當沖", "twse_pe": "上市本益比", "twse_mg": "上市融資券", "tpex_dt": "上櫃當沖", "tpex_pe": "上櫃本益比", "tpex_mg": "上櫃融資券"}   # 同 engine/attention.py PARTS
 
 
+def fee(m):
+    """當沖券差：一個月一個檔，裡面分市場、分日期；失敗時會留舊的"""
+    n = max(git("ls-tree", "--name-only", "HEAD", "data/short/fees/").decode().split())
+    return max(json.loads(gzip.decompress(git("show", f"HEAD:{n}")))[m], default="沒有")
+
+
 def site(path):
     for i in range(3):
         try:
@@ -94,6 +100,7 @@ DAILY = [
     *((f"{n}注意股公告", lambda m=m: last(max((DATA / "attention/notice").glob("*.csv")).relative_to(DATA), lambda r: r["market"] == m))   # 2020 起兩個市場每個交易日都有公告
       for m, n in (("twse", "上市"), ("tpex", "上櫃"))),
     ("融券借券餘額", lambda: newest("short/flows")),
+    *((f"{n}當沖券差", lambda m=m: fee(m)) for m, n in (("twse", "上市"), ("tpex", "上櫃"))),
     ("個股期貨", lambda: newest("ssf", lambda j: [] if j.get("fut") else ["報價"])),
     ("網站的產業指數", lambda: next(x for x in site("ind/summary.json")["items"] if x["id"] == "IB01")["last"]),
     ("網站的處置預測", lambda: site("attention.json")["asof"]),
