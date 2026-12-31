@@ -57,7 +57,7 @@ def newest(folder, lack=both):
     return "沒有" + note
 
 
-CHIP = {"taifex_tx": "期貨未平倉", "twse_insti": "上市法人", "tpex_insti": "上櫃法人", "twse_margin": "上市融資", "tpex_margin": "上櫃融資"}
+CHIP = {"flows": "個股買賣超", "taifex_tx": "期貨未平倉", "twse_insti": "上市法人", "tpex_insti": "上櫃法人", "twse_margin": "上市融資", "tpex_margin": "上櫃融資"}
 ATT = {"twse_dt": "上市當沖", "twse_pe": "上市本益比", "twse_mg": "上市融資券", "tpex_dt": "上櫃當沖", "tpex_pe": "上櫃本益比", "tpex_mg": "上櫃融資券"}   # 同 engine/attention.py PARTS
 
 
@@ -78,6 +78,8 @@ DAILY = [
     ("水位用的市場資料", lambda: last("public/market.csv", lambda r: r["tpex_close"])),
     ("櫃買指數", lambda: last("market/tpex_index.csv")),
     ("櫃買指數日 K", lambda: last("market/tpex_ohlc.csv")),
+    ("台積電收盤", lambda: last("public/tsmc.csv")),
+    ("美元匯率", lambda: last("public/fx.csv")),
     ("大盤成交金額", lambda: last("market/turnover.csv")),
     ("P/C ratio", lambda: last("market/pcratio.csv")),
     ("台指期", lambda: last("market/tx_raw.csv", lambda r: r["session"] == "day")),
@@ -142,10 +144,10 @@ def check(now, closed=no_trade):
     w = want.isoformat()
     out = [(name, g, w, not real(g) or g < w) for name, g in got]
 
-    # 美股：美國假日最多差一天。美股分頁早上 07:30 更新到前一天；費半等下午的 daily 才抓，早上查的時候要再往前一天
+    # 美股：美國假日最多差一天。美股分頁早上 07:30 更新到前一天；費半、那斯達克、美債等下午的 daily 才抓，早上查的時候要再往前一天
     yday = now.date() - timedelta(days=1)
     for name, to, fn in (
-        ("費半", yday if now.hour >= READY else yday - timedelta(days=1), lambda: last("public/sox.csv")),
+        *((n, yday if now.hour >= READY else yday - timedelta(days=1), lambda f=f: last(f"public/{f}.csv")) for n, f in (("費半", "sox"), ("那斯達克", "nasdaq"), ("美債十年", "us10y"))),
         ("美股分頁", yday, lambda: json.loads((DATA / "us/latest.json").read_text(encoding="utf-8"))["as_of"][:10]),
     ):
         g = read(fn)
