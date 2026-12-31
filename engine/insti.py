@@ -4,7 +4,10 @@
       櫃買 insti/dailyTrade（2017 以前有欄位名稱；2018 起欄位名稱重複，只能依官方固定順序取值）。
 櫃買這個查詢 2014-12-01 以前沒有資料（2026-12 實測），所以上櫃從 2014-12-01 開始。
 
-輸出（每天一檔、只增不改；K 線副圖用，水位模型不讀）：
+證交所傍晚公布後，晚上還會更正（2026-12-29 有 13 檔投信不同，瑞昱連買賣方向都相反），所以存檔後要再核對：
+  21 點以後的排程重抓當天；下午 3 點以前的排程重抓前 2 個交易日（抓前一晚更晚的更正）。有變才改檔。
+
+輸出（每天一檔；K 線副圖用，水位模型不讀）：
   data/insti/<年>/<日期>.json.gz
     {"date": "2026-12-02",
      "twse": {"2330": [外資, 投信, 自營商, 三大法人合計], ...},   單位：股（買賣超）
@@ -15,6 +18,7 @@
 用法：
   python engine/insti.py daily              補最近 20 天缺的日子（含今天）
   python engine/insti.py backfill 40        由新到舊回補 2014 起缺的日子，跑 40 分鐘為止
+  python engine/insti.py recheck 2026-12-02  從那天到今天，每天和官方現值核對，有更正就改檔
   python engine/insti.py test 2026-12-02 2017-06-01 2014-01-03   只抓、印出檢查結果，不存檔
 """
 from __future__ import annotations
@@ -123,9 +127,49 @@ def summary(rec: dict) -> str:
     return f"上市 {len(rec['twse'])} 檔、上櫃 {'—' if tp is None else len(tp)} 檔"
 
 
+def load(ds: str) -> dict | None:
+    if not path(ds).exists():
+        return None
+    with gzip.open(path(ds), "rt", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def recheck(d: date) -> int:
+    """重抓已存的一天，和官方現值不同就改檔；回傳改了幾檔股票"""
+    ds = f"{d:%Y-%m-%d}"
+    old, new = load(ds), fetch_day(d)
+    if old is None or new is None:                # 查無資料時保留原檔
+        return 0
+    n = 0
+    for ex in ("twse", "tpex"):
+        a, b = old.get(ex) or {}, new.get(ex) or {}
+        if len(b) < len(a) * 0.8:                 # 官方回應不完整：不拿來蓋掉原檔
+            print(ds, ex, f"只回 {len(b)} 檔（原本 {len(a)}），不更正")
+            return 0
+        diff = [c for c in sorted(a.keys() | b.keys()) if a.get(c) != b.get(c)]
+        n += len(diff)
+        for c in diff[:5]:
+            print(f"  {ds} {c} {a.get(c)} → {b.get(c)}")
+    if n:
+        save(new)
+    return n
+
+
+def recheck_days(now: datetime, days: list[date]) -> list[date]:
+    """這次要核對哪幾天。其他時段不核對：每改一次檔，tw-terminal 就多跑一次 K 線和選股"""
+    if now.hour >= 21:
+        return [d for d in days if d == now.date()]
+    if now.hour < 15:
+        return [d for d in days if d < now.date()][-2:]
+    return []
+
+
 def daily():
-    today = datetime.now(MK.TPE).date()
-    for d in MK.trading_days(f"{today - timedelta(days=20):%Y-%m-%d}"):
+    now = datetime.now(MK.TPE)
+    today = now.date()
+    days = MK.trading_days(f"{today - timedelta(days=20):%Y-%m-%d}")
+    todo = [d for d in recheck_days(now, days) if path(f"{d:%Y-%m-%d}").exists()]   # 這次才存的不用再核對
+    for d in days:
         ds = f"{d:%Y-%m-%d}"
         if path(ds).exists():
             continue
@@ -139,6 +183,12 @@ def daily():
             continue
         save(rec)
         print(ds, "法人：", summary(rec))
+    for d in todo:
+        try:
+            print(d, f"法人核對：更正 {recheck(d)} 檔")
+        except Exception as e:  # noqa: BLE001
+            print(d, "法人核對失敗，下次再核對", repr(e)[:200])
+            break                                 # 多半是被證交所擋，不要再查
 
 
 def backfill(minutes: float):
@@ -188,5 +238,8 @@ if __name__ == "__main__":
         daily()
     elif cmd == "backfill":
         backfill(float(sys.argv[2]) if len(sys.argv) > 2 else 40)
+    elif cmd == "recheck":
+        for d_ in MK.trading_days(sys.argv[2]):
+            print(d_, f"更正 {recheck(d_)} 檔", flush=True)
     elif cmd == "test":
         test(sys.argv[2:])

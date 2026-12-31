@@ -13,7 +13,8 @@
     的 ref_px：只調整配股、現增造成的股數變動，不加回現金股利）→ 這是「價格指數」，算法跟加權指數、櫃買指數一致，
     除息當天指數會跟著跌。exdiv.csv 沒有的除權息事件退回用交易所參考價（exright*.csv）。（12/9 Max 決定改不含息）
   - 指數_t ＝ 指數_{t-1} × Σ(權重 × 今天價格／參考價)。開、高、低、收各自這樣算（高低是近似：成分股不同時間到高低點）。
-  - 單日漲跌超過漲跌幅限制（2015-06-01 前 7%、之後 10%）且不是上市前 5 天 → 視為減資、分割等公司行動，當天報酬算 0。
+  - 減資、變更面額、分割恢復買賣那天：參考價用官方恢復買賣參考價（data/ohlcv/ref.csv，2026-12-31 起；之前當天報酬算 0）。
+  - 單日漲跌超過漲跌幅限制（2015-06-01 前 7%、之後 10%）、不是上市前 5 天、又查不到參考價 → 當天報酬算 0。
   - 當天沒成交 → 報酬 0。
   - 基期：有市值資料的第一天（2014-01-02）＝ 100。量＝成分股成交金額合計（百萬元）。
 
@@ -36,6 +37,7 @@ import gzip
 import json
 import sys
 import time
+from bisect import bisect_left
 from collections import defaultdict
 from pathlib import Path
 
@@ -173,6 +175,14 @@ def load_market(root: Path):
                 px[r["date"]][r["code"]] = float(r["ref_px"])
                 ex[r["date"]].setdefault(r["code"], float(r["ref"]))
                 n_px += 1
+    p = root / "data/ohlcv/ref.csv"           # 減資、變更面額、ETF 分割：官方恢復買賣參考價
+    if p.exists():
+        for r in csv.DictReader(open(p, encoding="utf-8")):
+            j, t = codes.get(r["code"]), bisect_left(dates, r["date"])
+            hit = np.flatnonzero(~np.isnan(C[t:, j])) if j is not None else []
+            if len(hit):                      # 恢復買賣當天沒成交 → 用在之後第一個有成交的日子
+                d = dates[t + hit[0]]
+                ex[d][r["code"]] = px[d][r["code"]] = float(r["ref"])
     # 基準指數日 K：加權＝data/public/twii.csv（開高低收）＋ turnover（成交金額）；櫃買＝data/market/tpex_ohlc.csv
     # ＋ 上櫃個股成交金額合計。沒有開高低收的日子退回只有收盤（day 檔、tpex_index*.csv）
     bench: dict[str, dict[str, list]] = {"taiex": {}, "tpex": {}}
