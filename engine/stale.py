@@ -30,7 +30,8 @@ def rows(f):
         return list(csv.DictReader(fh))
 
 
-def last(f, ok=lambda r: True):
+def last(f, ok=lambda r: all(v != "" for v in r.values())):
+    """最後一天。預設每一欄都要有值：來源只抓到一部分時，那一列會有空格（例：報酬指數沒抓到）"""
     return max((r["date"][:10] for r in rows(f) if ok(r)), default="沒有")
 
 
@@ -81,8 +82,8 @@ def site(path):
 
 # 每個交易日都會有新一天的資料。tw-terminal 的 verify skill（3-1）檢查同一批
 DAILY = [
-    ("加權指數", lambda: last("public/twii.csv", lambda r: r["close"])),
-    ("水位用的市場資料", lambda: last("public/market.csv", lambda r: r["tpex_close"])),
+    ("加權指數", lambda: last("public/twii.csv")),
+    ("水位用的市場資料", lambda: last("public/market.csv")),
     ("櫃買指數", lambda: last("market/tpex_index.csv")),
     ("櫃買指數日 K", lambda: last("market/tpex_ohlc.csv")),
     ("台積電收盤", lambda: last("public/tsmc.csv")),
