@@ -8,7 +8,7 @@
 
 指數算法（全部歷史每次重算，標籤改了下次執行就生效）：
   - 成分股：標籤本身＋所有下層標籤裡「核心」的個股；排除清單（預設台積電）不算；有起始日的從起始日開始算。
-  - 權重：前一個交易日的市值（data/mcap，發行股數×收盤）。
+  - 權重：前一個交易日的市值（data/mcap，發行股數×收盤）。停牌期間用停牌前的市值（換股時官方股數先變、價格還沒變）。
   - 報酬：今天價格 ÷ 參考價。參考價＝前一日收盤；除權息日用「不含息參考價」（data/market/exdiv.csv
     的 ref_px：只調整配股、現增造成的股數變動，不加回現金股利）→ 這是「價格指數」，算法跟加權指數、櫃買指數一致，
     除息當天指數會跟著跌。exdiv.csv 沒有的除權息事件退回用交易所參考價（exright*.csv）。（12/9 Max 決定改不含息）
@@ -158,6 +158,9 @@ def load_market(root: Path):
                 j = codes.get(c)
                 if j is not None and v[2]:
                     MC[t, j] = v[2]
+    # 停牌換股（變更面額、減資）期間，官方股數已經是新的、價格還是舊的，市值會差好幾倍 → 沒成交的日子沿用最後成交日的市值
+    held = pd.DataFrame(np.where(np.isnan(C), np.nan, MC)).ffill().to_numpy()
+    MC = np.where(np.isnan(C) & ~np.isnan(MC) & ~np.isnan(held), held, MC)
     # 除權息日碰到颱風假休市 → 順延到下一個交易日（最後一天之後的日子維持原樣，還用不到）
     on = lambda d: dates[bisect_left(dates, d)] if d <= dates[-1] else d      # noqa: E731
     ex = defaultdict(dict)
@@ -327,7 +330,7 @@ def main():
     def pct(c, k):
         return None if len(c) <= k else round((c[-1] / c[-1 - k] - 1) * 100, 2)
 
-    # 成分股表（產業頁右下）：最新權重、個股 1／5／20 日漲跌（同樣不含息）
+    # 成分股表（產業頁右下）：最新權重、個股 1／5／20 日漲跌（不含息；只有 1 日在除權息當天和參考價比）
     CUM = np.cumprod(R[3], axis=0)
     MCL = pd.DataFrame(MC).ffill().to_numpy()[-1]
     tl = len(dates) - 1
@@ -348,6 +351,9 @@ def main():
             w = (round(MCL[j] / tot * 100, 2) if core and j is not None and tot and not np.isnan(MCL[j])
                  and not np.isnan(C[max(0, tl - 20):, j]).all() else None)
             r = [stock_r(j, k) if j is not None else None for k in (1, 5, 20)]
+            ref = refs[0].get(dates[tl], {}).get(c)       # 除權息當天：個股漲跌幅和參考價比（全站一致，Max 2026-12-31）
+            if ref and j is not None and not np.isnan(C[tl, j]):
+                r[0] = round((float(C[tl, j]) / ref - 1) * 100, 2)
             rows.append([c, w, *r, pur if c not in exclude else "排除"])
         rows.sort(key=lambda x: (x[5] != "核心", -(x[1] or 0), x[0]))
         return rows
