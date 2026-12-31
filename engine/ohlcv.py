@@ -207,9 +207,19 @@ def save_block(p: Path, days: dict[str, dict[str, list[int]]]):
     p.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def is_full(d: date) -> bool:
+    """存檔的上市成交量是不是全日量：含零股後幾乎每檔都不是 1,000 股的倍數；下午只有一般交易時，全部都是整張"""
+    with gzip.open(path(f"{d:%Y-%m-%d}"), "rt", encoding="utf-8") as f:
+        v = [x[4] for x in json.load(f)["twse"].values() if x[4]]
+    return sum(x % 1000 != 0 for x in v) > len(v) / 2
+
+
 def update_day(d: date, blocks: dict):
-    """核對一天的上市成交量，並更新那天的鉅額交易"""
+    """核對一天的上市成交量，並更新那天的鉅額交易。block.csv 有那天＝全日量也核對過了，所以還不是全日量時先不寫，之後會再查"""
     print(d, f"上市日 K 核對：更正 {recheck(d)} 檔")
+    if not is_full(d):
+        print(d, "官方還沒有全日量，下次再核對")
+        return
     b = fetch_block(d)
     if b is not None:
         blocks[f"{d:%Y-%m-%d}"] = b
