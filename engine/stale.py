@@ -22,6 +22,8 @@ TPE = timezone(timedelta(hours=8))
 DATA = Path("data")
 READY = 22          # 當天幾點起全部都該有：最後一種（融資、市值、借券）平常 21:45 前後到齊，每天最後一次更新是 22:30
 WAIT = 180          # 秒
+LATER = ("網站的產業指數", "網站的處置預測", "個股期貨")   # 由 site、ssf 流程接在 daily 後面另外做，可能比 short 晚好（平常一分鐘）
+REF = "HEAD"        # 看哪一版的資料；等待時會重抓最新的
 SITE = "https://raw.githubusercontent.com/maxhse/tw-stock-data/site/"
 
 
@@ -47,10 +49,10 @@ def both(j):
 def newest(folder, lack=both):
     """資料夾裡最新而且完整的一天。每天的檔只抓到一部分也會先存，所以不能只看檔名；lack 回傳還缺哪些部分。
     只下載最新的一兩個檔（整個資料夾有一百多 MB）"""
-    names = [n for n in git("ls-tree", "-r", "--name-only", "HEAD", f"data/{folder}/").decode().split() if re.fullmatch(r"20\d\d-\d\d-\d\d\.json(\.gz)?", n.rsplit("/", 1)[-1])]
+    names = [n for n in git("ls-tree", "-r", "--name-only", REF, f"data/{folder}/").decode().split() if re.fullmatch(r"20\d\d-\d\d-\d\d\.json(\.gz)?", n.rsplit("/", 1)[-1])]
     note = ""
     for n in sorted(names, reverse=True)[:5]:
-        b = git("show", f"HEAD:{n}")
+        b = git("show", f"{REF}:{n}")
         miss = lack(json.loads(gzip.decompress(b) if n.endswith(".gz") else b))
         d = n.rsplit("/", 1)[-1][:10]
         if not miss:
@@ -65,8 +67,8 @@ ATT = {"twse_dt": "上市當沖", "twse_pe": "上市本益比", "twse_mg": "上�
 
 def fee(m):
     """當沖券差：一個月一個檔，裡面分市場、分日期；失敗時會留舊的"""
-    n = max(git("ls-tree", "--name-only", "HEAD", "data/short/fees/").decode().split())
-    return max(json.loads(gzip.decompress(git("show", f"HEAD:{n}")))[m], default="沒有")
+    n = max(git("ls-tree", "--name-only", REF, "data/short/fees/").decode().split())
+    return max(json.loads(gzip.decompress(git("show", f"{REF}:{n}")))[m], default="沒有")
 
 
 def site(path):
@@ -187,12 +189,14 @@ def main():
             print(f"這是 {t:%H:%M} 那一輪，不是當天最後一輪，不檢查")
             return 0
     want, out = check(now)
-    # 網站的兩個檔由 site 流程在 daily 後面另外算（平常一分鐘），可能比 short 晚好；只有它們沒到時等一下再看
-    for _ in range(8):
-        if not (bad := [x for x in out if x[3]]) or not all(x[0].startswith("網站的") for x in bad) or not os.environ.get("SHORT_AT"):
+    global REF
+    for _ in range(8):                              # 只有 LATER 這幾種沒到時，等一下重抓再看
+        if not (bad := [x for x in out if x[3]]) or not all(x[0] in LATER for x in bad) or not os.environ.get("SHORT_AT"):
             break
-        print("網站的檔還沒到，3 分鐘後再看", flush=True)
+        print(f"{'、'.join(x[0] for x in bad)}還沒到，3 分鐘後再看", flush=True)
         time.sleep(WAIT)
+        git("fetch", "-q", "--depth=1", "origin", "main")
+        REF = "FETCH_HEAD"
         want, out = check(now)
     bad = [x for x in out if x[3]]
     head = f"{len(bad)} 種資料停更：{'、'.join(x[0] for x in bad)}" if bad else f"{len(out)} 種資料都到最新（{want}）"
