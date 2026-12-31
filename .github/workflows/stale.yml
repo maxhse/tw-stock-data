@@ -1,0 +1,46 @@
+name: stale
+# 每天檢查資料有沒有停更（engine/stale.py）。流程綠燈不代表資料有更新，所以看每種資料的最後日期；沒到就亮紅燈，GitHub 會寄信。
+# 觸發：每天最後一輪更新（22:30 daily → short）完成後；另外早上用內建排程再查一次，整晚都沒跑時也查得到（內建排程常晚幾小時，早上查的是前一個交易日，晚到不影響）。
+# 只讀資料，不提交、不改 daily.yml。
+on:
+  workflow_run:
+    workflows: [short]
+    types: [completed]
+  schedule:
+    - cron: "40 23 * * *"   # 台北 07:40
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "故意亮紅燈，確認收得到通知信"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: stale
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45   # 網站的檔、個股期貨還在更新時最多等 24 分鐘
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /engine/stale.py
+            /data/public/
+            /data/market/*.csv
+            /data/market/closed.txt
+            /data/market/tdcc/
+            /data/attention/holidays.csv
+            /data/attention/notice/
+            /data/us/latest.json
+            /data/info/index.json
+      - run: python3 engine/stale.py
+        env:
+          SHORT_AT: ${{ github.event.workflow_run.created_at }}   # 其他觸發方式是空的，一律檢查
+      - if: inputs.test
+        run: echo "::error title=測試::這是測試通知，資料沒有問題"; exit 1
