@@ -169,10 +169,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--at", help="假裝現在是這個台北時間")
     now = datetime.fromisoformat(ap.parse_args().at).replace(tzinfo=TPE) if "--at" in sys.argv else datetime.now(TPE)
-    # 接在 short 後面的每一次都會叫起來，只有當天最後一輪（22 點後，跨過半夜也算）才檢查
-    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_run" and 6 <= now.hour < READY:
-        print(f"現在 {now:%H:%M}，資料還沒到齊，這次不檢查")
-        return 0
+    # 接在 short 後面的每一次都會叫起來，只有當天最後一輪（22:30 的 daily 之後）才檢查。
+    # 看 short 什麼時候開始，不看現在幾點：21:30 那輪的 short 最多會等 50 分鐘，可能 22 點多才結束
+    if at := os.environ.get("SHORT_AT"):
+        t = datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(TPE)
+        if 6 <= t.hour < READY:
+            print(f"這是 {t:%H:%M} 那一輪，不是當天最後一輪，不檢查")
+            return 0
     want, out = check(now)
     bad = [x for x in out if x[3]]
     head = f"{len(bad)} 種資料停更：{'、'.join(x[0] for x in bad)}" if bad else f"{len(out)} 種資料都到最新（{want}）"

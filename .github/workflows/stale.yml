@@ -40,5 +40,7 @@ jobs:
             /data/us/latest.json
             /data/info/index.json
       - run: python3 engine/stale.py
+        env:
+          SHORT_AT: ${{ github.event.workflow_run.created_at }}   # 其他觸發方式是空的，一律檢查
       - if: inputs.test
         run: echo "::error title=測試::這是測試通知，資料沒有問題"; exit 1
