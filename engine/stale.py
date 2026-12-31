@@ -21,6 +21,7 @@ from pathlib import Path
 TPE = timezone(timedelta(hours=8))
 DATA = Path("data")
 READY = 22          # 當天幾點起全部都該有：最後一種（融資、市值、借券）平常 21:45 前後到齊，每天最後一次更新是 22:30
+WAIT = 180          # 秒
 SITE = "https://raw.githubusercontent.com/maxhse/tw-stock-data/site/"
 
 
@@ -184,6 +185,13 @@ def main():
             print(f"這是 {t:%H:%M} 那一輪，不是當天最後一輪，不檢查")
             return 0
     want, out = check(now)
+    # 網站的兩個檔由 site 流程在 daily 後面另外算（平常一分鐘），可能比 short 晚好；只有它們沒到時等一下再看
+    for _ in range(8):
+        if not (bad := [x for x in out if x[3]]) or not all(x[0].startswith("網站的") for x in bad) or not os.environ.get("SHORT_AT"):
+            break
+        print("網站的檔還沒到，3 分鐘後再看", flush=True)
+        time.sleep(WAIT)
+        want, out = check(now)
     bad = [x for x in out if x[3]]
     head = f"{len(bad)} 種資料停更：{'、'.join(x[0] for x in bad)}" if bad else f"{len(out)} 種資料都到最新（{want}）"
     lines = [f"## {head}", "", f"檢查時間 {now:%Y-%m-%d %H:%M}", "", "| 資料 | 最後日期 | 應該有 | |", "|---|---|---|---|"]
