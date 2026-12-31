@@ -6,8 +6,10 @@
 """
 import argparse
 import csv
+import gzip
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -31,11 +33,32 @@ def last(f, ok=lambda r: True):
     return max((r["date"][:10] for r in rows(f) if ok(r)), default="沒有")
 
 
-def newest(folder):
-    """資料夾裡最新的一天。只列檔名，不下載內容（資料夾有一百多 MB）"""
-    out = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", f"data/{folder}/"], capture_output=True, text=True, check=True).stdout
-    names = [n.rsplit("/", 1)[-1][:10] for n in out.split()]
-    return max((n for n in names if n[:2] == "20" and n[4:5] == "-" and n[7:8] == "-"), default="沒有")
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, check=True).stdout
+
+
+def both(j):
+    """上市、上櫃都要有"""
+    return [n for k, n in (("twse", "上市"), ("tpex", "上櫃")) if not j.get(k)]
+
+
+def newest(folder, lack=both):
+    """資料夾裡最新而且完整的一天。每天的檔只抓到一部分也會先存，所以不能只看檔名；lack 回傳還缺哪些部分。
+    只下載最新的一兩個檔（整個資料夾有一百多 MB）"""
+    names = [n for n in git("ls-tree", "-r", "--name-only", "HEAD", f"data/{folder}/").decode().split() if re.fullmatch(r"20\d\d-\d\d-\d\d\.json(\.gz)?", n.rsplit("/", 1)[-1])]
+    note = ""
+    for n in sorted(names, reverse=True)[:5]:
+        b = git("show", f"HEAD:{n}")
+        miss = lack(json.loads(gzip.decompress(b) if n.endswith(".gz") else b))
+        d = n.rsplit("/", 1)[-1][:10]
+        if not miss:
+            return d + note
+        note = note or f"（{d[5:]} 缺{'、'.join(miss)}）"
+    return "沒有" + note
+
+
+CHIP = {"taifex_tx": "期貨未平倉", "twse_insti": "上市法人", "tpex_insti": "上櫃法人", "twse_margin": "上市融資", "tpex_margin": "上櫃融資"}
+ATT = {"twse_dt": "上市當沖", "twse_pe": "上市本益比", "twse_mg": "上市融資券", "tpex_dt": "上櫃當沖", "tpex_pe": "上櫃本益比", "tpex_mg": "上櫃融資券"}   # 同 engine/attention.py PARTS
 
 
 def site(path):
@@ -59,22 +82,24 @@ DAILY = [
     ("P/C ratio", lambda: last("market/pcratio.csv")),
     ("台指期", lambda: last("market/tx_raw.csv", lambda r: r["session"] == "day")),
     ("融資維持率", lambda: last("public/margin_ratio.csv")),
-    ("法人期權籌碼", lambda: newest("daily")),
+    ("法人期權籌碼", lambda: newest("daily", lambda j: [n for k, n in CHIP.items() if not j.get(k)])),
+    ("漲跌家數", lambda: newest("market/day", lambda j: [n for k, n in (("twse", "上市"), ("tpex", "上櫃")) if (j.get(k) or {}).get("up") is None])),
     ("個股日 K", lambda: newest("ohlcv")),
     ("個股法人", lambda: newest("insti")),
     ("個股市值", lambda: newest("mcap")),
     ("個股融資", lambda: newest("market/margin")),
-    ("注意股計算資料", lambda: newest("attention/day")),
+    ("注意股計算資料", lambda: newest("attention/day", lambda j: [n for k, n in ATT.items() if k not in j["has"]])),
     ("注意股公告", lambda: last(max((DATA / "attention/notice").glob("*.csv")).relative_to(DATA))),
     ("融券借券餘額", lambda: newest("short/flows")),
-    ("個股期貨", lambda: newest("ssf")),
+    ("個股期貨", lambda: newest("ssf", lambda j: [] if j.get("fut") else ["報價"])),
     ("網站的產業指數", lambda: next(x for x in site("ind/summary.json")["items"] if x["id"] == "IB01")["last"]),
     ("網站的處置預測", lambda: site("attention.json")["asof"]),
 ]
 
 
 def off():
-    return {r["date"] for r in rows("attention/holidays.csv")} | set((DATA / "market/closed.txt").read_text().split())
+    # 休市日表有些列是「開始交易日」「最後交易日」的說明，那天有開盤
+    return {r["date"] for r in rows("attention/holidays.csv") if "開始交易" not in r["name"] and "最後交易" not in r["name"]} | set((DATA / "market/closed.txt").read_text().split())
 
 
 def trading_day(d, shut):
