@@ -158,13 +158,15 @@ def load_market(root: Path):
                 j = codes.get(c)
                 if j is not None and v[2]:
                     MC[t, j] = v[2]
+    # 除權息日碰到颱風假休市 → 順延到下一個交易日（最後一天之後的日子維持原樣，還用不到）
+    on = lambda d: dates[bisect_left(dates, d)] if d <= dates[-1] else d      # noqa: E731
     ex = defaultdict(dict)
     for name in ("exright_hist.csv", "exright.csv"):
         p = root / "data/market" / name
         if p.exists():
             for r in csv.DictReader(open(p, encoding="utf-8")):
                 if r["ref"]:
-                    ex[r["date"]][r["code"]] = float(r["ref"])
+                    ex[on(r["date"])][r["code"]] = float(r["ref"])
     n_ex = sum(len(x) for x in ex.values())
     p = root / "data/market/exdiv.csv"        # 不含息參考價（沒有的退回交易所參考價）
     px = defaultdict(dict, {d: dict(m) for d, m in ex.items()})
@@ -172,8 +174,8 @@ def load_market(root: Path):
     if p.exists():
         for r in csv.DictReader(open(p, encoding="utf-8")):
             if r.get("ref_px"):
-                px[r["date"]][r["code"]] = float(r["ref_px"])
-                ex[r["date"]].setdefault(r["code"], float(r["ref"]))
+                px[on(r["date"])][r["code"]] = float(r["ref_px"])
+                ex[on(r["date"])].setdefault(r["code"], float(r["ref"]))
                 n_px += 1
     p = root / "data/ohlcv/ref.csv"           # 減資、變更面額、ETF 分割：官方恢復買賣參考價
     if p.exists():

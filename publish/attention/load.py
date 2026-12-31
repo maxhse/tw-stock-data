@@ -6,6 +6,7 @@ import glob
 import gzip
 import json
 import re
+from bisect import bisect_left
 from pathlib import Path
 
 import numpy as np
@@ -76,8 +77,9 @@ def load(root: Path, start: str, end: str = "9999") -> dict[str, Market]:
         M.close = close.ffill()
         ref = M.close.shift(1)
         for (d, c), v in ref_ex.items():
-            if d in ref.index and c in ref.columns:
-                ref.at[d, c] = v
+            k = bisect_left(days, d)               # 除權息日碰到颱風假休市 → 順延到下一個交易日
+            if k < len(days) and c in ref.columns:
+                ref.iat[k, ref.columns.get_loc(c)] = v
         M.ref = ref
         sh = pd.DataFrame.from_dict({d: {c: v[0] for c, v in gz(p)[m].items()} for d, p in mc.items()}, orient="index")
         M.shares = sh.reindex(index=days, columns=cols).astype(float).ffill().bfill(limit=5)
