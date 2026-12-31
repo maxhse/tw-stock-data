@@ -146,7 +146,8 @@ def check(now, closed=no_trade):
     want = trading_day(now.date() if now.hour >= READY else now.date() - timedelta(days=1), shut)
     got = [(name, read(fn)) for name, fn in DAILY]
     real = lambda g: g[:2] == "20"
-    while any(real(g) and g < want.isoformat() for _, g in got) and not any(g >= want.isoformat() for _, g in got if real(g)) and closed(want):
+    # 有任何一種沒到就問：Yahoo 在颱風休市日也可能給一列加權指數，不能因為它有當天就不問
+    while any(real(g) and g < want.isoformat() for _, g in got) and closed(want):
         print(f"{want} 證交所沒有交易（臨時休市），改看前一個交易日")
         shut.add(want.isoformat())
         want = trading_day(want - timedelta(days=1), shut)
