@@ -1,20 +1,44 @@
 {
-  "generated": "2027-01-01T06:05+08:00",
+  "generated": "2027-01-01T10:59+08:00",
   "sources": {
     "reuters.com": {
       "error": null,
       "items": [
         {
-          "time": "2027-01-01T05:13+08:00",
+          "time": "2027-01-01T08:46+08:00",
+          "title": "US stocks stumble to end 2026, down for fourth straight day"
+        },
+        {
+          "time": "2027-01-01T08:31+08:00",
+          "title": "US raises tariff on Canadian autos, intensifying trade war"
+        },
+        {
+          "time": "2027-01-01T07:47+08:00",
+          "title": "S&P 500 advances for 2026 despite losses in final four months"
+        },
+        {
+          "time": "2027-01-01T07:26+08:00",
           "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes"
         },
         {
-          "time": "2027-01-01T05:01+08:00",
-          "title": "US stocks stumble to end 2026, down for fourth straight day"
+          "time": "2027-01-01T05:55+08:00",
+          "title": "Wall St Week Ahead Jobs data could provide early 2027 jolt for US stocks"
+        },
+        {
+          "time": "2027-01-01T05:34+08:00",
+          "title": "US judge rejects Trump administration bid to block Minnesota climate lawsuit"
+        },
+        {
+          "time": "2027-01-01T04:21+08:00",
+          "title": "Oil top gainer among commodities in 2026, precious metals take a beating"
         },
         {
           "time": "2027-01-01T04:10+08:00",
           "title": "EXCLUSIVE: China reliant on foreign chipmaking gear as US curbs loom, records show"
+        },
+        {
+          "time": "2027-01-01T04:06+08:00",
+          "title": "Fed injects $20.5 billion in repo facility ahead of year-end"
         },
         {
           "time": "2027-01-01T04:03+08:00",
@@ -49,20 +73,16 @@
           "title": "Dollar may wrong-foot bears again in 2027, investors say"
         },
         {
-          "time": "2027-01-01T00:41+08:00",
-          "title": "Oil top gainer among commodities in 2026, precious metals take a beating"
-        },
-        {
           "time": "2026-12-31T23:52+08:00",
           "title": "Copper miners rise as Trump announces tariffs on refined copper imports"
         },
         {
-          "time": "2026-12-31T21:46+08:00",
-          "title": "London's FTSE 100 ends 2026 over 10% up, setting longest win streak in 37 years"
+          "time": "2026-12-31T22:13+08:00",
+          "title": "European shares end 2026 with fourth straight annual gain"
         },
         {
-          "time": "2026-12-31T20:55+08:00",
-          "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%"
+          "time": "2026-12-31T21:46+08:00",
+          "title": "London's FTSE 100 ends 2026 over 10% up, setting longest win streak in 37 years"
         },
         {
           "time": "2026-12-31T20:23+08:00",
@@ -79,10 +99,6 @@
         {
           "time": "2026-12-31T19:13+08:00",
           "title": "Trump signs legislation to ban Chinese cars through at least 2042"
-        },
-        {
-          "time": "2026-12-31T19:02+08:00",
-          "title": "Wall St Week Ahead Jobs data could provide early 2027 jolt for US stocks"
         },
         {
           "time": "2026-12-31T18:56+08:00",
@@ -129,40 +145,24 @@
           "title": "US airlines urge Trump not to impose 10% tariffs on imports of Brazilian airplanes"
         },
         {
-          "time": "2026-12-31T08:20+08:00",
-          "title": "Australian shares set for smallest annual gain since 2014 as inflation, rate hikes bite"
+          "time": "2026-12-31T08:05+08:00",
+          "title": "Houthis say they attacked four Saudi sites after tanker struck at Aramco refinery"
         },
         {
           "time": "2026-12-31T08:03+08:00",
           "title": "Stocks drop as AI uncertainty mounts"
         },
         {
+          "time": "2026-12-31T06:04+08:00",
+          "title": "World shares stay down after hawkish Fed minutes, oil drops"
+        },
+        {
           "time": "2026-12-31T04:50+08:00",
           "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern"
         },
         {
-          "time": "2026-12-31T04:37+08:00",
-          "title": "Fed minutes point to greater reliance on repo operations for money market pressure"
-        },
-        {
-          "time": "2026-12-31T04:03+08:00",
-          "title": "Gold wallows at five-week low on Fed's hawkish tilt, dollar strength"
-        },
-        {
-          "time": "2026-12-31T04:02+08:00",
+          "time": "2026-12-31T04:47+08:00",
           "title": "Dollar holds gains after Fed meeting minutes"
-        },
-        {
-          "time": "2026-12-31T03:49+08:00",
-          "title": "Oil down 3% as US inventories rise, prices still up sharply for year"
-        },
-        {
-          "time": "2026-12-31T01:42+08:00",
-          "title": "European shares poised for strongest monthly gain since April; Fed minutes in focus"
-        },
-        {
-          "time": "2026-12-31T01:32+08:00",
-          "title": "FTSE 100 muted as consumer gains offset broader market caution in thin trading"
         }
       ]
     },
@@ -170,8 +170,20 @@
       "error": null,
       "items": [
         {
-          "time": "2027-01-01T03:59+08:00",
-          "title": "New Year’s celebrations around the world, in pictures"
+          "time": "2027-01-01T07:00+08:00",
+          "title": "On New Year’s Eve, Chief Justice John Roberts praises a president who held his tongue"
+        },
+        {
+          "time": "2027-01-01T06:30+08:00",
+          "title": "Wall Street just had its worst year since 2022. But there were plenty of market winners in 2026"
+        },
+        {
+          "time": "2027-01-01T06:08+08:00",
+          "title": "Trump hits Canada with 35% auto tariffs. Americans are set to pay the price"
+        },
+        {
+          "time": "2027-01-01T05:43+08:00",
+          "title": "EPA administrator picks up a second job: acting US ambassador to the UN"
         },
         {
           "time": "2027-01-01T03:21+08:00",
@@ -180,6 +192,14 @@
         {
           "time": "2027-01-01T02:44+08:00",
           "title": "Falcons release James Pearce Jr. following troubled 2-year stint with team"
+        },
+        {
+          "time": "2027-01-01T01:43+08:00",
+          "title": "Edinburgh celebrates Hogmanay"
+        },
+        {
+          "time": "2027-01-01T00:50+08:00",
+          "title": "New Year’s Eve mocktail magic"
         },
         {
           "time": "2026-12-31T23:38+08:00",
@@ -198,24 +218,12 @@
           "title": "Inside college football’s out-of-control buyout culture and how it could come back to earth"
         },
         {
-          "time": "2026-12-31T21:00+08:00",
-          "title": "What I learned from the world’s healthiest people. (It’s not what you think)"
-        },
-        {
-          "time": "2026-12-31T20:41+08:00",
-          "title": "Man shoots dead 9-year-old Roma girl in Hungary, shocking nation"
-        },
-        {
           "time": "2026-12-31T19:01+08:00",
           "title": "The worst-behaved travelers of 2026"
         },
         {
           "time": "2026-12-31T18:06+08:00",
           "title": "The ‘fragile Jenga tower’ keeping oil prices below $100 a barrel"
-        },
-        {
-          "time": "2026-12-31T17:21+08:00",
-          "title": "Around 60 feared dead in avalanche in Indian Kashmir amid worst snowfall in decades"
         },
         {
           "time": "2026-12-31T17:00+08:00",
@@ -240,14 +248,6 @@
         {
           "time": "2026-12-31T09:34+08:00",
           "title": "Iran threatens ‘painful’ Middle East war as Trump mulls new strikes"
-        },
-        {
-          "time": "2026-12-31T08:41+08:00",
-          "title": "CIA found Cuban drones could not reach US as Trump claims a ‘direct threat’"
-        },
-        {
-          "time": "2026-12-31T08:40+08:00",
-          "title": "AI advances could weaken internet encryption, US agencies warn"
         }
       ]
     },
@@ -255,28 +255,76 @@
       "error": null,
       "items": [
         {
+          "time": "2027-01-01T09:20+08:00",
+          "title": "2027年用穩定幣買台股ETF夯？RWA引爆熱蒐！專家曝：留意換匯與贖回眉角多"
+        },
+        {
+          "time": "2027-01-01T09:01+08:00",
+          "title": "美股收盤AI概念股普跌，Anthropic跌5.65%"
+        },
+        {
+          "time": "2027-01-01T08:10+08:00",
+          "title": "台股2026封關寫六大紀錄 量價齊締新猷、外資提款創高、市值衝127兆元"
+        },
+        {
+          "time": "2027-01-01T08:05+08:00",
+          "title": "美股收盤三大股指集體下跌，半導體存儲與光通信股下行，Anthropic跌超5%"
+        },
+        {
+          "time": "2027-01-01T08:05+08:00",
+          "title": "美股年度收官：三大股指連漲四年，費半指數全年累升約32%，英偉達全年累跌27.6%"
+        },
+        {
+          "time": "2027-01-01T08:00+08:00",
+          "title": "美股重點新聞摘要2027年1月1日"
+        },
+        {
+          "time": "2027-01-01T06:12+08:00",
+          "title": "〈美股盤後〉三大指數連四黑封關！標普寫85年罕見紀錄 美光慘吞九連跌"
+        },
+        {
           "time": "2027-01-01T05:40+08:00",
           "title": "美軍即將再轟伊朗？川普親回「尚未決定」"
+        },
+        {
+          "time": "2027-01-01T05:37+08:00",
+          "title": "台股2026年漲幅超過三成 電信科技股與晶圓代工成焦點"
         },
         {
           "time": "2027-01-01T05:31+08:00",
           "title": "中國車連赴美設廠都不行！賓士、Volvo為何逃過一劫？看懂川普最新禁令5大重點"
         },
         {
-          "time": "2027-01-01T02:03+08:00",
-          "title": "美股科技股遭重創，全球市場面臨不確定性與新挑戰"
+          "time": "2027-01-01T04:51+08:00",
+          "title": "iPhone快更新！駭客盯上3.5億支舊版iOS 不用點連結也可能中招"
+        },
+        {
+          "time": "2027-01-01T04:40+08:00",
+          "title": "AI需求激增推動台股飆升，半導體與被動元件成市場焦點"
+        },
+        {
+          "time": "2027-01-01T02:08+08:00",
+          "title": "川普封殺中國車15年！全球車廠誰是贏家、誰是輸家？一次看"
+        },
+        {
+          "time": "2027-01-01T01:59+08:00",
+          "title": "台股2026年漲34.1%，聯電領漲但面臨挑戰，經濟前景樂觀"
+        },
+        {
+          "time": "2027-01-01T01:54+08:00",
+          "title": "台股電子與金融股表現強勁 AI需求推動被動元件狂飆，市場展望樂觀"
+        },
+        {
+          "time": "2027-01-01T01:03+08:00",
+          "title": "美股科技股壓力加劇，亞馬遜AI前景受疑，全球市場風險攀升"
+        },
+        {
+          "time": "2027-01-01T00:55+08:00",
+          "title": "美股開盤加密概念股普漲，Neocloud及存儲股多數上漲，BNC漲超8%"
         },
         {
           "time": "2027-01-01T00:35+08:00",
           "title": "不准再拿人命下注！川普簽署《死亡賭注法》 預測市場禁押戰爭、暗殺"
-        },
-        {
-          "time": "2027-01-01T00:27+08:00",
-          "title": "台股動態：日月光股價飆升104%，台積電市值增15.6兆元，京元電重挫31%"
-        },
-        {
-          "time": "2027-01-01T00:06+08:00",
-          "title": "美股開盤加密概念股普漲，Neocloud及存儲股多數上漲，BNC漲超8%"
         },
         {
           "time": "2026-12-31T23:30+08:00",
@@ -303,20 +351,52 @@
           "title": "美股盤前要聞一覽：納指期貨跌近0.8%，國際油價漲超5%，加密概念股逆勢走強"
         },
         {
+          "time": "2026-12-31T21:18+08:00",
+          "title": "美股面臨晶片股崩盤與地緣政治挑戰，斯里蘭卡無人駕駛計程車啟航"
+        },
+        {
+          "time": "2026-12-31T21:00+08:00",
+          "title": "美股盤前要聞一覽：標普500指數恐以連跌4天收官，馬斯克證實SpaceX已使用超120萬顆英偉達GPU"
+        },
+        {
+          "time": "2026-12-31T20:58+08:00",
+          "title": "多隻美股下跌，CRML下跌11%、IREN下跌10%"
+        },
+        {
+          "time": "2026-12-31T20:51+08:00",
+          "title": "頭條新聞"
+        },
+        {
           "time": "2026-12-31T20:49+08:00",
           "title": "台股封關日外資大舉調節金融股 由買轉賣台積電3617張"
+        },
+        {
+          "time": "2026-12-31T20:36+08:00",
+          "title": "台股2026年封關日表現強勁，AI驅動多族群大漲，投資信心持續增強"
         },
         {
           "time": "2026-12-31T20:00+08:00",
           "title": "分析：美國股指期貨小幅走低，明年美股恐面臨更複雜的投資環境"
         },
         {
-          "time": "2026-12-31T18:48+08:00",
-          "title": "新光銀董座賴進淵感性道別：獲利創高畫句點 合併不是終點、是璀璨職涯新起點"
+          "time": "2026-12-31T18:14+08:00",
+          "title": "〈2026封關〉台股2026年劇烈波動 電信三雄成資金避風港今年同創歷史新天價"
         },
         {
-          "time": "2026-12-31T18:14+08:00",
+          "time": "2026-12-31T18:05+08:00",
           "title": "美股盤前三大指數攜AI股小幅走低，加密股逆勢上漲，MSTR漲超7%"
+        },
+        {
+          "time": "2026-12-31T18:05+08:00",
+          "title": "長江存儲科創板IPO因財報更新中止審核"
+        },
+        {
+          "time": "2026-12-31T18:05+08:00",
+          "title": "美股上市公司ZeroStack持有9.26億枚M代幣，流動性低至34年賣不完，市值僅佔帳面價值零頭"
+        },
+        {
+          "time": "2026-12-31T17:58+08:00",
+          "title": "Tom Lee年末預測看漲美股：標普500或達8900點，AI科技板塊將貢獻76%盈利增量"
         },
         {
           "time": "2026-12-31T17:56+08:00",
@@ -327,92 +407,12 @@
           "title": "〈2026封關〉〈台幣〉央行封關日放手貶破33元心理關卡 全年貶逾5%"
         },
         {
-          "time": "2026-12-31T17:46+08:00",
-          "title": "〈2026封關〉台股2026年劇烈波動 電信三雄成資金避風港今年同創歷史新天價"
-        },
-        {
           "time": "2026-12-31T17:40+08:00",
           "title": "〈2026封關〉AI伺服器撐腰PC產業 華碩年漲46.2% 微星、宏碁年線雙雙翻紅"
         },
         {
-          "time": "2026-12-31T17:30+08:00",
-          "title": "Tom Lee年末預測看漲美股：標普500或達8900點，AI科技板塊將貢獻76%盈利增量"
-        },
-        {
-          "time": "2026-12-31T16:13+08:00",
-          "title": "東洋背信案纏訟11年更一審林榮錦獲判無罪 東洋請求檢方依法上訴"
-        },
-        {
-          "time": "2026-12-31T16:01+08:00",
+          "time": "2026-12-31T16:26+08:00",
           "title": "〈2026封關〉台股總市值年增33兆元 平均每位股民帳面大賺223萬元"
-        },
-        {
-          "time": "2026-12-31T15:10+08:00",
-          "title": "2026年全球股市震盪收官 AI熱潮面臨資金考驗 台股狂飆逾33%冠全球"
-        },
-        {
-          "time": "2026-12-31T15:00+08:00",
-          "title": "BiyaPay美股觀察｜Google AI安全事件引關注，CrowdStrike等網路安全股集體走強"
-        },
-        {
-          "time": "2026-12-31T14:59+08:00",
-          "title": "台股2026封關收黑 外資續砍214億、投信翻空 三大法人賣超214.15億元"
-        },
-        {
-          "time": "2026-12-31T14:57+08:00",
-          "title": "Fed鷹聲繚繞！台股元旦後恐變盤？近10年統計揭曉答案！"
-        },
-        {
-          "time": "2026-12-31T14:51+08:00",
-          "title": "2027~2030台股資安產業深度分析"
-        },
-        {
-          "time": "2026-12-31T14:51+08:00",
-          "title": "〈台股盤後〉台股2026封關不給力 下跌240點收38835點、全年仍飆漲近萬點"
-        },
-        {
-          "time": "2026-12-31T14:51+08:00",
-          "title": "《價值型投資 最新產業研究報告》環球晶 (6488-TW) 十二吋矽晶圓漲幅最大 新長約一月起生效"
-        },
-        {
-          "time": "2026-12-31T13:52+08:00",
-          "title": "華爾街12家機構2027年標普預測一次看！德銀喊9000點、美銀最保守"
-        },
-        {
-          "time": "2026-12-31T13:22+08:00",
-          "title": "台股ETF表現疲弱，長榮獲利強勁，科技業面臨挑戰與機遇的雙重考驗"
-        },
-        {
-          "time": "2026-12-31T12:44+08:00",
-          "title": "AI配置模型越偏向美股該減碼？ 鉅亨買基金攜手陽明交大揭股債配置新思維"
-        },
-        {
-          "time": "2026-12-31T12:35+08:00",
-          "title": "美股前景分歧：AI驅動非美股超越，美國經濟風險加劇"
-        },
-        {
-          "time": "2026-12-31T12:30+08:00",
-          "title": "桑德斯邀六大AI執行長赴參議院作證 罵他們一邊開發AI一邊準備末日"
-        },
-        {
-          "time": "2026-12-31T12:20+08:00",
-          "title": "「我知道這很黑暗」！微軟AI執行長發長文 2027年15大預言說了什麼？"
-        },
-        {
-          "time": "2026-12-31T12:00+08:00",
-          "title": "俄羅斯加密變天：Sberbank開放交易，央行盯USDT，非法挖礦追刑"
-        },
-        {
-          "time": "2026-12-31T11:50+08:00",
-          "title": "美光慘吞八連跌！創逾11年最長連跌紀錄 股價跌破700美元"
-        },
-        {
-          "time": "2026-12-31T11:49+08:00",
-          "title": "頭條新聞"
-        },
-        {
-          "time": "2026-12-31T11:00+08:00",
-          "title": "事件觀察 | 邁威爾科技、谷歌、甲骨文美股盤後走低"
         }
       ]
     },
@@ -420,8 +420,20 @@
       "error": null,
       "items": [
         {
-          "time": "2027-01-01T06:01+08:00",
-          "title": "美股封關日收黑　標普500全年漲幅收斂至6%"
+          "time": "2027-01-01T10:10+08:00",
+          "title": "永豐投顧：台股有望挑戰年線反壓區 指數區間預估37,000點至41,000點"
+        },
+        {
+          "time": "2027-01-01T08:21+08:00",
+          "title": "美股2026漲幅不如歐股 AI熱潮與地緣風險成市場焦點 | 美股動態 | 國際"
+        },
+        {
+          "time": "2027-01-01T07:13+08:00",
+          "title": "美股收盤／三大指數連四黑 寫逾十年最慘封關日 美伊戰火恐再起添通膨疑慮"
+        },
+        {
+          "time": "2027-01-01T06:00+08:00",
+          "title": "美股封關日收黑 標普500全年漲幅收斂至6%"
         },
         {
           "time": "2027-01-01T03:49+08:00",
@@ -436,20 +448,12 @@
           "title": "微軟示警AI恐失控 網攻擴大"
         },
         {
-          "time": "2027-01-01T03:20+08:00",
-          "title": "台灣環保節能教父 台達電鄭崇華辭世"
-        },
-        {
           "time": "2027-01-01T03:17+08:00",
           "title": "台達電世代交替 鄭崇華寫下接班教科書"
         },
         {
           "time": "2027-01-01T03:17+08:00",
           "title": "台達電鄭崇華重砲預言 封存核四Stupid"
-        },
-        {
-          "time": "2027-01-01T03:13+08:00",
-          "title": "台達電鄭崇華愛地球...催動永續轉型"
         },
         {
           "time": "2027-01-01T03:03+08:00",
@@ -476,8 +480,12 @@
           "title": "謝金河：台股正在淬礪底部 4萬點以下布局潛力股"
         },
         {
-          "time": "2026-12-31T23:30+08:00",
-          "title": "美國晶片出口管制恐重塑全球供應鏈！台股震盪 資安、機器人題材受關注"
+          "time": "2026-12-31T22:59+08:00",
+          "title": "2027年台股先蹲後跳？專家揭3大觀察指標、3種劇本 第1季恐迎最大壓力 | 個人理財 | 理財"
+        },
+        {
+          "time": "2026-12-31T22:12+08:00",
+          "title": "威力彩第115105期　頭獎槓龜"
         },
         {
           "time": "2026-12-31T21:43+08:00",
@@ -492,16 +500,16 @@
           "title": "台股封關全年大漲34% 金管會2027年推3項新制 | 產業熱點 | 產業"
         },
         {
-          "time": "2026-12-31T18:46+08:00",
-          "title": "AI 橫空出世 數位消費版圖出現變化？ | 產業熱點 | 產業"
-        },
-        {
-          "time": "2026-12-31T18:43+08:00",
-          "title": "2027年將上路的台股精進方案 證期局指出有兩大措施"
+          "time": "2026-12-31T18:47+08:00",
+          "title": "2027年將上路的台股精進方案 證期局指出有兩大措施 | 市場焦點 | 證券"
         },
         {
           "time": "2026-12-31T18:07+08:00",
           "title": "台股2026年前30大飆股不只AI　生技資安擺尾出線"
+        },
+        {
+          "time": "2026-12-31T18:00+08:00",
+          "title": "6檔台股 ETF 換股壓軸登場 鴻海、聯電、中華資安等入列"
         },
         {
           "time": "2026-12-31T17:42+08:00",
@@ -544,6 +552,10 @@
           "title": "台股封關未能收復四萬點！三大法人賣超214億元 唯獨自營商逆勢買"
         },
         {
+          "time": "2026-12-31T15:09+08:00",
+          "title": "央行364天期定存單標售 利率回升至1.596% 仍低於市場預期 | 金融脈動 | 金融"
+        },
+        {
           "time": "2026-12-31T14:33+08:00",
           "title": "台股封關 台積電2026年市值增逾15兆元、一張價值年增60萬元"
         },
@@ -566,18 +578,6 @@
         {
           "time": "2026-12-31T14:12+08:00",
           "title": "台股全年大漲9,872點創紀錄 創意飆220%、載板三雄全翻倍"
-        },
-        {
-          "time": "2026-12-31T14:12+08:00",
-          "title": "1月電子期金融期齊跌"
-        },
-        {
-          "time": "2026-12-31T14:01+08:00",
-          "title": "台股跌240.64點 | 市場焦點 | 證券"
-        },
-        {
-          "time": "2026-12-31T13:55+08:00",
-          "title": "台股封關日下跌240點收38835點　全年大漲近萬點創紀錄"
         }
       ]
     },
@@ -585,16 +585,20 @@
       "error": null,
       "items": [
         {
-          "time": "2027-01-01T03:00+08:00",
-          "title": "央行利率走向 聚焦2因素"
+          "time": "2027-01-01T10:50+08:00",
+          "title": "美股｜2大利空夾擊！四大指數慘淡封關 油價飆7％、美光苦吞連9黑"
         },
         {
-          "time": "2027-01-01T03:00+08:00",
-          "title": "2026股匯封關》台股瘋馬秀 贏10掌聲"
+          "time": "2027-01-01T09:46+08:00",
+          "title": "《基金》台股去年漲逾3成投信：2027產業輪動加快、個股表現分化- 理財"
         },
         {
-          "time": "2027-01-01T03:00+08:00",
-          "title": "台股再戰5萬點12法人一致看好- 日報"
+          "time": "2027-01-01T07:09+08:00",
+          "title": "台股震盪中找機會！AI投資風向變了從ASIC到機器人11檔受惠股出列- 證券"
+        },
+        {
+          "time": "2027-01-01T07:03+08:00",
+          "title": "台股反彈總是曇花一現？多頭何時回來？看懂3大轉折訊號、緊盯2道關卡- 證券"
         },
         {
           "time": "2027-01-01T03:00+08:00",
@@ -602,15 +606,31 @@
         },
         {
           "time": "2027-01-01T03:00+08:00",
-          "title": "去年外資提款台股3.51兆 2027年回補機率高- 日報"
+          "title": "央行2027年還會升息嗎？通膨預測雙破2％ 金融圈緊盯2大指標- 日報"
         },
         {
           "time": "2027-01-01T03:00+08:00",
-          "title": "台股賣壓趨緩元月攻勢可期- 日報"
+          "title": "2027台股再戰5萬點！12家法人全看多2大族群最受青睞、3檔並列人氣王- 日報"
+        },
+        {
+          "time": "2027-01-01T03:00+08:00",
+          "title": "外資狂賣3.51兆元、台股照漲9,871點！2026年10大驚奇 股民平均賺逾230萬"
+        },
+        {
+          "time": "2027-01-01T03:00+08:00",
+          "title": "外資去年狂砍台股後要回頭了？摩通揭低配訊號 買盤歸隊還得過2關"
+        },
+        {
+          "time": "2027-01-01T03:00+08:00",
+          "title": "台股去年狂漲9,871點！台積電、聯發科包辦近6成漲點前20大市值股名單曝光- 日報"
         },
         {
           "time": "2027-01-01T03:00+08:00",
           "title": "台股以均線為界判斷槓桿水位- 日報"
+        },
+        {
+          "time": "2027-01-01T03:00+08:00",
+          "title": "台股賣壓趨緩元月攻勢可期- 日報"
         },
         {
           "time": "2027-01-01T03:00+08:00",
@@ -723,32 +743,28 @@
         {
           "time": "2026-12-31T10:22+08:00",
           "title": "《美股》焦點股：Alphabet證實Gemini AI曾遭駭Snap改善兒童隱私- 國際"
-        },
-        {
-          "time": "2026-12-31T10:10+08:00",
-          "title": "央行鬆綁房市管制北台灣三大百億指標案蓄勢登場- 房市"
-        },
-        {
-          "time": "2026-12-31T09:54+08:00",
-          "title": "《美股》消息面：古巴經濟恐萎縮逾10% 美2027續緊縮升息可期- 國際"
-        },
-        {
-          "time": "2026-12-31T09:33+08:00",
-          "title": "台股封關日早盤下殺逾500點台積電、聯發科臉色鐵青- 證券"
-        },
-        {
-          "time": "2026-12-31T09:13+08:00",
-          "title": "智邦出口管制誤植風波BIS一致同意移除名稱- 產業"
-        },
-        {
-          "time": "2026-12-31T09:08+08:00",
-          "title": "《美股掃瞄》AI變BI...聯準會放鷹美股連跌資安ETF創新高- 證券"
         }
       ]
     },
     "bloomberg.com": {
       "error": null,
       "items": [
+        {
+          "time": "2027-01-01T07:39+08:00",
+          "title": "Trump Plans 35% Tariff on Canadian Vehicles and Parts"
+        },
+        {
+          "time": "2027-01-01T06:13+08:00",
+          "title": "Trump Cuts Auto Tariff Rate For Firms That Expand US Production"
+        },
+        {
+          "time": "2027-01-01T05:44+08:00",
+          "title": "Spread-Your-Bets Investing Again Trails Stocks in Volatile Year"
+        },
+        {
+          "time": "2027-01-01T05:43+08:00",
+          "title": "Emerging Stocks Set for Fourth Year of Gains as Oil Heralds Risk"
+        },
         {
           "time": "2027-01-01T05:31+08:00",
           "title": "US Futures Slump as Surging Copper, Oil Reignite Inflation Fears"
@@ -786,20 +802,20 @@
           "title": "Exxon Said to Pick Oil Veteran Tucker to Lead Gas, Power Trading"
         },
         {
-          "time": "2027-01-01T00:14+08:00",
-          "title": "Emerging Stocks Set for Fourth Year of Gains as Oil Heralds Risk"
+          "time": "2027-01-01T00:56+08:00",
+          "title": "Bitcoin Reclaims $50,000 on Signs of Consensus on New Security"
         },
         {
           "time": "2026-12-31T23:56+08:00",
           "title": "Cuba’s Fuel Crisis Delays Crucial Lifeline of Goods From Florida"
         },
         {
-          "time": "2026-12-31T23:42+08:00",
-          "title": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper"
-        },
-        {
           "time": "2026-12-31T23:28+08:00",
           "title": "BP and ConocoPhillips to Rejoin Oil-Lobbying Group in US West"
+        },
+        {
+          "time": "2026-12-31T23:00+08:00",
+          "title": "Watch AI: Dan Ives Sees Markets Mispricing Tech Opportunities"
         },
         {
           "time": "2026-12-31T22:50+08:00",
@@ -852,28 +868,28 @@
         {
           "time": "2026-12-31T15:59+08:00",
           "title": "European Power Prices Ending Year at Highest Since Energy Crisis"
-        },
-        {
-          "time": "2026-12-31T15:23+08:00",
-          "title": "Chinese Holdings of Overseas Debt Climb 7% to New All-Time High"
-        },
-        {
-          "time": "2026-12-31T14:25+08:00",
-          "title": "Japan’s SMFG to Get Control of Yes Bank in $5.7 Billion Deal"
-        },
-        {
-          "time": "2026-12-31T14:00+08:00",
-          "title": "Turbulent Year for European Stocks Hinged on Iran War and AI"
-        },
-        {
-          "time": "2026-12-31T12:53+08:00",
-          "title": "China’s Factory Activity Ends 2026 With Third Monthly Decline"
         }
       ]
     },
     "cnbc.com": {
       "error": null,
       "items": [
+        {
+          "time": "2027-01-01T07:28+08:00",
+          "title": "Final Trade: ISRG, ICE, ASTS"
+        },
+        {
+          "time": "2027-01-01T06:06+08:00",
+          "title": "Trump hikes Canada auto tariffs to 35%"
+        },
+        {
+          "time": "2027-01-01T05:25+08:00",
+          "title": "Trump raising Canadian auto tariffs to 35% from 25%"
+        },
+        {
+          "time": "2027-01-01T05:25+08:00",
+          "title": "Plexo Capital's Lo Toney: I'm very constructive on the tech sector headed into 2027"
+        },
         {
           "time": "2027-01-01T04:36+08:00",
           "title": "Kalshi held in contempt for violating Washington state gambling law injunction"
@@ -885,6 +901,10 @@
         {
           "time": "2027-01-01T03:05+08:00",
           "title": "No Santa and a death cross: 2027 trading kicks off next week on tough footing"
+        },
+        {
+          "time": "2027-01-01T02:49+08:00",
+          "title": "Hyperscalers likely to lead in two ways in 2027, says Albion Financials Jason Ware"
         },
         {
           "time": "2027-01-01T02:47+08:00",
@@ -915,7 +935,7 @@
           "title": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card"
         },
         {
-          "time": "2026-12-31T22:13+08:00",
+          "time": "2026-12-31T22:24+08:00",
           "title": "Oil prices jump as Trump reportedly weighs strikes on Iran"
         },
         {
@@ -923,16 +943,12 @@
           "title": "Our top 10 things to watch in the stock market Thursday"
         },
         {
-          "time": "2026-12-31T22:00+08:00",
-          "title": "Forget AI. This ETF that tracks oil shipping costs was the best trade of 2026"
-        },
-        {
           "time": "2026-12-31T21:28+08:00",
           "title": "Nike: Just buy it — for less, says Mike Khouw"
         },
         {
           "time": "2026-12-31T20:52+08:00",
-          "title": "Copper prices surge as Trump puts 15% tariff on refined product"
+          "title": "Copper prices jump the most since July 2025 after Trump’s 15% tariff"
         },
         {
           "time": "2026-12-31T20:26+08:00",
@@ -967,10 +983,6 @@
           "title": "Fed tightening sets gold for worst year since 2013"
         },
         {
-          "time": "2026-12-31T12:02+08:00",
-          "title": "Dollar heads for best year since 2015"
-        },
-        {
           "time": "2026-12-31T10:09+08:00",
           "title": "What's next for chip stocks in 2027? Citi Research weighs in"
         },
@@ -981,24 +993,24 @@
         {
           "time": "2026-12-31T08:24+08:00",
           "title": "Inside India newsletter: Gold’s worst drop since 2013 puts India’s booming loan industry at risk"
-        },
-        {
-          "time": "2026-12-31T07:13+08:00",
-          "title": "This tiny Asian country is set to be the first to fly tourists in air taxis"
-        },
-        {
-          "time": "2026-12-31T06:22+08:00",
-          "title": "We're putting AI solutions against AI attacks, says Cato Network's Etay Maor"
-        },
-        {
-          "time": "2026-12-31T06:09+08:00",
-          "title": "Dan Nathan on funding the AI buildout in 2027"
         }
       ]
     },
     "wsj.com": {
       "error": null,
       "items": [
+        {
+          "time": "2027-01-01T05:54+08:00",
+          "title": "Tech, Media & Telecom Roundup: Market Talk"
+        },
+        {
+          "time": "2027-01-01T05:26+08:00",
+          "title": "U.S. Stocks Slide as Rising Iran Tensions End Year on Dour Note"
+        },
+        {
+          "time": "2027-01-01T04:58+08:00",
+          "title": "Oil Futures Bounce as Trump Said Mulling New Strikes on Iran"
+        },
         {
           "time": "2027-01-01T04:53+08:00",
           "title": "U.S. Natural Gas Ends Year Lower as Mild Winter Crimps Demand"
@@ -1028,24 +1040,20 @@
           "title": "Bitcoin Pares Gains From Year-End Quantum Rally"
         },
         {
-          "time": "2027-01-01T02:57+08:00",
-          "title": "Meta, Google, TikTok Lose Bid to Block California’s Child Social-Media Law"
-        },
-        {
           "time": "2027-01-01T02:06+08:00",
           "title": "The U.S. Has Banned Chinese Cars. Here Are Five Things to Know."
         },
         {
-          "time": "2027-01-01T01:24+08:00",
-          "title": "Tech, Media & Telecom Roundup: Market Talk"
+          "time": "2027-01-01T01:25+08:00",
+          "title": "Auto & Transport Roundup: Market Talk"
         },
         {
-          "time": "2026-12-31T23:19+08:00",
+          "time": "2026-12-31T23:34+08:00",
+          "title": "Inside the $19 Billion Overhaul of New York’s JFK International"
+        },
+        {
+          "time": "2026-12-31T23:31+08:00",
           "title": "America’s Fight With Canada Has a Surprise Winner: China"
-        },
-        {
-          "time": "2026-12-31T22:22+08:00",
-          "title": "Oil Bounces Back as Trump Said Considering Iran Strikes"
         },
         {
           "time": "2026-12-31T22:04+08:00",
@@ -1064,20 +1072,12 @@
           "title": "Trump Is Considering New Strikes on Iran"
         },
         {
-          "time": "2026-12-31T20:31+08:00",
-          "title": "Inside the ‘Truth Machine’— What Kalshi Doesn’t Tell You"
-        },
-        {
           "time": "2026-12-31T19:52+08:00",
           "title": "Week Ahead for FX, Bonds: U.S. Jobs Data in Focus in First Trading Week of 2027"
         },
         {
           "time": "2026-12-31T19:33+08:00",
           "title": "Democrats Taking Control of Congress to Put Critical Focus on Wall Street"
-        },
-        {
-          "time": "2026-12-31T18:30+08:00",
-          "title": "Bitcoin Has Flunked Every Test"
         }
       ]
     },
@@ -1085,12 +1085,20 @@
       "error": null,
       "items": [
         {
+          "time": "2027-01-01T09:04+08:00",
+          "title": "Why China is worried about AI’s encryption threat"
+        },
+        {
+          "time": "2027-01-01T08:56+08:00",
+          "title": "Lighter beer hits the spot as Australians cut back on booze"
+        },
+        {
           "time": "2027-01-01T05:03+08:00",
           "title": "US stocks post slim gains in worst year since 2022"
         },
         {
           "time": "2027-01-01T02:05+08:00",
-          "title": "Canada faces looming Trump tariff deadline"
+          "title": "Trump to hit Canadian cars with 35% tariff in escalation of trade war"
         },
         {
           "time": "2027-01-01T01:32+08:00",
@@ -1129,15 +1137,11 @@
           "title": "Oil rises as Trump considers new strikes on Iran"
         },
         {
-          "time": "2026-12-31T17:33+08:00",
-          "title": "Activist short sellers enjoy revival as AI trade unravels"
-        },
-        {
           "time": "2026-12-31T17:30+08:00",
           "title": "Form 8.5 (EPT/RI)-Imperial Brands plc – Company Announcement"
         },
         {
-          "time": "2026-12-31T14:01+08:00",
+          "time": "2026-12-31T14:00+08:00",
           "title": "Australia’s biggest retailer takes $650mn Christmas sales hit after hacks"
         },
         {
@@ -1145,24 +1149,20 @@
           "title": "Copper jumps after Trump imposes new tariff"
         },
         {
-          "time": "2026-12-31T13:09+08:00",
-          "title": "Companies quiz of the year"
-        },
-        {
-          "time": "2026-12-31T13:02+08:00",
+          "time": "2026-12-31T13:00+08:00",
           "title": "UK stocks’ biggest winners and losers of 2026"
         },
         {
-          "time": "2026-12-31T13:02+08:00",
-          "title": "European consumers turn away from Chinese smartphones"
+          "time": "2026-12-31T13:00+08:00",
+          "title": "UK betting exchanges mimic US prediction markets to revive demand"
         },
         {
-          "time": "2026-12-31T13:02+08:00",
-          "title": "‘Beaten and exhausted’: hedge funds suffer in AI rout"
+          "time": "2026-12-31T13:00+08:00",
+          "title": "Predictions for the world in 2027"
         },
         {
-          "time": "2026-12-31T13:02+08:00",
-          "title": "UK property groups celebrate an unhappy anniversary"
+          "time": "2026-12-31T13:00+08:00",
+          "title": "Companies quiz of the year"
         }
       ]
     },
@@ -1170,8 +1170,16 @@
       "error": null,
       "items": [
         {
-          "time": "2027-01-01T04:42+08:00",
-          "title": "International relations"
+          "time": "2027-01-01T10:21+08:00",
+          "title": "Nikkei Asia - Business, Politics, Economy and Tech News & Analysis"
+        },
+        {
+          "time": "2027-01-01T09:29+08:00",
+          "title": "Editor's Choice: My predictions for Asia in 2027"
+        },
+        {
+          "time": "2027-01-01T05:06+08:00",
+          "title": "Japan"
         },
         {
           "time": "2027-01-01T04:01+08:00",
@@ -1179,11 +1187,11 @@
         },
         {
           "time": "2027-01-01T03:30+08:00",
-          "title": "Yen ends 2026 at 40-year-end low against dollar, but not weakest major currency"
+          "title": "Yen closes 2026 at 40-year-end low against dollar, but not weakest major currency"
         },
         {
           "time": "2027-01-01T03:30+08:00",
-          "title": "Yen closes 2026 at 40-year-end low against dollar, but not weakest major currency"
+          "title": "Yen ends 2026 at 40-year-end low against dollar, but not weakest major currency"
         },
         {
           "time": "2027-01-01T02:02+08:00",
@@ -1192,6 +1200,10 @@
         {
           "time": "2027-01-01T01:53+08:00",
           "title": "Hydropower set for build-up in Japan led by J-Power, TEPCO"
+        },
+        {
+          "time": "2026-12-31T23:35+08:00",
+          "title": "Subaru to end Japan sales of Impreza after 35-year run, pivoting to SUVs"
         },
         {
           "time": "2026-12-31T23:15+08:00",
@@ -1236,18 +1248,6 @@
         {
           "time": "2026-12-31T04:02+08:00",
           "title": "Labubu challenger Yuy gains ground in fierce China character goods market"
-        },
-        {
-          "time": "2026-12-31T03:10+08:00",
-          "title": "Fujifilm to deploy real-time AI diagnostics in medical imaging"
-        },
-        {
-          "time": "2026-12-31T02:01+08:00",
-          "title": "Japan 'very well positioned' in AI data center optical tech: AWS exec"
-        },
-        {
-          "time": "2026-12-31T01:48+08:00",
-          "title": "Japan spouse, child visa wait times stretch past 120 days as scrutiny grows"
         }
       ]
     },
@@ -1255,7 +1255,7 @@
       "error": null,
       "items": [
         {
-          "time": "2027-01-01T05:29+08:00",
+          "time": "2027-01-01T10:32+08:00",
           "title": "Today’s revolutionary | January 2nd 2027"
         },
         {
@@ -1265,10 +1265,6 @@
         {
           "time": "2027-01-01T00:30+08:00",
           "title": "Reinventing a trillion-dollar drugmaker: a 2026 highlight"
-        },
-        {
-          "time": "2026-12-31T22:11+08:00",
-          "title": "Artificial Intelligence (AI) | Latest news and analysis from The Economist"
         },
         {
           "time": "2026-12-31T21:06+08:00",
@@ -1293,12 +1289,32 @@
         {
           "time": "2026-12-31T13:43+08:00",
           "title": "China’s economy"
+        },
+        {
+          "time": "2026-12-31T12:44+08:00",
+          "title": "Nvidia"
         }
       ]
     },
     "investing.com": {
       "error": null,
       "items": [
+        {
+          "time": "2027-01-01T08:28+08:00",
+          "title": "TSX posts third straight year of double-digit percentage gains, beats Wall Street"
+        },
+        {
+          "time": "2027-01-01T07:32+08:00",
+          "title": "US stocks stumble to end 2026, down for fourth straight day By Reuters"
+        },
+        {
+          "time": "2027-01-01T07:03+08:00",
+          "title": "Jobs data could provide early 2027 jolt for US stocks By Reuters"
+        },
+        {
+          "time": "2027-01-01T06:30+08:00",
+          "title": "Copper miners rise as Trump announces tariffs on refined copper imports By Reuters"
+        },
         {
           "time": "2027-01-01T05:46+08:00",
           "title": "Form 4 NORTHERN OIL & GAS: Nicholas L. O’Grady (Director, CEO) For: 29 December"
@@ -1308,32 +1324,28 @@
           "title": "Form 4 NORTHERN OIL & GAS: Erik J. Romslo (Chief Legal Officer & Sec.) For: 29 December"
         },
         {
-          "time": "2027-01-01T05:37+08:00",
-          "title": "Datadog says partner network issue resolved after leak of employee’s credentials By Reuters"
-        },
-        {
           "time": "2027-01-01T05:12+08:00",
           "title": "Super-cycle earnings look sustainable for this memory stock: BofA"
+        },
+        {
+          "time": "2027-01-01T05:09+08:00",
+          "title": "Nvidia closes 2026 down 28%, erases $1.3 trillion in value"
         },
         {
           "time": "2027-01-01T03:44+08:00",
           "title": "Beyond Nvidia and Anthropic: 6 stocks to keep on your radar in 2027"
         },
         {
-          "time": "2027-01-01T03:33+08:00",
-          "title": "3 EV stocks to consider as China renews its 2027 vehicle trade-in program"
-        },
-        {
-          "time": "2027-01-01T01:53+08:00",
-          "title": "Wall St set for weakest year since 2022 as AI jitters, rate hikes weigh By Reuters"
-        },
-        {
-          "time": "2027-01-01T00:11+08:00",
-          "title": "Copper miners rise as Trump announces tariffs on refined copper imports By Reuters"
+          "time": "2027-01-01T01:44+08:00",
+          "title": "Bitcoin likely to remain subdued next year after a painful 2026 By Reuters"
         },
         {
           "time": "2027-01-01T00:00+08:00",
           "title": "Jefferies on Copper Tariffs: ’Bottom line: buy FCX’"
+        },
+        {
+          "time": "2026-12-31T22:58+08:00",
+          "title": "Analysis-Dollar may wrong-foot bears again in 2027, investors say By Reuters"
         },
         {
           "time": "2026-12-31T22:28+08:00",
@@ -1342,10 +1354,6 @@
         {
           "time": "2026-12-31T22:07+08:00",
           "title": "Will Billions in Fund Trades Boost Gold, Silver and Oil in January?"
-        },
-        {
-          "time": "2026-12-31T21:21+08:00",
-          "title": "Canada stocks flat on New Year’s Eve, on course to log 11.4% annual gain"
         },
         {
           "time": "2026-12-31T20:39+08:00",
@@ -1370,14 +1378,6 @@
         {
           "time": "2026-12-31T19:44+08:00",
           "title": "Morgan Stanley sees Fed hiking 3 times in 2027"
-        },
-        {
-          "time": "2026-12-31T18:59+08:00",
-          "title": "Dollar closes out best year since 2015 as Fed hike bets swamp euro, pound"
-        },
-        {
-          "time": "2026-12-31T18:58+08:00",
-          "title": "Asia stocks subdued amid AI, Fed tightening worries; annual gains intact"
         }
       ]
     }
