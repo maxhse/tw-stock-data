@@ -177,6 +177,19 @@ def check(now, closed=no_trade):
     return w, out
 
 
+def backups():
+    """目前有哪幾天是用備援補的（engine/taifex_backup.py）：不算停更，但要看得到期交所還沒恢復"""
+    def show(f):
+        try:
+            return json.loads(git("show", f"{REF}:{f}"))
+        except subprocess.CalledProcessError:      # 沒用過備援就沒有這個檔
+            return {}
+    got = {**show("data/public/backup.json"), **show("data/ssf/backup.json")}
+    got["taifex_tx"] = [n[-15:-5] for n in git("ls-tree", "--name-only", REF, "data/daily/").decode().split()[-20:] if (show(n).get("taifex_tx") or {}).get("source")]
+    names = {"pcratio": "P/C ratio", "tx_raw": "台指期", "ssf": "個股期貨", "taifex_tx": "外資期貨未平倉"}
+    return [f"{names.get(k, k)} {d[0]}～{d[-1]}（{len(d)} 天）" for k, d in got.items() if d]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--at", help="假裝現在是這個台北時間")
@@ -202,6 +215,11 @@ def main():
     head = f"{len(bad)} 種資料停更：{'、'.join(x[0] for x in bad)}" if bad else f"{len(out)} 種資料都到最新（{want}）"
     lines = [f"## {head}", "", f"檢查時間 {now:%Y-%m-%d %H:%M}", "", "| 資料 | 最後日期 | 應該有 | |", "|---|---|---|---|"]
     lines += [f"| {n} | {g} | {w} | {'❌' if b else ''} |" for n, g, w, b in sorted(out, key=lambda x: not x[3])]
+    try:
+        if b := backups():
+            lines += ["", f"期交所沒給、目前用 FinMind 補的（恢復後會自動換回官方數字）：{'、'.join(b)}"]
+    except Exception as e:                          # 只是附註，失敗不影響檢查結果
+        print(f"查不到備援紀錄（{type(e).__name__}）")
     print("\n".join(lines))
     if p := os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(p).write_text("\n".join(lines) + "\n", encoding="utf-8")

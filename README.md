@@ -36,6 +36,20 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 ## 整理給網站讀的檔（`site` 分支）
 產業指數、處置股預測。程式在 `publish/`，由 `site.yml` 更新；各檔說明在 [`site` 分支的 README](https://github.com/maxhse/tw-stock-data/tree/site)。
 
+## 期交所抓不到時的備援
+程式 `engine/taifex_backup.py`。台指期日線、P/C ratio、外資台指期未平倉、個股期貨，期交所抓不到或漏掉某一天時，改用 FinMind（整理自期交所）補同一天的數字；期交所恢復後自動重抓，用官方數字蓋掉。
+
+- 目前哪幾天是補的：`data/public/backup.json`（台指期、P/C）、`data/ssf/backup.json`（個股期）、`data/daily/<日期>.json` 的 `taifex_tx.source`（外資未平倉）。沒有列出來的都是官方數字。
+- 資料還沒公布完整（沒有結算價或未平倉）時不會存。
+- 個股期要一個商品問一次，FinMind 免金鑰有次數上限，可能分幾次才補齊；成交量大的先補。
+- 只補上面這幾種。FinMind 的其他資料不得對外再散布，不能直接放進來。
+
+## 資料授權
+期交所資料依「政府資料開放授權條款－第1版」使用，提供機關是金融監督管理委員會證券期貨局、臺灣期貨交易所：
+[期貨每日交易行情](https://data.gov.tw/dataset/11319)、[選擇權每日交易行情](https://data.gov.tw/dataset/11320)、[臺指選擇權 Put/Call 比](https://data.gov.tw/dataset/11322)、[期貨市場三大法人－區分各期貨契約](https://data.gov.tw/dataset/11596)、[每日外幣參考匯率](https://data.gov.tw/dataset/11339)（2014～2027 年）。
+此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。政府資料開放授權條款：https://data.gov.tw/license
+備援由 [FinMind](https://finmindtrade.com/) 提供整理後的同一份資料。
+
 ## 讀取方式
 公開 repo，任何程式都能直接讀，例如：
 `https://raw.githubusercontent.com/maxhse/tw-stock-data/main/data/public/market.csv`
