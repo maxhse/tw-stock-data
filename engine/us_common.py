@@ -14,10 +14,10 @@ def last_closed(now=None):
     return f"{d:%Y-%m-%d}"
 
 
-def finmind_rows(dataset, sym, start, tries=4):
+def finmind_rows(dataset, sym, start, tries=4, end=None):
     """FinMind（免金鑰）→ 原始資料列。沒註冊時偶爾會回「次數用完」，隔幾秒重試就會過。"""
     url = "https://api.finmindtrade.com/api/v4/data?" + urllib.parse.urlencode(
-        {"dataset": dataset, "data_id": sym, "start_date": start})
+        {"dataset": dataset, "data_id": sym, "start_date": start, **({"end_date": end} if end else {})})
     for i in range(tries):
         try:
             return json.loads(urllib.request.urlopen(url, timeout=30).read()).get("data", [])

@@ -29,6 +29,8 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import taifex_backup as TB
+
 ROOT = Path(__file__).resolve().parents[1]
 MKT = ROOT / "data" / "market"
 DAY = MKT / "day"
@@ -363,6 +365,26 @@ def months_between(a: date, b: date) -> list[date]:
     return out
 
 
+def daily_pcratio(today: date):
+    """最近 20 天重抓；期交所抓不到或漏掉的日子用 FinMind 補，恢復後再用官方數字蓋掉"""
+    p = MKT / "pcratio.csv"
+    rows, late = read_csv(p), TB.marked("pcratio")
+    a = min([today - timedelta(days=20), *map(date.fromisoformat, late)])
+    try:
+        while a <= today:                      # 期交所一次最多查一個月
+            b = min(a + timedelta(days=29), today)
+            for r in pcratio(a, b):
+                rows[(r["date"],)] = r
+                late.discard(r["date"])
+            a = b + timedelta(days=1)
+    except Exception as e:  # noqa: BLE001
+        print("P/C ratio 期交所失敗", repr(e)[:200])
+    got = TB.fill("P/C ratio", [d for d in TB.trade_days() if (d,) not in rows], TB.pcratio)
+    rows.update({(d,): r for d, r in got.items()})
+    write_csv(p, rows, ["date", "pc_oi", "pc_vol"])
+    TB.set_marks("pcratio", late | set(got))
+
+
 def daily():
     today = datetime.now(TPE).date()
     for d in trading_days(f"{today - timedelta(days=20):%Y-%m-%d}"):
@@ -393,11 +415,7 @@ def daily():
     except Exception as e:  # noqa: BLE001
         print("除權息 失敗", repr(e)[:200])
     try:
-        p = MKT / "pcratio.csv"
-        rows = read_csv(p)
-        for r in pcratio(today - timedelta(days=20), today):
-            rows[(r["date"],)] = r
-        write_csv(p, rows, ["date", "pc_oi", "pc_vol"])
+        daily_pcratio(today)
     except Exception as e:  # noqa: BLE001
         print("P/C ratio 失敗", repr(e)[:200])
 

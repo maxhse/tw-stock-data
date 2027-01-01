@@ -3,7 +3,9 @@
 來源
   期交所網站「期貨每日交易行情下載」futDataDown（和 tx_hist.py 台指期日線同一個）：一次可抓全部商品、最長一個月。
     夜盤當天早上就有，日盤（含結算價、未平倉）當天台北約 15:40 前就有。
-  備援：期交所 OpenAPI，只給最新一天，而且隔天台北約 06:40 才更新。網站抓不到時才用。
+  備援一：期交所 OpenAPI，只給最新一天，而且隔天台北約 06:40 才更新。網站抓不到時才用。
+  備援二：FinMind（整理自期交所），前兩個都沒有時才用。一次只能問一個商品（約 340 次），免金鑰每小時約 300 次，
+    所以從成交量大的開始抓，抓到次數用完就停，下一次執行接著補；用它補的日子記在 data/ssf/backup.json，期交所恢復後整天重抓蓋掉。
 
 輸出
   data/ssf/<年>/<日期>.json.gz   每天一檔
@@ -28,9 +30,13 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import taifex_backup as TB
+from us_common import finmind_rows
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "ssf"
 NAMES = OUT / "names.json"
+MARKS = OUT / "backup.json"              # 用 FinMind 補的日子
 OPEN = "https://openapi.taifex.com.tw/v1/"
 SITE = "https://www.taifex.com.tw/cht/3/futDataDown"
 MIN = 150                                # 一天少於這麼多個商品就當作資料不完整，不存檔
@@ -92,13 +98,17 @@ def pick(months: dict) -> dict | None:
             for k, m in zip(("near", "next"), ms)}
 
 
-def save(d: str, fut: dict) -> bool:
-    """內容有變才寫檔；同一天已經有比較多商品的檔就不覆蓋（避免拿到不完整的資料）"""
+def read(d: str) -> dict:
+    return json.loads(gzip.decompress(path(d).read_bytes()))["fut"] if path(d).exists() else {}
+
+
+def save(d: str, fut: dict, force: bool = False) -> bool:
+    """內容有變才寫檔；同一天已經有比較多商品的檔就不覆蓋（避免拿到不完整的資料），force 除外"""
     p = path(d)
     new = {"date": d, "fut": {k: fut[k] for k in sorted(fut)}}
     if p.exists():
         old = json.loads(gzip.decompress(p.read_bytes()))
-        if old == new or len(old["fut"]) > len(fut):
+        if old == new or (len(old["fut"]) > len(fut) and not force):
             return False
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_bytes(gzip.compress(json.dumps(new, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0))
@@ -120,8 +130,8 @@ def is_ssf(code: str, names: dict) -> bool:
     return len(code) == 3 and (code in names or (code[2].isdigit() and code[:2] + "F" in names))
 
 
-def table(rows, names: dict) -> dict:
-    """rows：(日期, 商品, 月份, 日盤?, 開, 高, 低, 收, 量, 結算價, 未平倉) → {日期: {商品: 近月次月}}，只留日盤已經公布完整的日子"""
+def table(rows, names: dict, have: dict | None = None) -> dict:
+    """rows：(日期, 商品, 月份, 日盤?, 開, 高, 低, 收, 量, 結算價, 未平倉) → {日期: {商品: 近月次月}}，只留日盤已經公布完整的日子。have：{日期: 已經存的商品}，分批抓時併在一起看"""
     acc: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
     for d, c, m, day, o, h, l, cl, v, settle, oi in rows:
         c, m = c.strip(), m.strip()
@@ -134,7 +144,7 @@ def table(rows, names: dict) -> dict:
             acc[d][c][m]["night"] = bar
     out = {}
     for d in sorted(acc):
-        fut = {c: v for c in acc[d] if (v := pick(acc[d][c]))}
+        fut = {**(have or {}).get(d, {}), **{c: v for c in acc[d] if (v := pick(acc[d][c]))}}
         # 早上只有夜盤、剛收盤時可能還沒有結算價或未平倉 → 先不存，等下一次（結算日到期月沒有結算價，所以只要求過半）
         n = sum(any(k["day"][5] for k in v.values()) for v in fut.values())
         oi = sum(any(k["day"][6] for k in v.values()) for v in fut.values())
@@ -159,9 +169,35 @@ def openapi(names: dict) -> dict:
                   for r in get(OPEN + "DailyMarketReportFut")), names)
 
 
-def store(got: dict) -> None:
+def finmind(days: list[str], names: dict, minutes: float = 8) -> dict:
+    """FinMind 補 days 這幾天。已經存的商品不重問；次數用完或時間到就停，下次執行接著補"""
+    have = {d: read(d) for d in days}
+    size: dict = defaultdict(int)               # 要問哪些商品：最近 5 個有存檔的交易日出現過的，成交量大的先
+    for d in [p.name[:10] for p in sorted(OUT.glob("2*/*.json.gz"))][-5:]:
+        for c, v in read(d).items():
+            size[c] += sum(k["day"][4] for k in v.values())
+    todo = [c for c in sorted(size, key=lambda c: (-size[c], c)) if any(c not in have[d] for d in days)]
+    rows, n, bad, end = [], 0, 0, time.time() + minutes * 60
+    for c in todo:
+        if bad == 3 or time.time() > end:       # 連續三個商品都問不到，多半是這小時的次數用完；硬試會被封鎖
+            print("FinMind 先停，下次執行接著補")
+            break
+        try:
+            rows += finmind_rows("TaiwanFuturesDaily", c, days[0], tries=3, end=days[-1])
+        except Exception as e:  # noqa: BLE001
+            bad += 1
+            print(f"FinMind {c} 失敗：{e}")
+            continue
+        n, bad = n + 1, 0
+        time.sleep(.3)
+    print(f"FinMind 問了 {n}/{len(todo)} 個商品，{days[0]}～{days[-1]}")
+    return table(((r["date"], r["futures_id"], r["contract_date"], r["trading_session"] == "position", r["open"], r["max"], r["min"], r["close"],
+                   r["volume"], r["settlement_price"], r["open_interest"]) for r in rows if r["date"] in days), names, have)
+
+
+def store(got: dict, force: set | frozenset = frozenset()) -> None:
     for d, fut in got.items():
-        print(d, len(fut), "個商品", "→ 已存檔" if save(d, fut) else "（已經有了，沒有變）")
+        print(d, len(fut), "個商品", "→ 已存檔" if save(d, fut, d in force) else "（已經有了，沒有變）")
 
 
 def daily() -> None:
@@ -169,12 +205,13 @@ def daily() -> None:
         names = update_names()
     except Exception as e:  # noqa: BLE001
         print("標的清單抓取失敗，沿用舊的：", e); names = load_names()
-    today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+    now = datetime.now(timezone(timedelta(hours=8)))
+    today = now.strftime("%Y-%m-%d")
+    late = TB.marked("ssf", MARKS)               # 用 FinMind 補的日子，一直重抓到拿到期交所的為止
     # 交易日以個股日 K 的檔名為準：從最近 20 天裡最早缺的那天開始抓；都沒缺就從前一個交易日開始（順便看有沒有更正）
-    trade = sorted(p.name[:10] for y in (int(today[:4]) - 1, int(today[:4])) for p in (ROOT / "data" / "ohlcv" / str(y)).glob("*.json.gz"))
-    trade = [x for x in trade if x < today][-20:]
+    trade = [x for x in TB.trade_days(21) if x < today][-20:]
     miss = [x for x in trade if not path(x).exists()]
-    a = min(miss + trade[-1:] + [today])
+    a = min([*miss, *late, *trade[-1:], today])
     try:
         got = {}
         while a <= today:
@@ -185,8 +222,21 @@ def daily() -> None:
             raise RuntimeError("期交所網站沒有完整的資料")
     except Exception as e:  # noqa: BLE001
         print("期交所網站失敗，改用 OpenAPI：", e)
-        got = openapi(names)
-    store(got)
+        try:
+            got = openapi(names)
+        except Exception as e2:  # noqa: BLE001
+            print("OpenAPI 也失敗：", e2); got = {}
+    store(got, late)
+    late -= set(got)
+    # 還缺的用 FinMind（平日 16:30 更新當天）；之前只補到一部分的日子也接著補
+    need = {x for x in miss if not path(x).exists()} | late
+    if now.hour >= 17 and today in TB.trade_days() and not path(today).exists():
+        need.add(today)
+    if need:
+        fm = finmind(sorted(need), names)
+        store(fm)
+        late |= set(fm)
+    TB.set_marks("ssf", late, MARKS)
     left = [x for x in miss if not path(x).exists()]
     if left:
         raise SystemExit(f"還缺 {left}")

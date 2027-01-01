@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "chip"))
 from common import post_bytes, session  # noqa: E402
+import taifex_backup as TB  # noqa: E402
 
 OUT = ROOT / "data" / "market" / "tx_raw.csv"
 F = ["date", "contract", "session", "open", "high", "low", "close", "volume", "oi", "settle"]
@@ -60,6 +61,8 @@ def main(start="2010-01"):
     today = date.today()
     recent = {f"{today:%Y-%m}", f"{date(today.year - (today.month == 1), (today.month - 2) % 12 + 1, 1):%Y-%m}"}
     y, m = map(int, start.split("-"))
+    late = TB.marked("tx_raw")                          # 用備援補的日子：那個月一直重抓，直到拿到官方的
+    recent |= {d[:7] for d in late}
     s, new, empty = session(), {}, []
     while (y, m) <= (today.year, today.month):
         ym = f"{y}-{m:02d}"
@@ -71,11 +74,17 @@ def main(start="2010-01"):
                 print(ym, "失敗", str(e)[:80])
             time.sleep(2)
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-    rows = [r for r in old if r["date"][:7] not in new] + [r for v in new.values() for r in v]
+    rows = [r for v in new.values() for r in v]
+    late -= {r["date"] for r in rows if r["session"] == "day"}
+    rows = [r for r in rows if r["date"] not in late] + [r for r in old if r["date"][:7] not in new or r["date"] in late]
+    have = {r["date"] for r in rows if r["session"] == "day"}
+    got = TB.fill("台指期", [d for d in TB.trade_days() if d not in have], TB.tx)
+    rows = [r for r in rows if r["date"] not in got] + [r for v in got.values() for r in v]
     rows.sort(key=lambda r: (r["date"], r["contract"], r["session"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=F); w.writeheader(); w.writerows(rows)
+    TB.set_marks("tx_raw", late | set(got))
     print(f"更新 {len(new)} 個月；無資料的月份 {len(empty)} 個：{empty[:3]}…{empty[-3:]}；共 {len(rows)} 列，"
           f"{rows[0]['date'] if rows else '-'} ~ {rows[-1]['date'] if rows else '-'}")
 
