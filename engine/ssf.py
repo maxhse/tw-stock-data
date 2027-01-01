@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "ssf"
 NAMES = OUT / "names.json"
 MARKS = OUT / "backup.json"              # 用 FinMind 補的日子
+PART = OUT / "part.json.gz"             # FinMind 還沒補到 MIN 個商品的日子，先放這裡（不是正式資料）
 OPEN = "https://openapi.taifex.com.tw/v1/"
 SITE = "https://www.taifex.com.tw/cht/3/futDataDown"
 MIN = 150                                # 一天少於這麼多個商品就當作資料不完整，不存檔
@@ -130,8 +131,9 @@ def is_ssf(code: str, names: dict) -> bool:
     return len(code) == 3 and (code in names or (code[2].isdigit() and code[:2] + "F" in names))
 
 
-def table(rows, names: dict, have: dict | None = None) -> dict:
-    """rows：(日期, 商品, 月份, 日盤?, 開, 高, 低, 收, 量, 結算價, 未平倉) → {日期: {商品: 近月次月}}，只留日盤已經公布完整的日子。have：{日期: 已經存的商品}，分批抓時併在一起看"""
+def table(rows, names: dict, have: dict | None = None, part: dict | None = None) -> dict:
+    """rows：(日期, 商品, 月份, 日盤?, 開, 高, 低, 收, 量, 結算價, 未平倉) → {日期: {商品: 近月次月}}，只留日盤已經公布完整的日子。
+    分批抓時用：have＝{日期: 已經抓到的商品}，併在一起看；商品數還不夠的日子放進 part"""
     acc: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
     for d, c, m, day, o, h, l, cl, v, settle, oi in rows:
         c, m = c.strip(), m.strip()
@@ -151,6 +153,8 @@ def table(rows, names: dict, have: dict | None = None) -> dict:
         if len(fut) >= MIN and n >= len(fut) * .5 and oi >= len(fut) * .5:
             out[d] = fut
         else:
+            if part is not None and n and oi and n >= len(fut) * .5 and oi >= len(fut) * .5:
+                part[d] = fut
             print(f"{d} 還沒公布完整（日盤 {len(fut)} 個商品、有結算價 {n}、有未平倉 {oi}），不存檔")
     return out
 
@@ -169,11 +173,12 @@ def openapi(names: dict) -> dict:
                   for r in get(OPEN + "DailyMarketReportFut")), names)
 
 
-def finmind(days: list[str], names: dict, minutes: float = 8) -> dict:
-    """FinMind 補 days 這幾天。已經存的商品不重問；次數用完或時間到就停，下次執行接著補"""
-    have = {d: read(d) for d in days}
-    size: dict = defaultdict(int)               # 要問哪些商品：最近 5 個有存檔的交易日出現過的，成交量大的先
-    for d in [p.name[:10] for p in sorted(OUT.glob("2*/*.json.gz"))][-5:]:
+def finmind(days: list[str], names: dict, late: set, minutes: float = 8) -> tuple[dict, int]:
+    """FinMind 補 days 這幾天，回傳 ({日期: 商品}, 問到幾個商品)。已經抓到的不重問；次數用完或時間到就停，下次執行接著補"""
+    part = json.loads(gzip.decompress(PART.read_bytes())) if PART.exists() else {}
+    have = {d: read(d) or part.get(d, {}) for d in days}
+    size: dict = defaultdict(int)               # 要問哪些商品：期交所最近 5 天有的（補的日子可能不齊，不算），成交量大的先
+    for d in [d for p in sorted(OUT.glob("2*/*.json.gz")) if (d := p.name[:10]) not in late][-5:]:
         for c, v in read(d).items():
             size[c] += sum(k["day"][4] for k in v.values())
     todo = [c for c in sorted(size, key=lambda c: (-size[c], c)) if any(c not in have[d] for d in days)]
@@ -191,8 +196,15 @@ def finmind(days: list[str], names: dict, minutes: float = 8) -> dict:
         n, bad = n + 1, 0
         time.sleep(.3)
     print(f"FinMind 問了 {n}/{len(todo)} 個商品，{days[0]}～{days[-1]}")
-    return table(((r["date"], r["futures_id"], r["contract_date"], r["trading_session"] == "position", r["open"], r["max"], r["min"], r["close"],
-                   r["volume"], r["settlement_price"], r["open_interest"]) for r in rows if r["date"] in days), names, have)
+    part = {}
+    got = table(((r["date"], r["futures_id"], r["contract_date"], r["trading_session"] == "position", r["open"], r["max"], r["min"], r["close"],
+                   r["volume"], r["settlement_price"], r["open_interest"]) for r in rows if r["date"] in days), names, have, part)
+    part = {**{d: v for d, v in have.items() if v and not path(d).exists() and d not in got}, **part}
+    if part:
+        PART.write_bytes(gzip.compress(json.dumps(part, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode(), 9, mtime=0))
+    else:
+        PART.unlink(missing_ok=True)
+    return got, n
 
 
 def store(got: dict, force: set | frozenset = frozenset()) -> None:
@@ -232,14 +244,19 @@ def daily() -> None:
     need = {x for x in miss if not path(x).exists()} | late
     if now.hour >= 17 and today in TB.trade_days() and not path(today).exists():
         need.add(today)
+    n = 0
     if need:
-        fm = finmind(sorted(need), names)
+        fm, n = finmind(sorted(need), names, late)
         store(fm)
         late |= set(fm)
+    else:
+        PART.unlink(missing_ok=True)
     TB.set_marks("ssf", late, MARKS)
     left = [x for x in miss if not path(x).exists()]
     if left:
-        raise SystemExit(f"還缺 {left}")
+        print(f"還缺 {left}")
+        if not n:                               # FinMind 有進度時要讓後面的步驟存下來，不能當失敗；真的一直缺，stale.py 會亮紅燈
+            raise SystemExit(1)
 
 
 def rng(a: str, b: str) -> None:
