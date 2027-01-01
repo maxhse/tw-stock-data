@@ -50,24 +50,29 @@ def part(name: str, d: date) -> dict[str, list]:
     return out if len(out) >= 400 else {}      # 2020 起每一種都在 660 檔以上
 
 
-def day(d: date) -> bool:
-    """補這一天還缺的部分。回傳是否已齊全"""
+def day(d: date) -> tuple[bool, bool]:
+    """補這一天還缺的部分；一個來源失敗，其他的照樣存。回傳（是否已齊全、這次有沒有抓到東西）"""
     p = OUT / f"{d:%Y}" / f"{d}.json.gz"
     rec = json.load(gzip.open(p, "rt", encoding="utf-8")) if p.exists() else {"date": f"{d}", "has": [], "twse": {}, "tpex": {}}
     need = [n for n in PARTS if n not in rec["has"]]
     for n in need:
-        got = part(n, d)
+        try:
+            got = part(n, d)
+        except Exception as e:  # noqa: BLE001
+            print(d, n, "失敗", repr(e)[:200], flush=True)
+            continue
         if got:
             at = PARTS[n][4]
             for c, v in got.items():
                 rec[n[:4]].setdefault(c, [None] * 6)[at:at + 3] = v
             rec["has"] = sorted([*rec["has"], n])
-    if len(need) > len(PARTS) - len(rec["has"]):
+    new = len(need) > len(PARTS) - len(rec["has"])
+    if new:
         p.parent.mkdir(parents=True, exist_ok=True)
         # mtime 固定，內容一樣時檔案就完全一樣
         p.write_bytes(gzip.compress(json.dumps(rec, separators=(",", ":"), sort_keys=True).encode(), 9, mtime=0))
         print(d, " ".join(rec["has"]), flush=True)
-    return len(rec["has"]) == len(PARTS)
+    return len(rec["has"]) == len(PARTS), new
 
 
 def run(since: str, minutes: float) -> int:
@@ -78,16 +83,13 @@ def run(since: str, minutes: float) -> int:
         if time.time() - t0 > minutes * 60:
             left += len(todo) - i
             break
-        try:
-            left += not day(d)
-            fails = 0
-        except Exception as e:  # noqa: BLE001
-            print(d, "失敗", repr(e)[:200], flush=True)
-            left, fails = left + 1, fails + 1
-            if fails == 3:          # 連三天都抓不到：多半被擋，不要一直敲
-                print("連續失敗，先停")
-                left += len(todo) - i - 1
-                break
+        ok, new = day(d)
+        left += not ok
+        fails = 0 if new else fails + 1
+        if fails == 3:              # 連三天什麼都沒抓到：多半被擋或來源改版，不要一直敲
+            print("連續失敗，先停")
+            left += len(todo) - i - 1
+            break
     print(f"尚缺 {left} 天")
     return left
 
