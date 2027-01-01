@@ -21,6 +21,7 @@ FULL_FROM = "20261120"      # 這一週起才有全部股票，要和 engine/tdc
 TIERS = ["p400", "p600", "p800", "p1000"]
 MIN1, MIN3 = 4.0, 5.0
 SHX = 4.0                   # 股數變動到這個 % 就可能光靠增資、減資、分割讓比例跳 4 個百分點：網站標出來、不算進平均
+WEEK = 6                    # 相鄰兩份集保資料最多隔幾個交易日（2025-11 起一年平常 3～5，漏一週至少 7）
 KEEP = 26                   # 網站可以往回選幾週
 
 
@@ -99,9 +100,9 @@ def main():
     out = []
     for n in range(1, len(weeks)):
         w, a1, a3 = weeks[n], weeks[n - 1], weeks[n - 3] if n >= 3 else None
-        # 抓漏一週時兩份資料會隔超過一週，不能當成「當週」
-        gap = lambda x, y: (datetime.strptime(y, "%Y%m%d") - datetime.strptime(x, "%Y%m%d")).days      # noqa: E731
-        ok1, ok3 = gap(a1, w) <= 11, a3 is not None and gap(a3, w) <= 27
+        # 抓漏一週時兩份資料之間會超過 WEEK 個交易日，不能當成一週；用交易日算，春節那種整週休市的才不會被誤判
+        one = [sum(iso(x) < d <= iso(y) for d in px.dates) <= WEEK for x, y in zip(weeks[max(0, n - 3):n], weeks[max(0, n - 3) + 1:n + 1])]
+        ok1, ok3 = one[-1], len(one) == 3 and all(one)
         now, r1, r3, grp = W[w], {}, {}, defaultdict(lambda: [0.0, 0.0, 0.0, 0.0])
         for c in names:
             if c not in now:
