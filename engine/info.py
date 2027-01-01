@@ -336,20 +336,36 @@ def parse_insider(t, mk):
 
 
 def insider(months):
-    """整個月、整個市場換掉（之後會補上「沒轉完」的註記）。新的月份先抓，抓完一個月就存"""
-    doc, bad = read("insider.json", {"items": []}), []
-    old = doc["items"]
+    """整個月、整個市場換掉（之後會補上「沒轉完」的註記）。新的月份先抓，抓完一個月就存
+
+    月初（1～7 日）這個月可能還沒有人申報，觀測站那頁不是正常表格、也不寫「查無」（2027-01-01 清晨就這樣失敗）。
+    這種情形只試 2 次；同一次執行裡同市場別的月份抓得到（證明觀測站沒擋、格式沒變），就當作還沒有申報、不算失敗。
+    """
+    doc, bad, early, ok = read("insider.json", {"items": []}), [], [], set()
+    old, today = doc["items"], now().date()
+    this = f"{today:%Y%m}"
     for ym in sorted(months, reverse=True):
         for mk in ("sii", "otc"):
             y, m = int(ym[:4]), ym[4:]
-            new = mops("ajax_t56sb21", f"encodeURIComponent=1&run=&step=1&TYPEK={mk}&year={y - 1911}&smonth={m}&emonth={m}&sstep=1&firstin=true", "預定轉讓", lambda t: parse_insider(t, mk))
+            first_days = ym == this and today.day <= 7
+            new = mops("ajax_t56sb21", f"encodeURIComponent=1&run=&step=1&TYPEK={mk}&year={y - 1911}&smonth={m}&emonth={m}&sstep=1&firstin=true", "預定轉讓",
+                       lambda t: parse_insider(t, mk), tries=2 if first_days else 6)
             keep = [r for r in old if not (r[2] == MARKETS[mk] and r[3][:7] == f"{y}-{m}")]
+            if new is None and first_days and len(old) == len(keep):
+                early.append((ym, mk))           # 先記著，看同市場別的月份抓不抓得到再決定
+                continue
             if new is None or (not new and len(old) - len(keep) > 5):
                 bad.append(f"內部人轉讓 {ym} {MARKETS[mk]}")
                 continue
+            ok.add(mk)
             old = keep + new
             print(f"內部人轉讓 {ym} {MARKETS[mk]}：{len(new)}", flush=True)
         write("insider.json", {"updated": doc.get("updated", "") if bad else now().strftime("%Y-%m-%d %H:%M"), "items": sorted(old, key=lambda r: (r[3], r[0]), reverse=True)})
+    for ym, mk in early:
+        if mk in ok:
+            print(f"內部人轉讓 {ym} {MARKETS[mk]}：月初還沒有申報，先跳過", flush=True)
+        else:
+            bad.append(f"內部人轉讓 {ym} {MARKETS[mk]}")
     return bad
 
 
@@ -545,7 +561,7 @@ def main():
     if now().hour >= 21 or now().hour < 9 or "--all" in a:                     # 上月會後補簡報、更遠的月份，一天看一兩次就夠
         bad += conf([m(-1), m(0), m(1), m(2)]) + buyback(today - timedelta(days=200)) + insider([m(-1), m(0)]) + hold()
     else:
-        bad += conf([m(0), m(1)]) + insider([m(0)])
+        bad += conf([m(0), m(1)]) + insider([m(-1), m(0)] if today.day <= 7 else [m(0)])   # 月初順便抓上個月，才分得出「還沒有申報」和「被擋」
     bad += meet() + exright() + ipo() + alert() + cb() + cb_auction()
     finish(bad, msg_ok)
 

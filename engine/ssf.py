@@ -185,7 +185,15 @@ def daily() -> None:
             raise RuntimeError("期交所網站沒有完整的資料")
     except Exception as e:  # noqa: BLE001
         print("期交所網站失敗，改用 OpenAPI：", e)
-        got = openapi(names)
+        try:
+            got = openapi(names)
+        except Exception as e2:  # noqa: BLE001
+            # 期交所整個擋掉（2027-01-01 清晨網站、OpenAPI 都回 403）。沒有缺的日子時，這次只是重看前一天有沒有更正，
+            # 下次執行會再看，不算失敗；有缺的日子才以錯誤結束。
+            if not miss:
+                print(f"::warning::期交所網站和 OpenAPI 都抓不到（{e2}），最近 20 個交易日沒有缺，這次先跳過")
+                return
+            raise SystemExit(f"期交所網站和 OpenAPI 都抓不到（{e2}），還缺 {miss}")
     store(got)
     left = [x for x in miss if not path(x).exists()]
     if left:
