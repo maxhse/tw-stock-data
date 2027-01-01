@@ -184,7 +184,9 @@ def backfill(minutes=40.0):
         h = have.get(d, {})
         if d < FULL_FROM:
             return [c for c in codes if c not in h]
-        whole = len(h) > 1000          # 整週的開放資料已經有了：裡面沒有的股票就是那週還沒上市，不用查
+        # 整週的開放資料會有一千多檔興櫃、未上市；個股回補只查上市櫃，補到一半的週不會有 → 用這個分辨，不能看檔數。
+        # 整週的資料裡沒有的股票就是那週還沒上市，不用查
+        whole = sum(c not in listed for c in h) > 100
         return [c for c in full if (c in h or not whole) and not h.get(c, {}).get("p600")]
     todo = [(d, c) for d in reversed(dates) for c in missing(d)]
     print(f"查詢日期 {len(dates)} 週（{dates[0] if dates else '-'}～{dates[-1] if dates else '-'}），待補 {len(todo)} 筆")
