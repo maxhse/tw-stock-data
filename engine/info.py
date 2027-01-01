@@ -88,18 +88,28 @@ def roc(s):
     return f"{int(m[1]) + (1911 if len(m[1]) == 3 else 0)}-{m[2]}-{m[3]}" if m else ""
 
 
-def api(url, least=1, tries=5, sec=45):
-    """證交所、櫃買 OpenAPI。櫃買常常回空的或轉址，少於 least 筆就再試；還是不行回 None"""
+def api(url, least=1, tries=5, sec=45, short_ok=False):
+    """證交所、櫃買 OpenAPI。櫃買常常回空的或轉址，少於 least 筆就再試；還是不行回 None
+
+    short_ok：只列「今年」的資料集，新年一開始本來就是 0 筆或只有幾筆（2027-01-01 櫃買的興櫃申請上櫃、裁罰都變 0 筆）。
+    每一次都回正常的 JSON、筆數也都一樣，就當作真的只有這些，照樣回傳；呼叫的地方只併進新的、不刪舊的，所以不會弄丟資料。
+    """
+    got = []
     for i in range(tries):
         try:
             d = json.loads(curl(url, sec=sec))
             if len(d) >= least:
                 return d
             print(f"{url}：只有 {len(d)} 筆", flush=True)
+            got.append(d if isinstance(d, list) else None)
         except ValueError:
             print(f"{url}：沒有回資料", flush=True)
+            got.append(None)
         if i < tries - 1:
             time.sleep(10)
+    if short_ok and got and all(d is not None for d in got) and len({len(d) for d in got}) == 1:
+        print(f"::notice::{url}：{tries} 次都是 {len(got[-1])} 筆，當作這段期間真的只有這些（新年初常見）", flush=True)
+        return got[-1]
     return None
 
 
@@ -458,7 +468,7 @@ def ipo():
     row = lambda code, name, mk, cap, uw, price, note, *days: [code.strip(), name.strip(), mk, *map(roc, days), cap, uw.strip(), px(price), note.strip()]
     bad, got = [], {}
     local, foreign, listed = (api(TWSE + "company/" + x, 50) for x in ("applylistingLocal", "applylistingForeign", "newlisting"))
-    otc = api(TPEX + "tpex_esb_applicant_companies", 10)
+    otc = api(TPEX + "tpex_esb_applicant_companies", 10, short_ok=True)
     if local is None or foreign is None or listed is None:
         bad.append("申請上市")
     else:
@@ -497,7 +507,7 @@ def alert():
     fine = lambda mk, c, n: lambda r: [r[c].strip(), r[n].strip(), mk, roc(r["發函日期"]), t(r["裁處情形"]), t(r["違規事由"]), t(r["違反法規"])]
     ctrl = lambda mk, c, n: lambda r: [r[c].strip(), r[n].strip(), mk, roc(r["經營權異動日期"]), t(r["經營權異動說明"])]
     L, O = "opendata/t187ap{}_L", "mopsfin_t187ap{}_O"
-    f = add("fine", [("上市", api(TWSE + L.format(22)), fine("上市", "股票代號", "公司名稱")), ("上櫃", api(TPEX + O.format(22)), fine("上櫃", "SecuritiesCompanyCode", "CompanyName"))])
+    f = add("fine", [("上市", api(TWSE + L.format(22)), fine("上市", "股票代號", "公司名稱")), ("上櫃", api(TPEX + O.format(22), short_ok=True), fine("上櫃", "SecuritiesCompanyCode", "CompanyName"))])
     c = add("ctrl", [("上市", api(TWSE + L.format(24)), ctrl("上市", "公司代號", "公司名稱")), ("上櫃", api(TPEX + O.format(24)), ctrl("上櫃", "SecuritiesCompanyCode", "CompanyName"))])
     write("alert.json", {"updated": stamp("alert.json", bad), "fine": f, "ctrl": c})
     print(f"裁罰 {len(f)}、經營權異動 {len(c)}", flush=True)
