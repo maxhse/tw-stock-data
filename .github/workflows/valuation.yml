@@ -1,0 +1,53 @@
+name: valuation
+# 個股本益比、殖利率、股價淨值比、當沖量與金額 → data/valuation/（2020 起），說明在 engine/valuation.py。
+# 接在 daily 後面補當天公布的部分；只提交 data/valuation，不發通知，不影響水位、選股。
+# 手動執行＝補歷史，每 40 分鐘提交一次，可重複執行、自動接續。
+on:
+  workflow_run:
+    workflows: [daily]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: 補幾輪（一輪 40 分鐘，最多 8）
+        default: "8"
+permissions:
+  contents: write
+concurrency:
+  group: valuation
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: "${{ github.ref_name }}"
+          sparse-checkout: |
+            engine
+            data/valuation
+            data/public
+            data/market/closed.txt
+          sparse-checkout-cone-mode: false
+      - name: 抓資料並提交
+        env:
+          ROUNDS: ${{ inputs.rounds || '0' }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          save() {
+            [ -d data/valuation ] || return 0
+            git add data/valuation
+            git diff --cached --quiet && return 0
+            git commit -q -m "本益比、當沖 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
+            for t in 1 2 3 4 5; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && return 0; sleep 10; done
+            return 1
+          }
+          python3 engine/valuation.py daily
+          save
+          for ((i = 0; i < ROUNDS; i++)); do
+            python3 engine/valuation.py backfill 40 | tee /tmp/v.log
+            save
+            if grep -q "尚缺 0 天\|連續失敗" /tmp/v.log; then break; fi
+          done

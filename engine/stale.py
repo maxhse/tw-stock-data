@@ -103,6 +103,7 @@ DAILY = [
     ("注意股計算資料", lambda: newest("attention/day", lambda j: [n for k, n in ATT.items() if k not in j["has"]])),
     *((f"{n}注意股公告", lambda m=m: last(max((DATA / "attention/notice").glob("*.csv")).relative_to(DATA), lambda r: r["market"] == m))   # 2020 起兩個市場每個交易日都有公告
       for m, n in (("twse", "上市"), ("tpex", "上櫃"))),
+    ("個股本益比、當沖", lambda: newest("valuation", lambda j: [n for k, n in ATT.items() if k[5:] != "mg" and k not in j["has"]])),
     ("融券借券餘額", lambda: newest("short/flows")),
     *((f"{n}當沖券差", lambda m=m: fee(m)) for m, n in (("twse", "上市"), ("tpex", "上櫃"))),
     ("個股期貨", lambda: newest("ssf", lambda j: [] if j.get("fut") else ["報價"])),
