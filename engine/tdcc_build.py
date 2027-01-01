@@ -51,7 +51,7 @@ def main():
     # 市場層級：成分 = 最新一週市值前 TOP_N 大中「每一週都有資料」的股票，成分固定才不會因回補或排名變動跳動。
     # 回補完成前（新加入的股票還沒有一年歷史）先用已補齊的那些，補齊後自動變成 TOP_N 家。
     T = df[df.code.isin(top)].copy()
-    piv = {k: T.pivot(index="w", columns="code", values=k) for k in ("p1000", "p400", "p50", "holders", "cap")}
+    piv = {k: T.pivot(index="w", columns="code", values=k) for k in ("p1000", "p400", "p50", "holders", "cap", "shares")}
     full = [c for c in top if c in piv["p1000"] and piv["p1000"][c].notna().all()]
     core = [c for c in full] if len(full) >= 50 else top
     core_x = [c for c in core if c != EXCL]
@@ -88,6 +88,11 @@ def main():
     def hchg(code, n):
         h = piv["holders"][code].dropna() if code in piv["holders"] else pd.Series(dtype=float)
         return round(float(h.iloc[-1] / h.iloc[-1 - n] - 1) * 100, 2) if len(h) > n else None
+    def schg(code, n):
+        """股數變動 %（最新一週對 n 週前）。配股、增資、減資、分割會讓每個人的張數級距跟著跳，網站要標出來。"""
+        if code not in piv["shares"] or len(weeks) <= n: return None
+        a, b = piv["shares"].at[weeks[-1 - n], code], piv["shares"].at[weeks[-1], code]
+        return round(float(b / a - 1) * 100, 1) if pd.notna(a) and pd.notna(b) and a else None
     def pchg(code, n):
         if len(weeks) <= n: return None
         a, b = px.get(weeks[-1 - n], {}).get(code), px.get(weeks[-1], {}).get(code)
@@ -109,7 +114,7 @@ def main():
         nm = names.get(c, ["", ""])
         stocks.append({"code": c, "name": nm[0], "mkt": nm[1], "cap": round(float(r.cap)), "px": r.px,
                        "p1000": float(r.p1000), "p400": float(r.p400), "p50": float(r.p50), "holders": int(r.holders),
-                       "d1": d1, "d4": d4, "d12": d12, "h4": h4, "px4": p4, "tag": tag, "hist": hist})
+                       "d1": d1, "d4": d4, "d12": d12, "h4": h4, "px4": p4, "sh1": schg(c, 1), "sh4": schg(c, 4), "sh12": schg(c, 12), "tag": tag, "hist": hist})
     tz = timezone(timedelta(hours=8))
     out = {"built_at": datetime.now(tz).strftime("%Y-%m-%d %H:%M"), "latest_week": last, "weeks": weeks, "top_n": TOP_N,
            "market_n": len(core), "excl": EXCL, "market": mk, "stocks": stocks}
