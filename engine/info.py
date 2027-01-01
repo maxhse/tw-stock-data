@@ -58,7 +58,7 @@ def mops(page, form, ok, parse, tries=6):
             except (ValueError, KeyError) as e:
                 print(f"::error::{page} 格式看不懂：{e}")
                 return None
-        if "查無" in t:
+        if "查無" in t or "無持股轉讓之情形" in t:      # 內部人轉讓：月初還沒有人申報時是後面這句
             return []
         if i < tries - 1:
             time.sleep(30)
