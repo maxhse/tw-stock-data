@@ -30,7 +30,7 @@ jobs:
             git add data/market/tdcc data/market/names.json docs/chip/data/tdcc.json docs/chip/data/tdcc_up.json 2>/dev/null || true
             if ! git diff --cached --quiet; then
               git commit -q -m "集保股權分散 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')"
-              for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 20; done
+              for t in 1 2 3 4 5; do git pull -q --rebase origin run/tdcc-tiers && git push -q origin HEAD:run/tdcc-tiers && break; sleep 20; done
             fi
             if grep -q "尚餘 0 筆" /tmp/td.log || grep -q "待補 0 筆" /tmp/td.log; then break; fi
           done
