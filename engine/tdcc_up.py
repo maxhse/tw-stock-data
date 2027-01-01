@@ -56,13 +56,13 @@ class Price:
                     self.ref[r["code"]][r["date"]] = float(r["ref"])
 
     def chg(self, code: str, a: str, b: str) -> float | None:
-        """a 日收盤到 b 日收盤的漲跌幅 %（沒成交的日子用之前最近一次收盤）。"""
+        """a 日收盤到 b 日收盤的漲跌幅 %（當天沒成交就用之前最近一次收盤）。"""
         s = self.close.get(code)
         if not s:
             return None
         ds = [x[0] for x in s]
         i, j = bisect_right(ds, a) - 1, bisect_right(ds, b) - 1
-        if i < 0:
+        if i < 0 or i == j:          # 整段都沒成交（停牌換股票、冷門股）：沒有漲跌可算，不要寫成 0%
             return None
         k = s[j][1] / s[i][1]
         for d, ref in self.ref.get(code, {}).items():
