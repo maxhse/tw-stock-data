@@ -3,11 +3,12 @@
   python engine/tdcc.py weekly           抓集保開放資料（最新一週，全部股票）
   python engine/tdcc.py backfill [分鐘]   用集保個股查詢回補近一年（市值前 TOP_N 大），可重複執行、自動接續
   python engine/tdcc.py probe 2330        測試個股查詢
-  python engine/tdcc.py build            產出 docs/chip/data/tdcc.json
+  python engine/tdcc.py build            產出 docs/chip/data/tdcc.json、tdcc_up.json（大戶大增名單）
 
 儲存：data/market/tdcc/YYYYMMDD.csv，每檔一列：
   code, holders（總人數）, shares（集保總股數）, p1000（千張以上持股%）, p400（400 張以上%）,
-  p50（50 張以下%，散戶）, n1000（千張大戶人數）, n400（400 張以上人數）
+  p50（50 張以下%，散戶）, n1000（千張大戶人數）, n400（400 張以上人數）, p600（600 張以上%）, p800（800 張以上%）
+  p600、p800 是 2027-01-01 加的：FULL_FROM 起全部上市櫃都有，更早的週是空的
 持股分級：1=1–999 股、2=1–5 張、…、8=40–50 張、9=50–100、10=100–200、11=200–400、12=400–600、13=600–800、
           14=800–1000、15=1000 張以上、16=差異數調整、17=合計
 """
@@ -26,8 +27,9 @@ OUT = ROOT / "docs" / "chip" / "data" / "tdcc.json"
 OD = "https://opendata.tdcc.com.tw/getOD.ashx?id=1-5"
 QRY = "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-FIELDS = ["code", "holders", "shares", "p1000", "p400", "p50", "n1000", "n400"]
+FIELDS = ["code", "holders", "shares", "p1000", "p400", "p50", "n1000", "n400", "p600", "p800"]
 TOP_N = 500   # 12/3 Max：300 → 500（約涵蓋上市櫃一般股市值 96%）
+FULL_FROM = "20261120"   # 這一週起存全部股票（更早的週只回補過前 TOP_N 大）
 
 
 def summarize(levels: dict[int, tuple[float, float, float]]) -> dict | None:
@@ -43,7 +45,8 @@ def summarize(levels: dict[int, tuple[float, float, float]]) -> dict | None:
     pct = lambda ks: round(sum(levels.get(k, (0, 0, 0))[1] for k in ks) / sh * 100, 2)
     return {"holders": int(tot[0]), "shares": int(tot[1]), "p1000": pct([15]), "p400": pct([12, 13, 14, 15]),
             "p50": pct(range(1, 9)), "n1000": int(levels.get(15, (0, 0, 0))[0]),
-            "n400": int(sum(levels.get(k, (0, 0, 0))[0] for k in (12, 13, 14, 15)))}
+            "n400": int(sum(levels.get(k, (0, 0, 0))[0] for k in (12, 13, 14, 15))),
+            "p600": pct([13, 14, 15]), "p800": pct([14, 15])}
 
 
 def save_week(date: str, recs: dict[str, dict]):
@@ -153,7 +156,8 @@ def latest_prices() -> dict[str, float]:
     return out
 
 
-def top_codes(n=TOP_N) -> list[str]:
+def top_codes(n: int | None = TOP_N) -> list[str]:
+    """最新一週的股票依市值由大到小；n=None 是全部。"""
     weeks = sorted(DIR.glob("*.csv"))
     if not weeks:
         weekly(); weeks = sorted(DIR.glob("*.csv"))
@@ -166,13 +170,25 @@ def top_codes(n=TOP_N) -> list[str]:
 
 def backfill(minutes=40.0):
     t0 = time.time()
-    codes = top_codes()
+    nm = DIR.parent / "names.json"
+    listed = set(json.loads(nm.read_text(encoding="utf-8"))) if nm.exists() else set()
+    every = top_codes(None)
+    codes, full = every[:TOP_N], [c for c in every if c in listed]
     s, tok, dates = qry_session()
     have = {}
     for p in DIR.glob("*.csv"):
         with open(p, encoding="utf-8") as f:
-            have[p.stem] = {r["code"] for r in csv.DictReader(f)}
-    todo = [(d, c) for d in reversed(dates) for c in codes if c not in have.get(d, set())]
+            have[p.stem] = {r["code"]: r for r in csv.DictReader(f)}
+
+    def missing(d):
+        h = have.get(d, {})
+        if d < FULL_FROM:
+            return [c for c in codes if c not in h]
+        # 整週的開放資料會有一千多檔興櫃、未上市；個股回補只查上市櫃，補到一半的週不會有 → 用這個分辨，不能看檔數。
+        # 整週的資料裡沒有的股票就是那週還沒上市，不用查
+        whole = sum(c not in listed for c in h) > 100
+        return [c for c in full if (c in h or not whole) and not h.get(c, {}).get("p600")]
+    todo = [(d, c) for d in reversed(dates) for c in missing(d)]
     print(f"查詢日期 {len(dates)} 週（{dates[0] if dates else '-'}～{dates[-1] if dates else '-'}），待補 {len(todo)} 筆")
     buf, n, fail = {}, 0, 0
     for d, c in todo:
@@ -226,4 +242,4 @@ if __name__ == "__main__":
     elif cmd == "probe": probe(*(sys.argv[2:3]))
     elif cmd == "names": names()
     elif cmd == "build":
-        sys.path.insert(0, str(Path(__file__).parent)); import tdcc_build; tdcc_build.main()
+        sys.path.insert(0, str(Path(__file__).parent)); import tdcc_build, tdcc_up; tdcc_build.main(); tdcc_up.main()

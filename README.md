@@ -25,11 +25,11 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 | `data/industry/tags.json` | 自訂產業標籤（產業鏈、題材）和成分股的正本，Max 在網站「產業」頁編輯，存檔後自動重算指數 | 網站 | 手動編輯 |
 | `data/rev/` | 月營收：上市、上櫃、興櫃、公開發行全部公司，2013-01 起，每月一檔；`seen.csv` 記公布與更正時間（2026-12 起）。單位千元。說明在 `data/rev/README.md` | `engine/rev.py` | rev（接在 daily 後，另加清晨一次） |
 | `data/short/` | 停券預告（融券最後回補日）、每日融券與借券賣出餘額（股）、現股當沖券差，上市＋上櫃，2026-11 起。水位模型不讀 | `engine/short_watch.py` | short（接在 daily 後） |
-| `data/market/tdcc/` | 集保股權分散（每週） | `engine/tdcc.py` | tdcc |
+| `data/market/tdcc/` | 集保股權分散（每週；2026-11-20 起全部股票、含 600 和 800 張以上，更早只有市值前 500 大） | `engine/tdcc.py` | tdcc |
 | `data/public/` | 加權日線、匯率、費半、彙整後的市場表、融資維持率 | `engine/fetch_public.py`、`engine/market.py`、`engine/margin.py` | daily |
 | `data/daily/` | 三大法人、融資、外資期貨（籌碼儀錶板） | `chip/update.py` | daily |
 | `data/ssf/` | 個股期貨近月、次月日資料，2014 起（說明在 `data/ssf/README.md`） | `engine/ssf.py` | ssf |
-| `docs/chip/data/` | 法人籌碼 `dashboard.json`、大戶 `tdcc.json`（網站直接讀） | `chip/build.py`、`engine/tdcc_build.py` | daily / tdcc |
+| `docs/chip/data/` | 法人籌碼 `dashboard.json`、大戶 `tdcc.json`、大戶大增名單 `tdcc_up.json`（網站直接讀） | `chip/build.py`、`engine/tdcc_build.py`、`engine/tdcc_up.py` | daily / tdcc |
 | `data/status.json` | 各資料來源最後成功時間 | `chip/update.py` | daily |
 
 資料夾名稱沿用 market-regime 的 `engine/`、`chip/`，讓程式碼原封不動搬過來。
