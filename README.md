@@ -12,6 +12,10 @@
 | `rev/<代號>.json` | 月營收（單位千元） | `publish/rev.py` | `rev.yml`，有新公布時 |
 | `ind/<標籤 id>.json` | 產業指數日 K（週 K、月 K 由網頁合併） | `publish/industry.py` | `site.yml`，daily 完成後；標籤存檔後 |
 | `ind/summary.json`、`ind/members.json` | 各產業漲跌幅、成分股權重 | `publish/industry.py` | 同上 |
+| `opt/inst.json` | 期貨、選擇權三大法人未平倉，2020 起（口數；選擇權金額單位百萬元） | `publish/options.py` | `site-chips.yml`，`finmind.yml` 完成後 |
+| `opt/oi.json` | 台指選擇權每個履約價的未平倉，最近 21 個交易日 | `publish/options.py` | 同上 |
+| `val/h/<代號>.json` | 個股本益比、殖利率、淨值比、當沖比率，2020 起到上個月底 | `publish/valuation.py` | `site-chips.yml`，`valuation.yml` 完成後 |
+| `val/new.json` | 同上，這個月的每一天、全部個股 | `publish/valuation.py` | 同上 |
 | `attention.json` | 處置股預測 | `publish/attention/build.py` | `site.yml`，daily 完成後 |
 | `attention_history.csv` | 每天的處置預測紀錄，之後對答案用 | `publish/attention/build.py` | 同上 |
 
