@@ -20,6 +20,7 @@
 - 美股收盤價一律用 `engine/us_common.py` 的 `last_closed()` 濾掉還沒收盤的那根（daily 22:30 執行時美股剛開盤）。
 - `news.yml` 每日新聞：Claude 雲端排程（每天台北 06:43）把摘要寫到 **`news-inbox` 分支（不要刪、不要併進 `main`）**，檢查後放 `data/news/`，網站「資訊 › 每日新聞」直接讀，不發通知。規則和格式在 `data/news/README.md`。`news-candidates.yml` 每天 06:05 由 tw-terminal 的 Worker 觸發，先抓五家媒體的標題當線索。
 - `ssf.yml` 個股期貨近月、次月日資料 → `data/ssf/`（說明在那裡的 README.md）：每次 daily 完成後從期交所網站抓，15:30 那次就有當天資料（和台指期日線同一個下載頁）；`us.yml` 之後再看一次有沒有更正。漏掉的日子自動補，網站失敗時用 OpenAPI，再不行用 FinMind。不發通知。
+- `finmind.yml` 期貨、選擇權三大法人與日行情、每 5 秒委託成交等 → **`finmind-data` 分支（不要刪、不要併進 `main`）**，說明在 `docs/finmind.md`：21:30、22:30 的 daily 完成後更新。只能放政府開放資料，其餘 FinMind 資料在 tw-terminal（同一支程式 `--set private`，改 `engine/finmind.py` 要兩邊都想到）。不發通知，水位、選股不讀。
 - `valuation.yml` 個股本益比、殖利率、淨值比、當沖量與金額 → `data/valuation/`（2020 起，格式在 `engine/valuation.py` 開頭）：每次 daily 完成後補當天公布的部分；手動執行＝補歷史。不發通知，水位、選股不讀。
 - `site.yml` 產業指數、處置股預測：每次 daily 完成後；Max 在網站存產業標籤（`data/industry/tags.json`，正本就在這裡）或按「重新計算」時也會跑產業指數。
 - GitHub 內建排程不準時，不要依賴。

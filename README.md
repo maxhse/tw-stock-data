@@ -29,6 +29,7 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 | `data/public/` | 加權日線、匯率、費半、彙整後的市場表、融資維持率 | `engine/fetch_public.py`、`engine/market.py`、`engine/margin.py` | daily |
 | `data/daily/` | 三大法人、融資、外資期貨（籌碼儀錶板） | `chip/update.py` | daily |
 | `data/ssf/` | 個股期貨近月、次月日資料，2014 起（說明在 `data/ssf/README.md`） | `engine/ssf.py` | ssf |
+| [`finmind-data` 分支](https://github.com/maxhse/tw-stock-data/tree/finmind-data) | 期貨 2014 起、選擇權 2020 起的每日行情，期權三大法人 2010 起，每 5 秒委託成交 2020 起，報酬指數，大盤融資融券（說明在 `docs/finmind.md`） | `engine/finmind.py` | finmind（接在 21:30、22:30 的 daily 後） |
 | `docs/chip/data/` | 法人籌碼 `dashboard.json`、大戶 `tdcc.json`、大戶大增名單 `tdcc_up.json`（網站直接讀） | `chip/build.py`、`engine/tdcc_build.py`、`engine/tdcc_up.py` | daily / tdcc |
 | `data/status.json` | 各資料來源最後成功時間 | `chip/update.py` | daily |
 
@@ -43,7 +44,7 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 - 目前哪幾天是補的：`data/public/backup.json`（台指期、P/C）、`data/ssf/backup.json`（個股期）、`data/daily/<日期>.json` 的 `taifex_tx.source`（外資未平倉）。沒有列出來的都是官方數字。
 - 資料還沒公布完整（沒有結算價或未平倉）時不會存。
 - 個股期要一個商品問一次，FinMind 免金鑰有次數上限，可能分幾次才補齊；成交量大的先補。
-- 只補上面這幾種。FinMind 的其他資料不得對外再散布，不能直接放進來。
+- 備援只補上面這幾種。FinMind 的資料只有政府開放資料能放公開 repo，哪些可以、依據哪個授權，看 `docs/finmind.md`。
 
 ## 資料授權
 期交所資料依「政府資料開放授權條款－第1版」使用，提供機關是金融監督管理委員會證券期貨局、臺灣期貨交易所：
@@ -61,4 +62,4 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 ## 排程
 - 2026-12-01 起接手 market-regime 的資料排程（market-regime 的排程已停用）。
 - 切換後：daily（平日 14:32–18:32 每 15 分鐘＋21:10）、backfill（每 6 小時）、tdcc（週五晚、週六早）。
-- stale（`engine/stale.py`，2026-12-31）：每天檢查 32 種資料的最後日期（只抓到一部分也算沒到），有一種沒到最近的交易日就亮紅燈，GitHub 會寄信。平日接在 22:30 那輪更新後面，早上再用內建排程查一次。颱風等臨時休市會自動問證交所。要確認收得到信：手動執行並勾「故意亮紅燈」。新增每日更新的資料時，`DAILY` 要跟著加。
+- stale（`engine/stale.py`，2026-12-31）：每天檢查 33 種資料的最後日期（只抓到一部分也算沒到），有一種沒到最近的交易日就亮紅燈，GitHub 會寄信。平日接在 22:30 那輪更新後面，早上再用內建排程查一次。颱風等臨時休市會自動問證交所。要確認收得到信：手動執行並勾「故意亮紅燈」。新增每日更新的資料時，`DAILY` 要跟著加。
