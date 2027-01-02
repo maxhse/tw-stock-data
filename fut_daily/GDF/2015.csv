@@ -1,0 +1,2 @@
+date,futures_id,contract_date,open,max,min,close,spread,spread_per,volume,settlement_price,open_interest,trading_session
+2015-09-17,GDF,201510,942.0,1272.0,942.0,1272.0,164.9,14.89,2,1125.8,0,position

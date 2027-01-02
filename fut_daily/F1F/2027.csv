@@ -1,0 +1,2 @@
+date,futures_id,contract_date,open,max,min,close,spread,spread_per,volume,settlement_price,open_interest,trading_session
+2027-01-04,F1F,202703,10939.0,10939.0,10939.0,10939.0,-2.0,-0.02,1,0.0,0,after_market

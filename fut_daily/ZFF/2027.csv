@@ -1,0 +1,3 @@
+date,futures_id,contract_date,open,max,min,close,spread,spread_per,volume,settlement_price,open_interest,trading_session
+2027-01-04,ZFF,202701,2916.6001,2916.8,2883.2,2891.8,-25.6,-0.88,18,0.0,0,after_market
+2027-01-04,ZFF,202702,2906.6001,2906.6001,2900.2,2900.2,-24.8,-0.85,8,0.0,0,after_market

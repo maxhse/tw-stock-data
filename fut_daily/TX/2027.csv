@@ -1,0 +1,5 @@
+date,futures_id,contract_date,open,max,min,close,spread,spread_per,volume,settlement_price,open_interest,trading_session
+2027-01-04,TX,202701,38780.0,39041.0,38065.0,38366.0,-509.0,-1.31,25859,0.0,0,after_market
+2027-01-04,TX,202702,38879.0,39134.0,38250.0,38419.0,-599.0,-1.54,59,0.0,0,after_market
+2027-01-04,TX,202703,38540.0,38540.0,38540.0,38540.0,-584.0,-1.49,1,0.0,0,after_market
+2027-01-04,TX,202709,38800.0,38800.0,38800.0,38800.0,-637.0,-1.62,1,0.0,0,after_market
