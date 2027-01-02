@@ -23,6 +23,7 @@
 - `finmind.yml` 期貨、選擇權三大法人與日行情、每 5 秒委託成交等 → **`finmind-data` 分支（不要刪、不要併進 `main`）**，說明在 `docs/finmind.md`：21:30、22:30 的 daily 完成後更新。只能放政府開放資料，其餘 FinMind 資料在 tw-terminal（同一支程式 `--set private`，改 `engine/finmind.py` 要兩邊都想到）。不發通知，水位、選股不讀。
 - `valuation.yml` 個股本益比、殖利率、淨值比、當沖量與金額 → `data/valuation/`（2020 起，格式在 `engine/valuation.py` 開頭）：每次 daily 完成後補當天公布的部分；手動執行＝補歷史。不發通知，水位、選股不讀。
 - `site.yml` 產業指數、處置股預測：每次 daily 完成後；Max 在網站存產業標籤（`data/industry/tags.json`，正本就在這裡）或按「重新計算」時也會跑產業指數。
+- `site-chips.yml` 期權籌碼（`publish/options.py` → `site` 分支 `opt/`）、個股本益比和當沖比率（`publish/valuation.py` → `val/`），給網站籌碼頁、財報頁讀：接在 `finmind`、`valuation` 後面，不發通知。
 - GitHub 內建排程不準時，不要依賴。
 - 通知事件：`tw-stock-data-updated`（水位）、`tw-stock-data-kline`（K 線、選股）、`tw-stock-data-short`（選股頁的觀察資料）、`tw-stock-data-fin`（財報、月營收；月營收附 `what: rev`）。通知會附內容：`kline` 附 `what`（ohlcv／insti／margin／tx）、`short` 附 `what`（events／credit／late）。`daily.yml` 還會發 `tw-stock-data-attention`，2026-12-25 起已經沒有人收。訂閱者在 repo variable `SUBSCRIBERS`，secret `NOTIFY_TOKEN`。
 

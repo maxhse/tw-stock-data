@@ -36,7 +36,7 @@ GitHub Actions 在公開 repo 不計分鐘，所以抓資料的排程都放在�
 資料夾名稱沿用 market-regime 的 `engine/`、`chip/`，讓程式碼原封不動搬過來。
 
 ## 整理給網站讀的檔（`site` 分支）
-產業指數、處置股預測。程式在 `publish/`，由 `site.yml` 更新；各檔說明在 [`site` 分支的 README](https://github.com/maxhse/tw-stock-data/tree/site)。
+產業指數、處置股預測（`site.yml`），期權籌碼、個股本益比和當沖比率（`site-chips.yml`）。程式在 `publish/`；各檔說明在 [`site` 分支的 README](https://github.com/maxhse/tw-stock-data/tree/site)。
 
 ## 期交所抓不到時的備援
 程式 `engine/taifex_backup.py`。台指期日線、P/C ratio、外資台指期未平倉、個股期貨，期交所抓不到或漏掉某一天時，改用 FinMind（整理自期交所）補同一天的數字；期交所恢復後自動重抓，用官方數字蓋掉。
