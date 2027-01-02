@@ -15,6 +15,7 @@ import sys
 import time
 import urllib.request
 from bisect import bisect_right
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,9 +23,10 @@ TPE = timezone(timedelta(hours=8))
 DATA = Path("data")
 READY = 22          # 當天幾點起全部都該有：最後一種（融資、市值、借券）平常 21:45 前後到齊，每天最後一次更新是 22:30
 WAIT = 180          # 秒
-LATER = ("網站的產業指數", "網站的處置預測", "個股期貨")   # 由 site、ssf 流程接在 daily 後面另外做，可能比 short 晚好（平常一分鐘）
+LATER = ("網站的產業指數", "網站的處置預測", "個股期貨", "期貨三大法人")   # 由 site、ssf、finmind 流程接在 daily 後面另外做，可能比 short 晚好（平常一分鐘）
 REF = "HEAD"        # 看哪一版的資料；等待時會重抓最新的
 SITE = "https://raw.githubusercontent.com/maxhse/tw-stock-data/site/"
+FM = SITE.replace("/site/", "/finmind-data/")
 
 
 def rows(f):
@@ -82,6 +84,13 @@ def site(path):
     raise err
 
 
+def fm_inst():
+    """finmind-data 分支：臺股期貨三大法人的最後一天，三種法人都要有"""
+    with urllib.request.urlopen(FM + "fut_inst/TX.csv", timeout=30) as r:
+        days = Counter(x["date"] for x in csv.DictReader(r.read().decode().splitlines()))
+    return max((d for d, n in days.items() if n == 3), default="沒有")
+
+
 # 每個交易日都會有新一天的資料。tw-terminal 的 verify skill（3-1）檢查同一批
 DAILY = [
     ("加權指數", lambda: last("public/twii.csv")),
@@ -107,6 +116,7 @@ DAILY = [
     ("融券借券餘額", lambda: newest("short/flows")),
     *((f"{n}當沖券差", lambda m=m: fee(m)) for m, n in (("twse", "上市"), ("tpex", "上櫃"))),
     ("個股期貨", lambda: newest("ssf", lambda j: [] if j.get("fut") else ["報價"])),
+    ("期貨三大法人", fm_inst),
     ("網站的產業指數", lambda: next(x for x in site("ind/summary.json")["items"] if x["id"] == "IB01")["last"]),
     ("網站的處置預測", lambda: site("attention.json")["asof"]),
 ]

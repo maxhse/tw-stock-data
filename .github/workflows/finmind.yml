@@ -1,0 +1,67 @@
+name: finmind
+# FinMind 的政府開放資料（期貨、選擇權三大法人與日行情、5 秒委託成交、報酬指數、大盤融資融券）→ finmind-data 分支。
+# 說明：docs/finmind.md、engine/finmind.py。不動 main、不發通知，水位、選股沒有讀。
+# 觸發：每次 daily 完成後會叫起來，只有 21 點以後那兩次（21:30、22:30）才抓，那時融資融券也公布了。
+# 漏跑沒關係：每次往回重抓 12 天。FINMIND_TOKEN 沒設也夠用（一天約 75 次，免金鑰每小時 300 次）。
+on:
+  workflow_run:
+    workflows: [daily]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 補歷史最多跑幾分鐘
+        default: "10"
+      only:
+        description: 只跑哪些資料（逗號分隔，空白＝全部）
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: finmind
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - id: when
+        env:
+          AT: ${{ github.event.workflow_run.created_at }}   # 手動執行是空的，一律跑
+        run: |
+          h=$(TZ=Asia/Taipei date -d "${AT:-now}" +%-H)
+          if [ -z "$AT" ] || [ "$h" -ge 21 ] || [ "$h" -lt 6 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "$h 點那次不抓"; fi
+      - if: steps.when.outputs.go
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            engine
+            docs
+      - if: steps.when.outputs.go
+        run: pip install --quiet requests pyarrow
+      - if: steps.when.outputs.go
+        name: 準備資料分支
+        run: |
+          git fetch --quiet --depth 1 origin refs/heads/finmind-data
+          git worktree add --quiet --no-checkout -B finmind-data _fm FETCH_HEAD
+          git -C _fm sparse-checkout disable
+          git -C _fm checkout --quiet finmind-data
+      - if: steps.when.outputs.go
+        name: 抓資料
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+          MINUTES: ${{ inputs.minutes || '3' }}
+          ONLY: ${{ inputs.only }}
+          PYTHONUNBUFFERED: "1"
+        run: python engine/finmind.py _fm --set public --minutes "$MINUTES" --only "$ONLY"
+      - if: "!cancelled() && steps.when.outputs.go"   # 有一項失敗也要推：已經抓到的先存
+        name: 推上 finmind-data 分支
+        run: |
+          cp docs/finmind.md _fm/README.md
+          cd _fm
+          git add -A
+          git diff --cached --quiet && { echo "沒有變"; exit 0; }
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
+            commit --quiet -m "FinMind $(TZ=Asia/Taipei date +%F)"
+          git push --quiet origin HEAD:refs/heads/finmind-data
+          git log -1 --stat --format=%s | tail -1
