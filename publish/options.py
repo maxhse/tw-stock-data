@@ -69,8 +69,15 @@ def inst(fm: Path, tw: dict[str, float]) -> dict:
     opt = pd.read_csv(fm / "opt_inst/TXO.csv").query("date >= @SINCE")
     # 期貨、選擇權、三種法人都有的日子才算；只抓到一部分的最後一天等下次
     full = lambda d, n: {x for x, k in d.groupby("date").size().items() if k == n}
-    days = sorted(full(fut["TX"], 3) & full(fut["MTX"], 3) & full(opt, 6))
-    days = [d for d in days if d in tw]
+    # 每種商品從上市那天起都要齊（FinMind 各商品分開抓，可能只有某一種沒更新到）
+    good, seen = full(opt, 6), set(opt.date)
+    for d in fut.values():
+        ok, first = full(d, 3), d.date.min()
+        good = {x for x in good if x in ok or x < first}
+        seen |= set(d.date)
+    days = sorted(good & set(tw))
+    if miss := sorted((seen & set(tw)) - good):
+        print(f"三大法人沒抓齊、先不放的日子：{miss[-5:]}（共 {len(miss)} 天）")
     out = {"days": days, "tw": [round(tw[d], 2) for d in days], "fut": {}, "opt": {}}
     for p, d in fut.items():
         have = [x for x in days if x >= d.date.min()]
