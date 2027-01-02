@@ -4,8 +4,6 @@ name: finmind
 # 觸發：每次 daily 完成後會叫起來，只有 21 點以後那兩次（21:30、22:30）才抓，那時融資融券也公布了。
 # 漏跑沒關係：每次往回重抓 12 天。FINMIND_TOKEN 沒設也夠用（一天約 75 次，免金鑰每小時 300 次）。
 on:
-  push:
-    branches: [feat/finmind]
   workflow_run:
     workflows: [daily]
     types: [completed]
