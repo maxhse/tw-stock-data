@@ -264,8 +264,8 @@ def have(out: Path, name: str) -> set[str]:
     return {p.stem for p in (out / name).glob("????/*.parquet")}
 
 
-def backfill(api: Api, out: Path, todo: set[str], until: float) -> None:
-    """每日檔的歷史由新到舊補。交易日以三大法人期貨的日期為準"""
+def backfill(api: Api, out: Path, todo: set[str], until: float) -> list[str]:
+    """每日檔的歷史由新到舊補。交易日以三大法人期貨的日期為準。回傳最近缺的（最新一天可能還沒公布，不算）"""
     days = [d for d in sorted({r["date"] for r in read(out / "fut_inst" / "TX.csv")}, reverse=True) if d >= HISTORY]
     if not days:
         raise RuntimeError("沒有交易日曆（fut_inst/TX.csv）")
@@ -277,16 +277,7 @@ def backfill(api: Api, out: Path, todo: set[str], until: float) -> None:
             miss[name, d] = miss.get((name, d), 0) + 1
 
     try:
-        if "txo" in todo:
-            gap = {d for d in days if miss.get(("txo", d), 0) < 3} - have(out, "txo")
-            for ym in sorted({d[:7] for d in gap}, reverse=True):
-                if time.time() > until:
-                    break
-                y, m = int(ym[:4]), int(ym[5:])
-                txo(api, out, date(y, m, 1), date(y, m, calendar.monthrange(y, m)[1]))
-                for d in {d for d in gap if d[:7] == ym} - have(out, "txo"):
-                    note("txo", d)
-        if "orderbook" in todo:
+        if "orderbook" in todo:        # 先做：它的每日更新就在這裡（由新到舊），不能被 txo 補歷史用完時間
             old = {d for d in have(out, "orderbook") if d < f"{TODAY - timedelta(days=OVERLAP)}"}       # 最近幾天一律重抓，來源更正才會跟上
             gap = sorted({d for d in days if miss.get(("orderbook", d), 0) < 3} - old, reverse=True)
 
@@ -296,12 +287,22 @@ def backfill(api: Api, out: Path, todo: set[str], until: float) -> None:
 
             with ThreadPoolExecutor(4) as ex:
                 list(ex.map(one, gap))
+        if "txo" in todo:
+            gap = {d for d in days if miss.get(("txo", d), 0) < 3} - have(out, "txo")
+            for ym in sorted({d[:7] for d in gap}, reverse=True):
+                if time.time() > until:
+                    break
+                y, m = int(ym[:4]), int(ym[5:])
+                txo(api, out, date(y, m, 1), date(y, m, calendar.monthrange(y, m)[1]))
+                for d in {d for d in gap if d[:7] == ym} - have(out, "txo"):
+                    note("txo", d)
     finally:
         if miss:
             write(tried, [{"name": n, "day": d, "tries": str(t)} for (n, d), t in sorted(miss.items())])
         for name in sorted(todo & {"txo", "orderbook"}):
             left = {d for d in days if miss.get((name, d), 0) < 3} - have(out, name)
             print(f"{name}：{HISTORY} 起 {len(days)} 個交易日，還缺 {len(left)} 天")
+    return [f"{name} 缺 {'、'.join(sorted(lost))}" for name in sorted(todo & {"txo", "orderbook"}) if (lost := set(days[1:10]) - have(out, name))]
 
 
 def stale(last: dict[tuple[str, str], str]) -> list[str]:
@@ -361,7 +362,7 @@ def main() -> int:
     bad += stale(last)
     if not api.stop and names & {"txo", "orderbook"}:
         try:
-            backfill(api, a.out, names, time.time() + a.minutes * 60)
+            bad += backfill(api, a.out, names, time.time() + a.minutes * 60)
         except Quota:
             print("補歷史：這一小時的次數用完，下次接著補")
         except Exception as e:  # noqa: BLE001
