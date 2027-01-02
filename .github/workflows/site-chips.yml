@@ -1,0 +1,61 @@
+name: site-chips
+# 網站「籌碼 › 期權籌碼」「財報」本益比、「個股籌碼」當沖比率讀的檔 → site 分支的 opt/、val/（程式 publish/options.py、valuation.py）。
+# 觸發：finmind（期權）、valuation（本益比、當沖）每次完成後；手動＝兩個都做。內容沒變就不提交。不發通知，水位、選股沒有讀。
+on:
+  workflow_run:
+    workflows: [finmind, valuation]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  options:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.name == 'finmind'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: { group: site-options, cancel-in-progress: false }
+    steps:
+      - id: year   # 各履約價只用最近 21 天，年初要加上去年的資料夾
+        run: echo "now=$(TZ=Asia/Taipei date +%Y)" >> "$GITHUB_OUTPUT"; echo "last=$(($(TZ=Asia/Taipei date +%Y) - 1))" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            publish
+            data/public
+            data/attention
+      - uses: actions/checkout@v4
+        with:
+          ref: finmind-data
+          path: _fm
+          sparse-checkout: |
+            fut_inst
+            opt_inst
+            txo/${{ steps.year.outputs.now }}
+            txo/${{ steps.year.outputs.last }}
+      - uses: actions/checkout@v4
+        with: { ref: site, path: _site, sparse-checkout: opt }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pandas pyarrow
+      - run: python publish/options.py . _fm _site
+      - run: bash publish/push.sh _site "期權籌碼" opt
+  valuation:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.name == 'valuation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: { group: site-valuation, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            publish
+            data/valuation
+            data/ohlcv
+      - uses: actions/checkout@v4
+        with: { ref: site, path: _site, sparse-checkout: val }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python publish/valuation.py . _site
+      - run: bash publish/push.sh _site "本益比、當沖比率" val

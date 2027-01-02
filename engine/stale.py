@@ -23,7 +23,7 @@ TPE = timezone(timedelta(hours=8))
 DATA = Path("data")
 READY = 22          # 當天幾點起全部都該有：最後一種（融資、市值、借券）平常 21:45 前後到齊，每天最後一次更新是 22:30
 WAIT = 180          # 秒
-LATER = ("網站的產業指數", "網站的處置預測", "個股期貨", "期貨三大法人")   # 由 site、ssf、finmind 流程接在 daily 後面另外做，可能比 short 晚好（平常一分鐘）
+LATER = ("網站的產業指數", "網站的處置預測", "網站的期權籌碼", "網站的本益比、當沖", "個股期貨", "期貨三大法人")   # 由 site、site-chips、ssf、finmind 流程接在 daily 後面另外做，可能比 short 晚好（平常一分鐘）
 REF = "HEAD"        # 看哪一版的資料；等待時會重抓最新的
 SITE = "https://raw.githubusercontent.com/maxhse/tw-stock-data/site/"
 FM = SITE.replace("/site/", "/finmind-data/")
@@ -119,6 +119,8 @@ DAILY = [
     ("期貨三大法人", fm_inst),
     ("網站的產業指數", lambda: next(x for x in site("ind/summary.json")["items"] if x["id"] == "IB01")["last"]),
     ("網站的處置預測", lambda: site("attention.json")["asof"]),
+    ("網站的期權籌碼", lambda: min(site("opt/inst.json")["days"][-1], site("opt/oi.json")["days"][-1]["d"])),
+    ("網站的本益比、當沖", lambda: str(date(1970, 1, 1) + timedelta(days=site("val/new.json")["t"][-1]))),
 ]
 
 
